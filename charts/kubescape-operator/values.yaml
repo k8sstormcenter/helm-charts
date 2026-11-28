@@ -302,8 +302,8 @@ storage:
   # -- source code: https://github.com/kubescape/storage
   image:
     repository: docker.io/entlein/duckling
-    tag: storage-m3-30a2f494
-    digest: sha256:6a2a9c5dece8b379d5233b426128bb8d69500cbfd32b0c3178219b5840b41a56
+    tag: storage-m3-e21a7023
+    digest: sha256:36ca8fd84871ddd6028fbd7c906339d265186cb7acb16a6842948e87876d3d59
     pullPolicy: IfNotPresent
 
   nodeSelector:
@@ -358,8 +358,8 @@ nodeAgent:
     # imagePullSecrets (and optionally the imagePullSecret generator) with
     # docker.io credentials authorized for entlein/duckling.
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-m3-5ba4f8dd
-    digest: sha256:a3e04aba1bfab82f18f35bfdbc3a43af8594f859088be4258a65b7266b0987db
+    tag: v0.1.0-m3-1161dadc
+    digest: sha256:ea250995079f9cdbf97f1b3a81259a25bca7d346b3813f273acdaf4c7a727371
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
