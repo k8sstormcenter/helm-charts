@@ -358,8 +358,8 @@ nodeAgent:
     # imagePullSecrets (and optionally the imagePullSecret generator) with
     # docker.io credentials authorized for entlein/duckling.
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-m3-92c019a8
-    digest: sha256:fbeac84c1d5a58c8f3c4e1466c37168af95c66776da41db144e241f1bbe124bd
+    tag: v0.1.0-m3-bf213fae
+    digest: sha256:a3973af36908d4dbbeeda62004ea0379a39ba8d286f88ebb7407e06bea67d040
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
