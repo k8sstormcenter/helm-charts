@@ -4308,6 +4308,40 @@ entries:
     version: 1.41.0-duckling24
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
+    created: "2026-11-30T18:43:53.705315502Z"
+    dependencies:
+    - condition: alertCRD.scopeClustered
+      name: kubescape-alert-crd
+      repository: file://../dependency_chart/clustered-crds
+      version: 0.0.2
+    - condition: alertCRD.scopeNamespaced
+      name: kubescape-alert-crd-ns
+      repository: file://../dependency_chart/namespaced-crds
+      version: 0.0.2
+    description: Kubescape is an E2E Kubernetes cluster security platform
+    digest: 868b5832ee6ef6076a5d55f8a72dba1473c18a39e20053d9edd387caf07575f4
+    home: https://kubescape.io/
+    kubeVersion: '>=1.28.0-0'
+    maintainers:
+    - email: ben@armosec.io
+      name: Ben Hirschberg
+      url: https://www.linkedin.com/in/benyamin-ben-hirschberg-66141890
+    - email: bez@armosec.io
+      name: Bezalel Brandwine
+      url: https://www.linkedin.com/in/bezalel-brandwine
+    - email: matthiasb@armosec.io
+      name: Matthias Bertschy
+      url: https://www.linkedin.com/in/matthias-bertschy-b427b815/
+    - email: amirm@armosec.io
+      name: Amir Malka
+      url: https://www.linkedin.com/in/amirmalka
+    name: kubescape-operator
+    type: application
+    urls:
+    - https://github.com/k8sstormcenter/helm-charts/releases/download/kubescape-operator-1.41.0-duckling231/kubescape-operator-1.41.0-duckling231.tgz
+    version: 1.41.0-duckling231
+  - apiVersion: v2
+    appVersion: v0.1.0-subtract-ecde94cd
     created: "2026-11-30T15:07:06.464209667Z"
     dependencies:
     - condition: alertCRD.scopeClustered
@@ -15033,4 +15067,4 @@ entries:
     urls:
     - https://github.com/kubescape/helm-charts/releases/download/kubescape-relevancy-1.12.0/kubescape-relevancy-1.12.0.tgz
     version: 1.12.0
-generated: "2026-11-30T15:07:06.465310164Z"
+generated: "2026-11-30T18:43:53.70651849Z"
