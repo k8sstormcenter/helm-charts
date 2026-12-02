@@ -1,9 +1,56 @@
 all capabilities:
   1: |+
-    raw: |+
-      Thank you for installing kubescape-operator version 1.41.0-duckling234.
-      kubescape-operator generates suggested network policies. To view them:
-      > kubectl get generatednetworkpolicies -n <namespace>
+    raw: |2+
+                     (\                       /)             _ _ _
+                      \\     .-"""""""-.     //              | | |
+                       \\  .'           '.  //               \_|_/
+                        \\/   \       /   \//                  |
+                         |  (o)       (o)  |                   |
+                         |        ^        |                   |
+                          \   \_______/   /                    |
+                           '.  \_____/  .'                     |
+                             '-._____.-'                       |
+                                 \_/                           |
+
+            #######               \     /            #######
+            ##    ##       .-.     \   /     .-.     ##    ##
+            ##    ##      (   '.  .-'"'-.  .'   )    ##    ##
+            #######        '-.  (#########)  .-'     #######
+            ##    ##           (===========)         ##    ##
+            ##    ##           (###########)         ##    ##
+            #######             '-.=====.-'          #######
+                                     V
+
+        BoB demon, chart 1.41.0-duckling234: the Software Bill of Behavior agent.
+        It watches every container on every node through eBPF and keeps three
+        things for each of them.
+
+        PROFILES    What the container really does: the programs it runs, the
+                    files it opens, its syscalls, capabilities and connections.
+                    > kubectl get containerprofiles -A
+
+        FRAGMENTS   A Software Bill of Behavior (SBoB) is a bundle of fragments:
+                    a base written with the software, an admission fragment added
+                    where it is deployed, overlays added later, and a runtime
+                    fragment for what the container runtime does while it starts
+                    the container. The agent assembles them per container.
+                    Bind a workload by labelling its pod template:
+                    > sbob/user-defined-profile: <name>
+                    Each container then takes the bundle <name>-<container>.
+
+        SIGNATURES  Every fragment is signed. The agent checks each one against a
+                    root-signed trust policy that says who may sign which class.
+                    An unsigned or altered fragment never binds.
+                    > kubectl -n kubescape get cm node-agent-bundle-policy
+
+        Use it to
+          - learn how your software behaves in staging, generalize the learned
+            profiles with bobctl and ship them as a signed SBoB with the image;
+          - bind the SBoB in production and get an alert for anything outside
+            it: a shell, a new binary, a file or a connection it never listed;
+          - let the vendor sign the base and the operator sign the overlays.
+
+        bobctl: https://github.com/k8sstormcenter/bob
 
   2: |
     apiVersion: batch/v1
@@ -4141,10 +4188,57 @@ all capabilities:
       namespace: kubescape
 autoscaler mode with sbom sidecar:
   1: |+
-    raw: |+
-      Thank you for installing kubescape-operator version 1.41.0-duckling234.
-      kubescape-operator generates suggested network policies. To view them:
-      > kubectl get generatednetworkpolicies -n <namespace>
+    raw: |2+
+                     (\                       /)             _ _ _
+                      \\     .-"""""""-.     //              | | |
+                       \\  .'           '.  //               \_|_/
+                        \\/   \       /   \//                  |
+                         |  (o)       (o)  |                   |
+                         |        ^        |                   |
+                          \   \_______/   /                    |
+                           '.  \_____/  .'                     |
+                             '-._____.-'                       |
+                                 \_/                           |
+
+            #######               \     /            #######
+            ##    ##       .-.     \   /     .-.     ##    ##
+            ##    ##      (   '.  .-'"'-.  .'   )    ##    ##
+            #######        '-.  (#########)  .-'     #######
+            ##    ##           (===========)         ##    ##
+            ##    ##           (###########)         ##    ##
+            #######             '-.=====.-'          #######
+                                     V
+
+        BoB demon, chart 1.41.0-duckling234: the Software Bill of Behavior agent.
+        It watches every container on every node through eBPF and keeps three
+        things for each of them.
+
+        PROFILES    What the container really does: the programs it runs, the
+                    files it opens, its syscalls, capabilities and connections.
+                    > kubectl get containerprofiles -A
+
+        FRAGMENTS   A Software Bill of Behavior (SBoB) is a bundle of fragments:
+                    a base written with the software, an admission fragment added
+                    where it is deployed, overlays added later, and a runtime
+                    fragment for what the container runtime does while it starts
+                    the container. The agent assembles them per container.
+                    Bind a workload by labelling its pod template:
+                    > sbob/user-defined-profile: <name>
+                    Each container then takes the bundle <name>-<container>.
+
+        SIGNATURES  Every fragment is signed. The agent checks each one against a
+                    root-signed trust policy that says who may sign which class.
+                    An unsigned or altered fragment never binds.
+                    > kubectl -n kubescape get cm node-agent-bundle-policy
+
+        Use it to
+          - learn how your software behaves in staging, generalize the learned
+            profiles with bobctl and ship them as a signed SBoB with the image;
+          - bind the SBoB in production and get an alert for anything outside
+            it: a shell, a new binary, a file or a connection it never listed;
+          - let the vendor sign the base and the operator sign the overlays.
+
+        bobctl: https://github.com/k8sstormcenter/bob
 
   2: |
     apiVersion: v1
@@ -6748,10 +6842,57 @@ autoscaler mode with sbom sidecar:
       namespace: kubescape
 autoscaler mode without sbom sidecar:
   1: |+
-    raw: |+
-      Thank you for installing kubescape-operator version 1.41.0-duckling234.
-      kubescape-operator generates suggested network policies. To view them:
-      > kubectl get generatednetworkpolicies -n <namespace>
+    raw: |2+
+                     (\                       /)             _ _ _
+                      \\     .-"""""""-.     //              | | |
+                       \\  .'           '.  //               \_|_/
+                        \\/   \       /   \//                  |
+                         |  (o)       (o)  |                   |
+                         |        ^        |                   |
+                          \   \_______/   /                    |
+                           '.  \_____/  .'                     |
+                             '-._____.-'                       |
+                                 \_/                           |
+
+            #######               \     /            #######
+            ##    ##       .-.     \   /     .-.     ##    ##
+            ##    ##      (   '.  .-'"'-.  .'   )    ##    ##
+            #######        '-.  (#########)  .-'     #######
+            ##    ##           (===========)         ##    ##
+            ##    ##           (###########)         ##    ##
+            #######             '-.=====.-'          #######
+                                     V
+
+        BoB demon, chart 1.41.0-duckling234: the Software Bill of Behavior agent.
+        It watches every container on every node through eBPF and keeps three
+        things for each of them.
+
+        PROFILES    What the container really does: the programs it runs, the
+                    files it opens, its syscalls, capabilities and connections.
+                    > kubectl get containerprofiles -A
+
+        FRAGMENTS   A Software Bill of Behavior (SBoB) is a bundle of fragments:
+                    a base written with the software, an admission fragment added
+                    where it is deployed, overlays added later, and a runtime
+                    fragment for what the container runtime does while it starts
+                    the container. The agent assembles them per container.
+                    Bind a workload by labelling its pod template:
+                    > sbob/user-defined-profile: <name>
+                    Each container then takes the bundle <name>-<container>.
+
+        SIGNATURES  Every fragment is signed. The agent checks each one against a
+                    root-signed trust policy that says who may sign which class.
+                    An unsigned or altered fragment never binds.
+                    > kubectl -n kubescape get cm node-agent-bundle-policy
+
+        Use it to
+          - learn how your software behaves in staging, generalize the learned
+            profiles with bobctl and ship them as a signed SBoB with the image;
+          - bind the SBoB in production and get an alert for anything outside
+            it: a shell, a new binary, a file or a connection it never listed;
+          - let the vendor sign the base and the operator sign the overlays.
+
+        bobctl: https://github.com/k8sstormcenter/bob
 
   2: |
     apiVersion: v1
@@ -13299,10 +13440,58 @@ cert strategy template, admission enabled, mtls enabled:
                 secretName: storage-tls
 default capabilities:
   1: |+
-    raw: |+
-      Thank you for installing kubescape-operator version 1.41.0-duckling234.
-      kubescape-operator generates suggested network policies. To view them:
-      > kubectl get generatednetworkpolicies -n <namespace>
+    raw: |2+
+                     (\                       /)             _ _ _
+                      \\     .-"""""""-.     //              | | |
+                       \\  .'           '.  //               \_|_/
+                        \\/   \       /   \//                  |
+                         |  (o)       (o)  |                   |
+                         |        ^        |                   |
+                          \   \_______/   /                    |
+                           '.  \_____/  .'                     |
+                             '-._____.-'                       |
+                                 \_/                           |
+
+            #######               \     /            #######
+            ##    ##       .-.     \   /     .-.     ##    ##
+            ##    ##      (   '.  .-'"'-.  .'   )    ##    ##
+            #######        '-.  (#########)  .-'     #######
+            ##    ##           (===========)         ##    ##
+            ##    ##           (###########)         ##    ##
+            #######             '-.=====.-'          #######
+                                     V
+
+        BoB demon, chart 1.41.0-duckling234: the Software Bill of Behavior agent.
+        It watches every container on every node through eBPF and keeps three
+        things for each of them.
+
+        PROFILES    What the container really does: the programs it runs, the
+                    files it opens, its syscalls, capabilities and connections.
+                    > kubectl get containerprofiles -A
+
+        FRAGMENTS   A Software Bill of Behavior (SBoB) is a bundle of fragments:
+                    a base written with the software, an admission fragment added
+                    where it is deployed, overlays added later, and a runtime
+                    fragment for what the container runtime does while it starts
+                    the container. The agent assembles them per container.
+                    Bind a workload by labelling its pod template:
+                    > sbob/user-defined-profile: <name>
+                    Each container then takes the bundle <name>-<container>.
+
+        SIGNATURES  Every fragment is signed. The agent checks each one against a
+                    root-signed trust policy that says who may sign which class.
+                    An unsigned or altered fragment never binds.
+                    > kubectl -n kubescape get cm node-agent-bundle-policy
+
+        Use it to
+          - learn how your software behaves in staging, generalize the learned
+            profiles with bobctl and ship them as a signed SBoB with the image;
+          - bind the SBoB in production and get an alert for anything outside
+            it: a shell, a new binary, a file or a connection it never listed;
+          - let the vendor sign the base and the operator sign the overlays.
+          Alerts need capabilities.runtimeDetection=enable.
+
+        bobctl: https://github.com/k8sstormcenter/bob
 
   2: |
     apiVersion: v1
@@ -16991,10 +17180,58 @@ default capabilities:
       namespace: kubescape
 disable otel:
   1: |+
-    raw: |+
-      Thank you for installing kubescape-operator version 1.41.0-duckling234.
-      kubescape-operator generates suggested network policies. To view them:
-      > kubectl get generatednetworkpolicies -n <namespace>
+    raw: |2+
+                     (\                       /)             _ _ _
+                      \\     .-"""""""-.     //              | | |
+                       \\  .'           '.  //               \_|_/
+                        \\/   \       /   \//                  |
+                         |  (o)       (o)  |                   |
+                         |        ^        |                   |
+                          \   \_______/   /                    |
+                           '.  \_____/  .'                     |
+                             '-._____.-'                       |
+                                 \_/                           |
+
+            #######               \     /            #######
+            ##    ##       .-.     \   /     .-.     ##    ##
+            ##    ##      (   '.  .-'"'-.  .'   )    ##    ##
+            #######        '-.  (#########)  .-'     #######
+            ##    ##           (===========)         ##    ##
+            ##    ##           (###########)         ##    ##
+            #######             '-.=====.-'          #######
+                                     V
+
+        BoB demon, chart 1.41.0-duckling234: the Software Bill of Behavior agent.
+        It watches every container on every node through eBPF and keeps three
+        things for each of them.
+
+        PROFILES    What the container really does: the programs it runs, the
+                    files it opens, its syscalls, capabilities and connections.
+                    > kubectl get containerprofiles -A
+
+        FRAGMENTS   A Software Bill of Behavior (SBoB) is a bundle of fragments:
+                    a base written with the software, an admission fragment added
+                    where it is deployed, overlays added later, and a runtime
+                    fragment for what the container runtime does while it starts
+                    the container. The agent assembles them per container.
+                    Bind a workload by labelling its pod template:
+                    > sbob/user-defined-profile: <name>
+                    Each container then takes the bundle <name>-<container>.
+
+        SIGNATURES  Every fragment is signed. The agent checks each one against a
+                    root-signed trust policy that says who may sign which class.
+                    An unsigned or altered fragment never binds.
+                    > kubectl -n kubescape get cm node-agent-bundle-policy
+
+        Use it to
+          - learn how your software behaves in staging, generalize the learned
+            profiles with bobctl and ship them as a signed SBoB with the image;
+          - bind the SBoB in production and get an alert for anything outside
+            it: a shell, a new binary, a file or a connection it never listed;
+          - let the vendor sign the base and the operator sign the overlays.
+          Alerts need capabilities.runtimeDetection=enable.
+
+        bobctl: https://github.com/k8sstormcenter/bob
 
       WARNING: capabilities.httpDetection=enable but capabilities.runtimeDetection is not enabled. HTTP detection runs on top of runtime detection, so httpDetectionEnabled renders as FALSE in the node-agent configmap. To use it, set capabilities.runtimeDetection=enable.
 
@@ -19803,10 +20040,58 @@ disable otel:
       namespace: kubescape
 minimal capabilities:
   1: |+
-    raw: |+
-      Thank you for installing kubescape-operator version 1.41.0-duckling234.
-      kubescape-operator generates suggested network policies. To view them:
-      > kubectl get generatednetworkpolicies -n <namespace>
+    raw: |2+
+                     (\                       /)             _ _ _
+                      \\     .-"""""""-.     //              | | |
+                       \\  .'           '.  //               \_|_/
+                        \\/   \       /   \//                  |
+                         |  (o)       (o)  |                   |
+                         |        ^        |                   |
+                          \   \_______/   /                    |
+                           '.  \_____/  .'                     |
+                             '-._____.-'                       |
+                                 \_/                           |
+
+            #######               \     /            #######
+            ##    ##       .-.     \   /     .-.     ##    ##
+            ##    ##      (   '.  .-'"'-.  .'   )    ##    ##
+            #######        '-.  (#########)  .-'     #######
+            ##    ##           (===========)         ##    ##
+            ##    ##           (###########)         ##    ##
+            #######             '-.=====.-'          #######
+                                     V
+
+        BoB demon, chart 1.41.0-duckling234: the Software Bill of Behavior agent.
+        It watches every container on every node through eBPF and keeps three
+        things for each of them.
+
+        PROFILES    What the container really does: the programs it runs, the
+                    files it opens, its syscalls, capabilities and connections.
+                    > kubectl get containerprofiles -A
+
+        FRAGMENTS   A Software Bill of Behavior (SBoB) is a bundle of fragments:
+                    a base written with the software, an admission fragment added
+                    where it is deployed, overlays added later, and a runtime
+                    fragment for what the container runtime does while it starts
+                    the container. The agent assembles them per container.
+                    Bind a workload by labelling its pod template:
+                    > sbob/user-defined-profile: <name>
+                    Each container then takes the bundle <name>-<container>.
+
+        SIGNATURES  Every fragment is signed. The agent checks each one against a
+                    root-signed trust policy that says who may sign which class.
+                    An unsigned or altered fragment never binds.
+                    > kubectl -n kubescape get cm node-agent-bundle-policy
+
+        Use it to
+          - learn how your software behaves in staging, generalize the learned
+            profiles with bobctl and ship them as a signed SBoB with the image;
+          - bind the SBoB in production and get an alert for anything outside
+            it: a shell, a new binary, a file or a connection it never listed;
+          - let the vendor sign the base and the operator sign the overlays.
+          Alerts need capabilities.runtimeDetection=enable.
+
+        bobctl: https://github.com/k8sstormcenter/bob
 
       WARNING: capabilities.httpDetection=enable but capabilities.runtimeDetection is not enabled. HTTP detection runs on top of runtime detection, so httpDetectionEnabled renders as FALSE in the node-agent configmap. To use it, set capabilities.runtimeDetection=enable.
 
@@ -22616,10 +22901,57 @@ minimal capabilities:
       namespace: kubescape
 multiple node agents:
   1: |+
-    raw: |+
-      Thank you for installing kubescape-operator version 1.41.0-duckling234.
-      kubescape-operator generates suggested network policies. To view them:
-      > kubectl get generatednetworkpolicies -n <namespace>
+    raw: |2+
+                     (\                       /)             _ _ _
+                      \\     .-"""""""-.     //              | | |
+                       \\  .'           '.  //               \_|_/
+                        \\/   \       /   \//                  |
+                         |  (o)       (o)  |                   |
+                         |        ^        |                   |
+                          \   \_______/   /                    |
+                           '.  \_____/  .'                     |
+                             '-._____.-'                       |
+                                 \_/                           |
+
+            #######               \     /            #######
+            ##    ##       .-.     \   /     .-.     ##    ##
+            ##    ##      (   '.  .-'"'-.  .'   )    ##    ##
+            #######        '-.  (#########)  .-'     #######
+            ##    ##           (===========)         ##    ##
+            ##    ##           (###########)         ##    ##
+            #######             '-.=====.-'          #######
+                                     V
+
+        BoB demon, chart 1.41.0-duckling234: the Software Bill of Behavior agent.
+        It watches every container on every node through eBPF and keeps three
+        things for each of them.
+
+        PROFILES    What the container really does: the programs it runs, the
+                    files it opens, its syscalls, capabilities and connections.
+                    > kubectl get containerprofiles -A
+
+        FRAGMENTS   A Software Bill of Behavior (SBoB) is a bundle of fragments:
+                    a base written with the software, an admission fragment added
+                    where it is deployed, overlays added later, and a runtime
+                    fragment for what the container runtime does while it starts
+                    the container. The agent assembles them per container.
+                    Bind a workload by labelling its pod template:
+                    > sbob/user-defined-profile: <name>
+                    Each container then takes the bundle <name>-<container>.
+
+        SIGNATURES  Every fragment is signed. The agent checks each one against a
+                    root-signed trust policy that says who may sign which class.
+                    An unsigned or altered fragment never binds.
+                    > kubectl -n kubescape get cm node-agent-bundle-policy
+
+        Use it to
+          - learn how your software behaves in staging, generalize the learned
+            profiles with bobctl and ship them as a signed SBoB with the image;
+          - bind the SBoB in production and get an alert for anything outside
+            it: a shell, a new binary, a file or a connection it never listed;
+          - let the vendor sign the base and the operator sign the overlays.
+
+        bobctl: https://github.com/k8sstormcenter/bob
 
   2: |
     apiVersion: batch/v1
@@ -27029,10 +27361,57 @@ multiple node agents:
       namespace: kubescape
 priority class scheduling:
   1: |+
-    raw: |+
-      Thank you for installing kubescape-operator version 1.41.0-duckling234.
-      kubescape-operator generates suggested network policies. To view them:
-      > kubectl get generatednetworkpolicies -n <namespace>
+    raw: |2+
+                     (\                       /)             _ _ _
+                      \\     .-"""""""-.     //              | | |
+                       \\  .'           '.  //               \_|_/
+                        \\/   \       /   \//                  |
+                         |  (o)       (o)  |                   |
+                         |        ^        |                   |
+                          \   \_______/   /                    |
+                           '.  \_____/  .'                     |
+                             '-._____.-'                       |
+                                 \_/                           |
+
+            #######               \     /            #######
+            ##    ##       .-.     \   /     .-.     ##    ##
+            ##    ##      (   '.  .-'"'-.  .'   )    ##    ##
+            #######        '-.  (#########)  .-'     #######
+            ##    ##           (===========)         ##    ##
+            ##    ##           (###########)         ##    ##
+            #######             '-.=====.-'          #######
+                                     V
+
+        BoB demon, chart 1.41.0-duckling234: the Software Bill of Behavior agent.
+        It watches every container on every node through eBPF and keeps three
+        things for each of them.
+
+        PROFILES    What the container really does: the programs it runs, the
+                    files it opens, its syscalls, capabilities and connections.
+                    > kubectl get containerprofiles -A
+
+        FRAGMENTS   A Software Bill of Behavior (SBoB) is a bundle of fragments:
+                    a base written with the software, an admission fragment added
+                    where it is deployed, overlays added later, and a runtime
+                    fragment for what the container runtime does while it starts
+                    the container. The agent assembles them per container.
+                    Bind a workload by labelling its pod template:
+                    > sbob/user-defined-profile: <name>
+                    Each container then takes the bundle <name>-<container>.
+
+        SIGNATURES  Every fragment is signed. The agent checks each one against a
+                    root-signed trust policy that says who may sign which class.
+                    An unsigned or altered fragment never binds.
+                    > kubectl -n kubescape get cm node-agent-bundle-policy
+
+        Use it to
+          - learn how your software behaves in staging, generalize the learned
+            profiles with bobctl and ship them as a signed SBoB with the image;
+          - bind the SBoB in production and get an alert for anything outside
+            it: a shell, a new binary, a file or a connection it never listed;
+          - let the vendor sign the base and the operator sign the overlays.
+
+        bobctl: https://github.com/k8sstormcenter/bob
 
   2: |
     apiVersion: v1
