@@ -1,4 +1,6 @@
 {{ $gates := fromYaml (include "capabilities.gates" .) }}
+BoB demon, chart {{ .Chart.Version }}: the Software Bill of Behavior agent.
+
                (\                       /)             _ _ _
                 \\     .-"""""""-.     //              | | |
                  \\  .'           '.  //               \_|_/
@@ -19,7 +21,6 @@
       #######             '-.=====.-'          #######
                                V
 
-  BoB demon, chart {{ .Chart.Version }}: the Software Bill of Behavior agent.
   It watches every container on every node through eBPF and keeps three
   things for each of them.
 

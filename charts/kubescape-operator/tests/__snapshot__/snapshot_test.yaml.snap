@@ -1,6 +1,8 @@
 all capabilities:
   1: |+
-    raw: |2+
+    raw: |+
+      BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
+
                      (\                       /)             _ _ _
                       \\     .-"""""""-.     //              | | |
                        \\  .'           '.  //               \_|_/
@@ -21,7 +23,6 @@ all capabilities:
             #######             '-.=====.-'          #######
                                      V
 
-        BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
         It watches every container on every node through eBPF and keeps three
         things for each of them.
 
@@ -4188,7 +4189,9 @@ all capabilities:
       namespace: kubescape
 autoscaler mode with sbom sidecar:
   1: |+
-    raw: |2+
+    raw: |+
+      BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
+
                      (\                       /)             _ _ _
                       \\     .-"""""""-.     //              | | |
                        \\  .'           '.  //               \_|_/
@@ -4209,7 +4212,6 @@ autoscaler mode with sbom sidecar:
             #######             '-.=====.-'          #######
                                      V
 
-        BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
         It watches every container on every node through eBPF and keeps three
         things for each of them.
 
@@ -6842,7 +6844,9 @@ autoscaler mode with sbom sidecar:
       namespace: kubescape
 autoscaler mode without sbom sidecar:
   1: |+
-    raw: |2+
+    raw: |+
+      BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
+
                      (\                       /)             _ _ _
                       \\     .-"""""""-.     //              | | |
                        \\  .'           '.  //               \_|_/
@@ -6863,7 +6867,6 @@ autoscaler mode without sbom sidecar:
             #######             '-.=====.-'          #######
                                      V
 
-        BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
         It watches every container on every node through eBPF and keeps three
         things for each of them.
 
@@ -13440,7 +13443,9 @@ cert strategy template, admission enabled, mtls enabled:
                 secretName: storage-tls
 default capabilities:
   1: |+
-    raw: |2+
+    raw: |+
+      BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
+
                      (\                       /)             _ _ _
                       \\     .-"""""""-.     //              | | |
                        \\  .'           '.  //               \_|_/
@@ -13461,7 +13466,6 @@ default capabilities:
             #######             '-.=====.-'          #######
                                      V
 
-        BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
         It watches every container on every node through eBPF and keeps three
         things for each of them.
 
@@ -17180,7 +17184,9 @@ default capabilities:
       namespace: kubescape
 disable otel:
   1: |+
-    raw: |2+
+    raw: |+
+      BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
+
                      (\                       /)             _ _ _
                       \\     .-"""""""-.     //              | | |
                        \\  .'           '.  //               \_|_/
@@ -17201,7 +17207,6 @@ disable otel:
             #######             '-.=====.-'          #######
                                      V
 
-        BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
         It watches every container on every node through eBPF and keeps three
         things for each of them.
 
@@ -20040,7 +20045,9 @@ disable otel:
       namespace: kubescape
 minimal capabilities:
   1: |+
-    raw: |2+
+    raw: |+
+      BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
+
                      (\                       /)             _ _ _
                       \\     .-"""""""-.     //              | | |
                        \\  .'           '.  //               \_|_/
@@ -20061,7 +20068,6 @@ minimal capabilities:
             #######             '-.=====.-'          #######
                                      V
 
-        BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
         It watches every container on every node through eBPF and keeps three
         things for each of them.
 
@@ -22901,7 +22907,9 @@ minimal capabilities:
       namespace: kubescape
 multiple node agents:
   1: |+
-    raw: |2+
+    raw: |+
+      BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
+
                      (\                       /)             _ _ _
                       \\     .-"""""""-.     //              | | |
                        \\  .'           '.  //               \_|_/
@@ -22922,7 +22930,6 @@ multiple node agents:
             #######             '-.=====.-'          #######
                                      V
 
-        BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
         It watches every container on every node through eBPF and keeps three
         things for each of them.
 
@@ -27361,7 +27368,9 @@ multiple node agents:
       namespace: kubescape
 priority class scheduling:
   1: |+
-    raw: |2+
+    raw: |+
+      BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
+
                      (\                       /)             _ _ _
                       \\     .-"""""""-.     //              | | |
                        \\  .'           '.  //               \_|_/
@@ -27382,7 +27391,6 @@ priority class scheduling:
             #######             '-.=====.-'          #######
                                      V
 
-        BoB demon, chart 1.41.0-duckling237: the Software Bill of Behavior agent.
         It watches every container on every node through eBPF and keeps three
         things for each of them.
 
