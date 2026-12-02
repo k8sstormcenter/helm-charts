@@ -1,0 +1,16 @@
+suite: install notes
+templates:
+  - templates/NOTES.txt
+tests:
+  - it: open in green on the art, so trimming the notes cannot shift it
+    asserts:
+      - matchRegexRaw:
+          pattern: '\A\s*\x1b\[32m@{100}\n'
+  - it: end the green after the banner
+    asserts:
+      - matchRegexRaw:
+          pattern: '█\x1b\[0m\n'
+  - it: show how to propose the residual with bobctl
+    asserts:
+      - matchRegexRaw:
+          pattern: 'bobctl propose --shadow shadow\.yaml --bound <base>\.yaml'

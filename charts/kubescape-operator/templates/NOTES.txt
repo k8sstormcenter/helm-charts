@@ -1,67 +1,97 @@
 {{ $gates := fromYaml (include "capabilities.gates" .) }}
-BoB demon, chart {{ .Chart.Version }}: the Software Bill of Behavior agent.
+{{ "\x1b[32m" }}@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@*=+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@-..:-+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%  .=#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@+    .-+%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@    .-*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@+     .-+#@#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@    .:=*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@#      .:=*%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      :=+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@.      .-=*##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#      :-+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@       .-==*#@@@@. :#@@@@  +@@@@@@ :#@@@@@@      .-=+*@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@%       .:=*#@@@@%   -#@@@#  *@@@@@   :+@@@@+      :=++*@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@%        :-=*%@@@=   :+%.++- -%@# *%   :=%@@-      :==++*@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@         .:-+*%@.   .   +*+  +@@  *%=---+#*-.    .:=++=+%@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@:         .:-=+=:::---=+++=   +*%#%@%@%##*++==-:::-====-#@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@          :-++**++====- +:.  :%+**%@@@@@%%####**++++=--%@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@*         .:==+*#*++===---.  =*++=+*#%%###%@@@@@@@%+-:-@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@=               .-+*+=--:.   =-----::..:-=+++#@@@@#:.=@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@+                  ::-:..  .+-:.    :=*##*+-:::#@#::@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@+                   ....  .=:::: :+*=          :+:%@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@#  =@@+                        .::-====.  .-=+-  .   ==@@%%@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@:     %        :-=             ..:-==:     *@@@@- -..:=+==+@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@#             -=*-              .:-=:       .@@@@ -:.:::::%@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@-            :-%:              .:-:  .      %@@@ -:.--  -@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@%           .:+@              .--: .*:     @@@@:=.:%-  @@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@%        :+**::+:        .--. .:@@. #@@@-*-:++-*@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@:.=@@@@@@@@-                        .==:.:=-:    .:==-    -@@%##@@%@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@     :@@@@@@*                            :====-:.     :  -@@@+      -*@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@=        +@@@@@@@@%                              :.      %@@@#          :+@@@@@@@@@@@@@@@
+@@@@@@@@@@+           #@@@@@@@@@@@                            %@@@@@@@#              -*@@@@@@@@@@@@@
+@@@@@@@@@#              =@@@@@@@@@                           :%@@@@@+                  :@@@@@@@@@@@@
+@@@@@@@@@                 :@@@@@@=                           :#%%@-                      @@@@@@@@@@@
+@@@@@@@@%                    #@@@                            .-%.                         #@@@@@@@@@
+@@@@@@@@*                       :                             ..:                          @@@@@@@@@
+@@@@@@@@+                                                    ....                           @@@@@@@@
+@@@@@@@@=                                              ..   .....                           -@@@@@@@
+@@@@@@@@=                                                  .......                           @@@@@@@
+@@@@@@@@#                                                        ..              -@@@@@@@-   -@@@@@@
+@@@@@@@@@     .                                                   .            =@@@@@@@@@@@: :@@@@@@
+@@@@@@@@@  @@@@@@@.                                              :..    -**-  =@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@+               :                            .=-..-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@%*@@@@@#.      ::                           .+=..@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@+      .=                           .==: #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@*           .-=                          .=-: =#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@-             :+-                         .--. .:+*@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@%              .-+:                        .::. .--.=@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@%               :=-                        ...   .. -@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@%                :-.                                :@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@                .:.                                -@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@                 ..                                *@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@                ..                       .--:.     @@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@                                              ..   #@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@%.                   . =+%@@@@@   =    .      .=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@=       .=    :+     @@@@@@@@:      .:   ::   %@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@#           :#%@@@@@@@@@@@@@@@@@#=--=+*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
-               (\                       /)             _ _ _
-                \\     .-"""""""-.     //              | | |
-                 \\  .'           '.  //               \_|_/
-                  \\/   \       /   \//                  |
-                   |  (o)       (o)  |                   |
-                   |        ^        |                   |
-                    \   \_______/   /                    |
-                     '.  \_____/  .'                     |
-                       '-._____.-'                       |
-                           \_/                           |
+░       ░░░      ░░       ░░░░░░░       ░░░      ░░        ░  ░░░░  ░░      ░░   ░░░  ░░░░░░
+▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒   ▒▒   ▒  ▒▒▒▒  ▒    ▒▒  ▒▒▒▒▒▒
+▓       ▓▓  ▓▓▓▓  ▓       ▓▓▓▓▓▓▓  ▓▓▓▓  ▓  ▓▓▓▓  ▓      ▓▓▓        ▓  ▓▓▓▓  ▓  ▓  ▓  ▓▓▓▓▓▓
+█  ████  █  ████  █  ████  ██████  ████  █        █  ███████  █  █  █  ████  █  ██    ██████
+█       ███      ██       ███████       ██  ████  █        █  ████  ██      ██  ███   ██████
+░  ░░░░  ░░      ░░        ░░      ░░  ░░░░  ░        ░░      ░░░░░░░       ░░░      ░░       ░░░      ░░░░░░░       ░░        ░  ░░░░  ░░      ░░  ░░░░  ░        ░
+▒  ▒  ▒  ▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒
+▓        ▓  ▓▓▓▓  ▓▓▓▓  ▓▓▓▓  ▓▓▓▓▓▓▓        ▓      ▓▓▓▓      ▓▓▓▓▓▓▓       ▓▓  ▓▓▓▓  ▓  ▓▓▓▓  ▓▓      ▓▓▓▓▓▓▓       ▓▓      ▓▓▓        ▓  ▓▓▓▓  ▓▓  ▓▓  ▓▓      ▓▓▓
+█   ██   █        ████  ████  ████  █  ████  █  █████████████  ██████  ███████  ████  █  ████  ███████  ██████  ████  █  ███████  ████  █        ███    ███  ███████
+█  ████  █  ████  ████  █████      ██  ████  █        ██      ███████  ████████      ██       ███      ███████       ██        █  ████  █  ████  ████  ████        █{{ "\x1b[0m" }}
 
-      #######               \     /            #######
-      ##    ##       .-.     \   /     .-.     ##    ##
-      ##    ##      (   '.  .-'"'-.  .'   )    ##    ##
-      #######        '-.  (#########)  .-'     #######
-      ##    ##           (===========)         ##    ##
-      ##    ##           (###########)         ##    ##
-      #######             '-.=====.-'          #######
-                               V
+  # learned profile of every container (its shadow)
+  kubectl get containerprofiles -n <namespace>
 
-  It watches every container on every node through eBPF and keeps three
-  things for each of them.
+  # runtime fragment, learned while the runtime starts each container
+  kubectl get containerprofiles -n <namespace> -l sbob/fragment-class=runtime
 
-  PROFILES    What the container really does: the programs it runs, the
-              files it opens, its syscalls, capabilities and connections.
-              > kubectl get containerprofiles -A
+  # bind a workload: label its pod template
+  sbob/user-defined-profile: <binding>
+
+  # fragments of one bound container: base, admission, overlays, runtime
+  kubectl get containerprofiles -n <namespace> -l sbob/bundle=<binding>-<container> -L sbob/fragment-class
 {{- if $gates.effective.hostProfileServiceEnabled }}
-              The node itself is profiled too, in parts: kernel, packages,
-              runtime and custom.
+
+  # host fragments of each node: kernel, packages, runtime, session, custom
+  kubectl get containerprofiles -n {{ .Values.ksNamespace }} -l kubescape.io/workload-kind=Node -L kubescape.io/workload-container-name
 {{- end }}
-
-  FRAGMENTS   A Software Bill of Behavior (SBoB) is a bundle of fragments:
-              a base written with the software, an admission fragment added
-              where it is deployed, overlays added later, and a runtime
-              fragment for what the container runtime does while it starts
-              the container. The agent assembles them per container.
-              Bind a workload by labelling its pod template:
-              > sbob/user-defined-profile: <name>
-              Each container then takes the bundle <name>-<container>.
-
-  SIGNATURES  Every fragment is signed. The agent checks each one against a
-              root-signed trust policy that says who may sign which class.
-              An unsigned or altered fragment never binds.
 {{- if .Values.nodeAgent.bundleTrustPolicy.enabled }}
-              > kubectl -n {{ .Values.ksNamespace }} get cm {{ .Values.nodeAgent.name }}-bundle-policy
-{{- else }}
-              Bundles stay off until nodeAgent.bundleTrustPolicy.enabled=true.
+
+  # who may sign which fragment class
+  kubectl -n {{ .Values.ksNamespace }} get cm {{ .Values.nodeAgent.name }}-bundle-policy
 {{- end }}
 
-  Use it to
-    - learn how your software behaves in staging, generalize the learned
-      profiles with bobctl and ship them as a signed SBoB with the image;
-    - bind the SBoB in production and get an alert for anything outside
-      it: a shell, a new binary, a file or a connection it never listed;
-    - let the vendor sign the base and the operator sign the overlays.
-{{- if ne .Values.capabilities.runtimeDetection "enable" }}
-    Alerts need capabilities.runtimeDetection=enable.
-{{- end }}
+  # residual: what a bound container did that its fragments do not cover
+  kubectl get containerprofile <learned profile> -n <namespace> -o yaml > shadow.yaml
+  kubectl get containerprofile <fragment> -n <namespace> -o yaml > <fragment>.yaml
+  bobctl propose --shadow shadow.yaml --bound <base>.yaml --bound <overlay>.yaml --out residual.yaml
 
-  bobctl: https://github.com/k8sstormcenter/bob
-
+  bobctl: https://github.com/k8sstormcenter/bob/releases
 {{- range $gates.warnings }}
 
 WARNING: {{ . }}

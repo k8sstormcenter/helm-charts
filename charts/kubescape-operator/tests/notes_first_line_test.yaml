@@ -1,8 +1,0 @@
-suite: install notes
-templates:
-  - templates/NOTES.txt
-tests:
-  - it: open with the title, so trimming the notes leaves the art aligned
-    asserts:
-      - matchRegexRaw:
-          pattern: '\A\s*BoB demon, chart \S+: the Software Bill of Behavior agent\.\n\n {15}\(\\'
