@@ -301,8 +301,8 @@ storage:
 
   # -- source code: https://github.com/kubescape/storage
   image:
-    repository: docker.io/entlein/duckling
-    tag: storage-m3-99065793
+    repository: docker.io/billofbehavior/bob-keeper
+    tag: m3-99065793
     digest: sha256:2769bb39070f6056c7c004e0c875acb634a2fe91a52d65223f974ee2ea69de0e
     pullPolicy: IfNotPresent
 
@@ -354,10 +354,7 @@ nodeAgent:
   # GC is not aggressive enough.
   gomemlimitPercentage: 0.8
   image:
-    # PRIVATE image: installs require an image pull secret — set
-    # imagePullSecrets (and optionally the imagePullSecret generator) with
-    # docker.io credentials authorized for entlein/duckling.
-    repository: docker.io/entlein/duckling
+    repository: docker.io/billofbehavior/bob-daemon
     tag: v0.1.0-m3-713b62b5
     digest: sha256:ce7cf3dbc4a9561805fe50f3d673e4afef405b82994d2170c2fc615a174cfc14
     pullPolicy: IfNotPresent
