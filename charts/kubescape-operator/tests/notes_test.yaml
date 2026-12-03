@@ -14,3 +14,10 @@ tests:
     asserts:
       - matchRegexRaw:
           pattern: 'bobctl propose --shadow shadow\.yaml --bound <base>\.yaml'
+  - it: show how to bind a host and that its fragments live in the agent's namespace
+    set:
+      capabilities.hostProfileService: enable
+      ksNamespace: kubescape
+    asserts:
+      - matchRegexRaw:
+          pattern: '# bind a host: label its node; its fragments must be in kubescape\n  kubectl label node <node> sbob/user-defined-profile=<binding>\n'
