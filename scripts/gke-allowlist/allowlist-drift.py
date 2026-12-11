@@ -24,7 +24,7 @@ import yaml
 
 def render_node_agent(chart, values, sets, wrapper):
     prefix = "kubescape-operator." if wrapper else ""
-    show = ("charts/kubescape-operator/templates/node-agent/daemonset.yaml"
+    show = ("charts/bob-daemon/templates/node-agent/daemonset.yaml"
             if wrapper else "templates/node-agent/daemonset.yaml")
     cmd = ["helm", "template", "na", chart, "--kube-version", "1.33.0",
            "--show-only", show,

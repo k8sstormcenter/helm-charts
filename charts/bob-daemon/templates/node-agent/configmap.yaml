@@ -1,0 +1,86 @@
+{{- $components := fromYaml (include "components" .) }}
+{{- $configurations := fromYaml (include "configurations" .) }}
+{{- $gates := (fromYaml (include "capabilities.gates" .)).effective }}
+{{- if $components.nodeAgent.enabled }}
+{{/* validate that either alertCRD.scopeClustered or alertCRD.scopeNamespaced defined when the capability enabled */}}
+{{- if eq .Values.capabilities.runtimeDetection "enable" }}
+{{- if and (not .Values.alertCRD.scopeNamespaced) (not .Values.alertCRD.scopeClustered) }}
+{{- fail "Runtime detection is enabled, but the Runtime rule alert binding CRD is not configured to be created neither in the cluster scope nor namespace scope (set alertCRD.scopeClustered or alertCRD.scopeNamepaced)" }}
+{{- end }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.nodeAgent.name }}
+  namespace: {{ .Values.ksNamespace }}
+  annotations:
+    {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
+  labels:
+    {{- include "bob-daemon.labels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" .Values.nodeAgent.name "tier" .Values.global.namespaceTier) | nindent 4 }}
+    kubescape.io/tier: "core"
+data:
+  config.json: |
+    {
+        "applicationProfileServiceEnabled": {{ $configurations.runtimeObservability }},
+        "prometheusExporterEnabled": {{ eq .Values.nodeAgent.config.prometheusExporter "enable" }},
+        "runtimeDetectionEnabled": {{ eq .Values.capabilities.runtimeDetection "enable" }},
+        "httpDetectionEnabled": {{ $gates.httpDetectionEnabled }},
+        "hostProfileServiceEnabled": {{ $gates.hostProfileServiceEnabled }},
+        "directAlerts": {"enabled": {{ .Values.nodeAgent.directAlerts.enabled }}, "port": {{ .Values.nodeAgent.directAlerts.port }}, "jwtPublicKeyPath": "/etc/node-agent-direct/public.pem", "windowBytes": {{ .Values.nodeAgent.directAlerts.windowBytes | int64 }}},
+        "networkServiceEnabled": {{ eq .Values.capabilities.networkPolicyService "enable" }},
+        "hostNetworkSensorEnabled": {{ eq .Values.nodeAgent.config.hostNetworkSensor "enable" }},
+        "dnsReportFailures": {{ .Values.nodeAgent.config.dnsReportFailures }},
+        "nestedContainersEnabled": {{ .Values.nodeAgent.config.nestedContainers.enabled }},
+        "nestedContainerRules": {{ .Values.nodeAgent.config.nestedContainers.rules | toJson }},
+        "hostSensorEnabled": {{ .Values.nodeAgent.config.hostSensor.enabled }},
+        "hostSensorInterval": "{{ .Values.nodeAgent.config.hostSensor.interval }}",
+        "maxImageSize": {{ .Values.kubevuln.config.maxImageSize }},
+        "maxSBOMSize": {{ .Values.kubevuln.config.maxSBOMSize }},
+        "sbomGenerationEnabled": {{ eq .Values.capabilities.nodeSbomGeneration "enable" }},
+        "enableEmbeddedSBOMs": {{ eq .Values.capabilities.scanEmbeddedSBOMs "enable" }},
+        "seccompServiceEnabled": {{ eq .Values.capabilities.seccompProfileService "enable" }},
+        "seccompProfileBackend": "{{ .Values.capabilities.seccompProfileBackend }}",
+        "initialDelay": "{{ .Values.nodeAgent.config.learningPeriod }}",
+        "updateDataPeriod": "{{ .Values.nodeAgent.config.updatePeriod }}",
+        "hostProfileUpdateDataPeriod": "{{ .Values.nodeAgent.config.hostProfileUpdatePeriod }}",
+        "maxSniffingTimePerContainer": "{{ .Values.nodeAgent.config.maxLearningPeriod }}",
+        {{- if .Values.nodeAgent.bundleTrustPolicy.enabled }}
+        "bundleTrustPolicyPath": "/etc/bundle/trust-policy.json",
+        {{- end }}
+        {{- if ne .Values.includeNamespaces "" }}
+        "includeNamespaces": "{{ .Values.includeNamespaces }}",
+        {{- else if ne .Values.excludeNamespaces "" }}
+        "excludeNamespaces": "{{ .Values.excludeNamespaces }}",
+        {{- end }}
+        "excludeLabels": {{- .Values.excludeLabels | toJson }},
+        "exporters": {
+          "alertManagerExporterUrls": {{- .Values.nodeAgent.config.alertManagerExporterUrls | toJson }},
+          "stdoutExporter": {{- .Values.nodeAgent.config.stdoutExporter }},
+          "syslogExporterURL": "{{- .Values.nodeAgent.config.syslogExporterURL }}"
+        },
+        "excludeJsonPaths": {{- .Values.configurations.excludeJsonPaths | toJson }},
+        "ruleCooldown": {
+            "ruleCooldownDuration": "{{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownDuration }}",
+            "ruleCooldownAfterCount": {{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownAfterCount }},
+            "ruleCooldownOnProfileFailure": {{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownOnProfileFailure }},
+            "ruleCooldownMaxSize": {{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownMaxSize }}
+        },
+        "alertDeduplication": {
+            "bypass": {{ .Values.nodeAgent.config.alertDeduplication.bypass }}
+        },
+        "eventDedup": {
+            "enabled": {{ .Values.nodeAgent.config.eventDedup.enabled }}
+        },
+        "fim": {
+            "dedupConfig": {
+                "dedupEnabled": {{ .Values.nodeAgent.config.fim.dedupConfig.dedupEnabled }}
+            }
+        },
+        "scanFailureReporting": {{ .Values.nodeAgent.config.scanFailureReporting | default false }},
+        {{- $suggester := .Values.nodeAgent.config.suggester | default (dict "enabled" false) }}
+        {{- if not (hasKey $suggester "skipNamespaces") }}
+        {{- $_ := set $suggester "skipNamespaces" (list "kube-system" .Values.ksNamespace) }}
+        {{- end }}
+        "suggester": {{ $suggester | toJson }}
+    }
+{{- end }}
