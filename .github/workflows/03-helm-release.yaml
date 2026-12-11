@@ -7,7 +7,7 @@ on:
         type: choice
         description: What chart do you want to release?
         options:
-          - kubescape-operator
+          - bob-daemon
       HELM_E2E_TEST:
         required: false
         default: true
@@ -89,7 +89,7 @@ jobs:
         run: |
           set +e
           scripts/gke-allowlist/check-drift.sh \
-            charts/kubescape-operator \
+            charts/bob-daemon \
             gke-allowlist/armo-kubescape-node-agent-1.40-v2.yaml
           rc=$?
           set -e
@@ -151,8 +151,8 @@ jobs:
       - name: Package charts
         run: |
           mkdir -p .cr-release-packages/
-          helm dependency update charts/kubescape-operator
-          helm package charts/kubescape-operator --destination .cr-release-packages/
+          helm dependency update charts/bob-daemon
+          helm package charts/bob-daemon --destination .cr-release-packages/
 
       - name: Attest chart provenance
         if: hashFiles('.cr-release-packages/*.tgz') != ''

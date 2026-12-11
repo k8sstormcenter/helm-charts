@@ -28,7 +28,7 @@ gradual rollout). The release drift gate (below) catches that before release.
 
 ```bash
 # public kubescape chart
-scripts/gke-allowlist/check-drift.sh charts/kubescape-operator \
+scripts/gke-allowlist/check-drift.sh charts/bob-daemon \
   gke-allowlist/armo-kubescape-node-agent-1.40-v2.yaml
 ```
 Exit 0 = covered; exit 2 = drift (the render needs something the allowlist lacks — the output names

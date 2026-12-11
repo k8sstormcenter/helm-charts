@@ -7,7 +7,7 @@ on:
         type: choice
         description: What chart do you want to release?
         options: 
-        - kubescape-operator
+        - bob-daemon
 
   workflow_call:
     inputs:
@@ -63,8 +63,8 @@ jobs:
       - name: Package charts
         run: |
           mkdir -p .cr-release-packages/
-          helm dependency update charts/kubescape-operator
-          helm package charts/kubescape-operator --destination .cr-release-packages/
+          helm dependency update charts/bob-daemon
+          helm package charts/bob-daemon --destination .cr-release-packages/
 
       - name: Attest chart provenance
         if: hashFiles('.cr-release-packages/*.tgz') != ''
