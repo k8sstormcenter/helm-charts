@@ -19,7 +19,7 @@ metadata:
   name: {{ .Values.nodeAgent.name }}-bundle-policy
   namespace: {{ .Values.ksNamespace }}
   labels:
-    kubescape.io/ignore: "true"
+    sbob/ignore: "true"
 data:
   trust-policy.json: |
     {

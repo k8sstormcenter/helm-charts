@@ -16,7 +16,6 @@ clusterName: "cluster"
 # The namespace for running the chart
 # If you wish to run the chart in a different namespace, make sure to update this value
 ksNamespace: kubescape
-ksLabel: kubescape
 
 # Additional annotations and labels that should be applied to all resources
 additionalAnnotations: {}
@@ -183,9 +182,6 @@ global:
   cloudConfig: ks-cloud-config
   proxySecretDirectory: proxy-support
   configMapsDirectory: configs
-  kubescapePsp:
-    name: ks-allow-privileged
-    enabled: false
   networkPolicy:
     enabled: false
     createEgressRules: false

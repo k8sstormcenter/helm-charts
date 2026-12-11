@@ -64,10 +64,10 @@ helm.sh/chart: {{ include "bob-daemon.chart" . }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | replace "+" "_" | quote }}
 {{- end }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
-app.kubernetes.io/part-of: kubescape
+app.kubernetes.io/part-of: bob-daemon
 app: {{ .app }}
 tier: {{ .tier }}
-kubescape.io/ignore: "true"
+sbob/ignore: "true"
 {{- if .Values.additionalLabels }}
 {{ toYaml .Values.additionalLabels }}
 {{- end }}
