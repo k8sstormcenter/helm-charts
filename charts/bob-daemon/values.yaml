@@ -298,8 +298,8 @@ storage:
   # -- source code: https://github.com/kubescape/storage
   image:
     repository: docker.io/entlein/duckling
-    tag: storage-m3-f2be0146
-    digest: sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+    tag: m3-e99f09c4
+    digest: sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
     pullPolicy: IfNotPresent
 
   nodeSelector:

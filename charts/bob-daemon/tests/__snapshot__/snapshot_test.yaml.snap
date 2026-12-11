@@ -3577,7 +3577,7 @@ all capabilities:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -6276,7 +6276,7 @@ autoscaler mode with sbom sidecar:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -8893,7 +8893,7 @@ autoscaler mode without sbom sidecar:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -9648,7 +9648,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -10077,7 +10077,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -10773,7 +10773,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -11465,7 +11465,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -11898,7 +11898,7 @@ cert strategy template, admission disabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -12272,7 +12272,7 @@ cert strategy template, admission disabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -12745,7 +12745,7 @@ cert strategy template, admission enabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -13258,7 +13258,7 @@ cert strategy template, admission enabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -16487,7 +16487,7 @@ default capabilities:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -19357,7 +19357,7 @@ disable otel:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -22177,7 +22177,7 @@ minimal capabilities:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -26516,7 +26516,7 @@ multiple node agents:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -29418,7 +29418,7 @@ priority class scheduling:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:storage-m3-f2be0146@sha256:9a63991cc654b2cb222fd916a26042e4db081732dd6947a43f441e68d9587c07
+              image: docker.io/entlein/duckling:m3-e99f09c4@sha256:e8c87c23464747255f125c668e140f9954fd88478ab54dfe1f5629f63d95f27c
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
