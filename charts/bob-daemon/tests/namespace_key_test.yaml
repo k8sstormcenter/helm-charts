@@ -1,0 +1,26 @@
+suite: Install namespace key
+templates:
+  - configs/components-configmap.yaml
+tests:
+  - it: installs into honey by default
+    set:
+      clusterName: kind-kind
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: honey
+  - it: accepts the old key when it names the same namespace
+    set:
+      clusterName: kind-kind
+      ksNamespace: honey
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: honey
+  - it: refuses the old key when it names another namespace
+    set:
+      clusterName: kind-kind
+      ksNamespace: kubescape
+    asserts:
+      - failedTemplate:
+          errorMessage: "ksNamespace is no longer read; set namespace: kubescape"

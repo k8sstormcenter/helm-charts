@@ -21,6 +21,9 @@ runtimeObservability: {{ eq .Values.capabilities.runtimeObservability "enable" }
 {{- end -}}
 
 {{- define "components" -}}
+{{- if and .Values.ksNamespace (ne .Values.ksNamespace .Values.namespace) }}
+{{- fail (printf "ksNamespace is no longer read; set namespace: %s" .Values.ksNamespace) }}
+{{- end }}
 nodeAgent:
   enabled: {{ or
    (eq .Values.capabilities.runtimeObservability "enable")
