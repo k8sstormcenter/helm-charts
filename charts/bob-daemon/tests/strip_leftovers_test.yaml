@@ -37,12 +37,9 @@ tests:
   - it: node agent writes profiles only through profiles.sbob
     template: node-agent/clusterrole.yaml
     asserts:
-      - contains:
-          path: rules
-          content:
-            apiGroups: ["spdx.softwarecomposition.kubescape.io"]
-            resources: ["containerprofiles"]
-            verbs: ["get", "watch", "list", "delete"]
+      - notMatchRegex:
+          path: rules[*].apiGroups[0]
+          pattern: ^spdx\.softwarecomposition\.kubescape\.io$
       - contains:
           path: rules
           content:
