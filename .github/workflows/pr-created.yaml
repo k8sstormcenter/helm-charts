@@ -21,4 +21,4 @@ jobs:
           fetch-depth: 0
 
       - name: Run Helm Unittests
-        run: docker run --rm --name unittest --volume "$(pwd)":/apps helmunittest/helm-unittest charts/bob-daemon/
+        run: docker run --rm --name unittest --volume "$(pwd)":/apps helmunittest/helm-unittest:3.19.0-1.0.3 charts/bob-daemon/
