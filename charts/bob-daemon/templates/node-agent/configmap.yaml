@@ -26,7 +26,7 @@ data:
         "runtimeDetectionEnabled": {{ eq .Values.capabilities.runtimeDetection "enable" }},
         "httpDetectionEnabled": {{ $gates.httpDetectionEnabled }},
         "hostProfileServiceEnabled": {{ $gates.hostProfileServiceEnabled }},
-        "directAlerts": {"enabled": {{ .Values.nodeAgent.directAlerts.enabled }}, "port": {{ .Values.nodeAgent.directAlerts.port }}, "jwtPublicKeyPath": "/etc/node-agent-direct/public.pem", "windowBytes": {{ .Values.nodeAgent.directAlerts.windowBytes | int64 }}},
+        "directAlerts": {"enabled": {{ .Values.nodeAgent.directAlerts.enabled }}, "port": {{ .Values.nodeAgent.directAlerts.port }}, "jwtPublicKeyPath": "/etc/bob-daemon-direct/public.pem", "windowBytes": {{ .Values.nodeAgent.directAlerts.windowBytes | int64 }}},
         "networkServiceEnabled": {{ eq .Values.capabilities.networkPolicyService "enable" }},
         "hostNetworkSensorEnabled": {{ eq .Values.nodeAgent.config.hostNetworkSensor "enable" }},
         "dnsReportFailures": {{ .Values.nodeAgent.config.dnsReportFailures }},

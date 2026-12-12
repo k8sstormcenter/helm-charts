@@ -128,7 +128,7 @@ Parameters:
 {{- end }}
 {{- if .Values.nodeAgent.directAlerts.enabled }}
 - name: direct-jwt
-  mountPath: /etc/node-agent-direct
+  mountPath: /etc/bob-daemon-direct
   readOnly: true
 {{- end }}
 {{- if .Values.nodeAgent.volumeMounts }}
