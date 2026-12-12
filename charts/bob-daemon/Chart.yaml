@@ -22,7 +22,7 @@ version: 1.41.0-duckling256
 # follow Semantic Versioning. They should reflect the version the application is using.
 # It is recommended to use it with quotes.
 
-appVersion: "v0.1.0-subtract-ecde94cd"
+appVersion: "v0.1.0-m3-1969ebfe"
 
 maintainers:
 - name: k8sstormcenter

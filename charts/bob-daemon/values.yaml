@@ -1,9 +1,7 @@
-# Default values for the Kubescape operator chart
-
 # -- Overrides the name of the helm chart
 nameOverride: ""
 # -- Overrides the full name of the helm chart
-fullnameOverride: "kubescape"
+fullnameOverride: "bob-daemon"
 
 # -----------------------------------------------------------------------------------------
 # ------------------------------- Basic ---------------------------------------------------
@@ -40,14 +38,11 @@ logger:
 
 # Targeted scanning
 # If you wish to exclude specific namespaces from scanning, provide the comma-separated list here
-# entlein#8: kubescape is NOT excluded — honey/deception workloads co-located with the stack
-# must be traced/learned/detected. node-agent still skips its OWN pods (config.go E1).
 excludeNamespaces: "kube-system,kube-public,kube-node-lease,kubeconfig,gmp-system,gmp-public"
 # If you wish to scan only specific namespaces, provide the comma-separated list here (takes precedence over excludeNamespaces)
 includeNamespaces: ""
 # If you wish to exclude workloads having specific labels from scanning, provide them here as a map
 excludeLabels:
-  # "app.kubernetes.io/component": ["kubescape"]
 
 # Additional volumes applied to all containers
 volumes: []
@@ -211,7 +206,6 @@ operator:
   name: bob-operator
 
   image:
-    # -- source code: https://github.com/kubescape/operator
     repository: docker.io/entlein/duckling
     tag: operator-dc7da08b
     pullPolicy: IfNotPresent
@@ -276,8 +270,6 @@ kubevuln:
 
 # +++++++++++++++++++++++++++++++ Storage ++++++++++++++++++++++++++++++++++++++++++++++++
 
-# Values for the Kubescape Storage service that Kubescape uses for its internal
-# purposes like storage
 storage:
   # Values or the Aggregated APIServer
   name: bob-keeper
@@ -295,7 +287,6 @@ storage:
     type: ClusterIP
     annotations: {}
 
-  # -- source code: https://github.com/kubescape/storage
   image:
     repository: docker.io/entlein/duckling
     tag: m3-593dab98
