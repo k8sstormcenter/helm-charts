@@ -17,7 +17,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -61,7 +61,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: config
         sbob/tier: core
@@ -91,7 +91,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -112,7 +112,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -134,7 +134,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
@@ -595,7 +595,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -774,7 +774,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -854,7 +854,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -873,7 +873,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -1141,7 +1141,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: all-rules-all-pods
@@ -1199,7 +1199,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: default-rules
@@ -1982,7 +1982,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -2003,7 +2003,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -2082,7 +2082,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -2112,7 +2112,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -2141,7 +2141,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -2169,7 +2169,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -2197,7 +2197,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -2215,7 +2215,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -2274,7 +2274,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-scc
@@ -2300,7 +2300,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -2328,7 +2328,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -2350,7 +2350,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-ca
@@ -2373,7 +2373,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-tls
@@ -2392,7 +2392,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -2419,7 +2419,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -2476,7 +2476,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -2605,7 +2605,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -2661,7 +2661,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -2680,7 +2680,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -2869,7 +2869,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -2937,7 +2937,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -2981,7 +2981,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -3007,7 +3007,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator-scc
@@ -3033,7 +3033,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -3062,7 +3062,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -3085,7 +3085,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-proxy-certificate
@@ -3104,7 +3104,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -3130,7 +3130,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -3203,7 +3203,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper:system:auth-delegator
@@ -3228,7 +3228,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -3267,7 +3267,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -3286,7 +3286,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -3408,7 +3408,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -3467,7 +3467,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -3491,7 +3491,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-auth-reader
@@ -3517,7 +3517,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-scc
@@ -3543,7 +3543,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: seccompprofiles.kubescape.io
@@ -3867,7 +3867,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -3896,7 +3896,7 @@ all capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -3920,7 +3920,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -3964,7 +3964,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: config
         sbob/tier: core
@@ -3994,7 +3994,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -4015,7 +4015,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
@@ -4476,7 +4476,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -4655,7 +4655,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -4735,7 +4735,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -4787,7 +4787,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -4808,7 +4808,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -4884,7 +4884,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -4914,7 +4914,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -4943,7 +4943,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -4971,7 +4971,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -4999,7 +4999,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -5017,7 +5017,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -5045,7 +5045,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -5053,7 +5053,7 @@ autoscaler mode with sbom sidecar:
   29: |
     apiVersion: v1
     data:
-      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: bob\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling256\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-m3-1969ebfe\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 55978a40d2fa64e08dcdcaef0ae4f32e70ec74b5dc70627b44469cda5f95a180\n        checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c\n        checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - emptyDir:\n          medium: Memory\n          sizeLimit: 10Mi\n        name: sbom-comm\n      - emptyDir: {}\n        name: sbom-scanner-tmp\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: sbom-scanner\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-1969ebfe\"\n        imagePullPolicy: IfNotPresent\n        command: \n          - /usr/bin/sbom-scanner\n        securityContext:\n          runAsUser: 0\n          readOnlyRootFilesystem: true\n          capabilities:\n            drop: [\"ALL\"]\n        resources:\n          limits:\n            cpu: 1000m\n            memory: 4Gi\n          requests:\n            cpu: 50m\n            memory: 256Mi\n        env:\n          - name: GOMEMLIMIT\n            value: \"3276MiB\"\n          - name: SOCKET_PATH\n            value: \"/sbom-comm/scanner.sock\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: CLUSTER_NAME\n            value: \"kind-kind\"\n        volumeMounts:\n          - mountPath: /sbom-comm\n            name: sbom-comm\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /tmp\n            name: sbom-scanner-tmp\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: SBOM_SCANNER_SOCKET\n            value: \"/sbom-comm/scanner.sock\"\n          - name: SCANNER_MEMORY_LIMIT\n            value: \"4Gi\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-1969ebfe\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: sbom-comm\n            mountPath: /sbom-comm\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
+      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: bob\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling257\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-m3-1969ebfe\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 55978a40d2fa64e08dcdcaef0ae4f32e70ec74b5dc70627b44469cda5f95a180\n        checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c\n        checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - emptyDir:\n          medium: Memory\n          sizeLimit: 10Mi\n        name: sbom-comm\n      - emptyDir: {}\n        name: sbom-scanner-tmp\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: sbom-scanner\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-1969ebfe\"\n        imagePullPolicy: IfNotPresent\n        command: \n          - /usr/bin/sbom-scanner\n        securityContext:\n          runAsUser: 0\n          readOnlyRootFilesystem: true\n          capabilities:\n            drop: [\"ALL\"]\n        resources:\n          limits:\n            cpu: 1000m\n            memory: 4Gi\n          requests:\n            cpu: 50m\n            memory: 256Mi\n        env:\n          - name: GOMEMLIMIT\n            value: \"3276MiB\"\n          - name: SOCKET_PATH\n            value: \"/sbom-comm/scanner.sock\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: CLUSTER_NAME\n            value: \"kind-kind\"\n        volumeMounts:\n          - mountPath: /sbom-comm\n            name: sbom-comm\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /tmp\n            name: sbom-scanner-tmp\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: SBOM_SCANNER_SOCKET\n            value: \"/sbom-comm/scanner.sock\"\n          - name: SCANNER_MEMORY_LIMIT\n            value: \"4Gi\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-1969ebfe\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: sbom-comm\n            mountPath: /sbom-comm\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
     kind: ConfigMap
     metadata:
       annotations: null
@@ -5065,7 +5065,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -5088,7 +5088,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-ca
@@ -5111,7 +5111,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-tls
@@ -5130,7 +5130,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -5157,7 +5157,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -5214,7 +5214,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -5343,7 +5343,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -5399,7 +5399,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -5418,7 +5418,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -5593,7 +5593,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -5649,7 +5649,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -5675,7 +5675,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -5704,7 +5704,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -5722,7 +5722,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -5752,7 +5752,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls-ca
@@ -5775,7 +5775,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls
@@ -5794,7 +5794,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -5867,7 +5867,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper:system:auth-delegator
@@ -5892,7 +5892,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -5934,7 +5934,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -5953,7 +5953,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -6078,7 +6078,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -6102,7 +6102,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-auth-reader
@@ -6128,7 +6128,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: seccompprofiles.kubescape.io
@@ -6452,7 +6452,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -6481,7 +6481,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -6505,7 +6505,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -6549,7 +6549,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: config
         sbob/tier: core
@@ -6579,7 +6579,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -6600,7 +6600,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
@@ -7061,7 +7061,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -7240,7 +7240,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -7320,7 +7320,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -7372,7 +7372,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -7393,7 +7393,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -7469,7 +7469,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -7499,7 +7499,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -7528,7 +7528,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -7556,7 +7556,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -7584,7 +7584,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -7602,7 +7602,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -7630,7 +7630,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -7638,7 +7638,7 @@ autoscaler mode without sbom sidecar:
   29: |
     apiVersion: v1
     data:
-      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: bob\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling256\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-m3-1969ebfe\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 55978a40d2fa64e08dcdcaef0ae4f32e70ec74b5dc70627b44469cda5f95a180\n        checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c\n        checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-1969ebfe\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
+      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: bob\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling257\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-m3-1969ebfe\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 55978a40d2fa64e08dcdcaef0ae4f32e70ec74b5dc70627b44469cda5f95a180\n        checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c\n        checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-1969ebfe\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
     kind: ConfigMap
     metadata:
       annotations: null
@@ -7650,7 +7650,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -7673,7 +7673,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-ca
@@ -7696,7 +7696,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-tls
@@ -7715,7 +7715,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -7742,7 +7742,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -7799,7 +7799,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -7928,7 +7928,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -7984,7 +7984,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -8003,7 +8003,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -8178,7 +8178,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -8234,7 +8234,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -8260,7 +8260,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -8289,7 +8289,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -8307,7 +8307,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -8337,7 +8337,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls-ca
@@ -8360,7 +8360,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls
@@ -8379,7 +8379,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -8452,7 +8452,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper:system:auth-delegator
@@ -8477,7 +8477,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -8519,7 +8519,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -8538,7 +8538,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -8663,7 +8663,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -8687,7 +8687,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-auth-reader
@@ -8713,7 +8713,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: seccompprofiles.kubescape.io
@@ -9037,7 +9037,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -9066,7 +9066,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -9085,7 +9085,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -9245,7 +9245,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -9271,7 +9271,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -9391,7 +9391,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -9551,7 +9551,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -9576,7 +9576,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-certgen-bob
@@ -9601,7 +9601,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-certgen-bob
@@ -9626,7 +9626,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-certgen
@@ -9652,7 +9652,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-certgen
@@ -9678,7 +9678,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -9873,7 +9873,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-bob
@@ -9898,7 +9898,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-bob
@@ -9923,7 +9923,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -9949,7 +9949,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -9975,7 +9975,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -10002,7 +10002,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -10058,7 +10058,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -10296,7 +10296,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -10322,7 +10322,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -10442,7 +10442,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-bob
@@ -10467,7 +10467,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-bob
@@ -10492,7 +10492,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -10518,7 +10518,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -10544,7 +10544,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -10571,7 +10571,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -10627,7 +10627,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -10865,7 +10865,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -10890,7 +10890,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-certgen-bob
@@ -10915,7 +10915,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-certgen-bob
@@ -10940,7 +10940,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-certgen
@@ -10966,7 +10966,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-certgen
@@ -10992,7 +10992,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -11187,7 +11187,7 @@ cert strategy template, admission disabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -11347,7 +11347,7 @@ cert strategy template, admission disabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -11373,7 +11373,7 @@ cert strategy template, admission disabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -11493,7 +11493,7 @@ cert strategy template, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -11653,7 +11653,7 @@ cert strategy template, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -11683,7 +11683,7 @@ cert strategy template, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls-ca
@@ -11706,7 +11706,7 @@ cert strategy template, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls
@@ -11725,7 +11725,7 @@ cert strategy template, admission disabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -11855,7 +11855,7 @@ cert strategy template, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-ca
@@ -11878,7 +11878,7 @@ cert strategy template, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-tls
@@ -11897,7 +11897,7 @@ cert strategy template, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -11924,7 +11924,7 @@ cert strategy template, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -11981,7 +11981,7 @@ cert strategy template, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -12150,7 +12150,7 @@ cert strategy template, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -12176,7 +12176,7 @@ cert strategy template, admission enabled, mtls disabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -12300,7 +12300,7 @@ cert strategy template, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-ca
@@ -12323,7 +12323,7 @@ cert strategy template, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-tls
@@ -12342,7 +12342,7 @@ cert strategy template, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -12369,7 +12369,7 @@ cert strategy template, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -12426,7 +12426,7 @@ cert strategy template, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -12595,7 +12595,7 @@ cert strategy template, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -12625,7 +12625,7 @@ cert strategy template, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls-ca
@@ -12648,7 +12648,7 @@ cert strategy template, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls
@@ -12667,7 +12667,7 @@ cert strategy template, admission enabled, mtls enabled:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -12798,7 +12798,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -12842,7 +12842,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: config
         sbob/tier: core
@@ -12872,7 +12872,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -12893,7 +12893,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
@@ -13354,7 +13354,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -13533,7 +13533,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -13613,7 +13613,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -13632,7 +13632,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -13892,7 +13892,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: all-rules-all-pods
@@ -13956,7 +13956,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: default-rules
@@ -14739,7 +14739,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -14760,7 +14760,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -14836,7 +14836,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -14866,7 +14866,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -14895,7 +14895,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -14923,7 +14923,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -14951,7 +14951,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -14969,7 +14969,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -15012,7 +15012,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -15040,7 +15040,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -15058,7 +15058,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -15187,7 +15187,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -15243,7 +15243,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -15262,7 +15262,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -15438,7 +15438,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -15492,7 +15492,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -15536,7 +15536,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -15562,7 +15562,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -15591,7 +15591,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -15614,7 +15614,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-proxy-certificate
@@ -15633,7 +15633,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -15663,7 +15663,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls-ca
@@ -15686,7 +15686,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls
@@ -15705,7 +15705,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -15778,7 +15778,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper:system:auth-delegator
@@ -15803,7 +15803,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -15845,7 +15845,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -15864,7 +15864,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -15989,7 +15989,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -16040,7 +16040,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -16064,7 +16064,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-auth-reader
@@ -16090,7 +16090,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: seccompprofiles.kubescape.io
@@ -16414,7 +16414,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -16443,7 +16443,7 @@ default capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -16467,7 +16467,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -16511,7 +16511,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: config
         sbob/tier: core
@@ -16541,7 +16541,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -16562,7 +16562,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
@@ -17023,7 +17023,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -17202,7 +17202,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -17282,7 +17282,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -17301,7 +17301,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -17575,7 +17575,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -17596,7 +17596,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -17672,7 +17672,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -17702,7 +17702,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -17731,7 +17731,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -17759,7 +17759,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -17787,7 +17787,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -17805,7 +17805,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -17833,7 +17833,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -17855,7 +17855,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-ca
@@ -17878,7 +17878,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-tls
@@ -17897,7 +17897,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -17924,7 +17924,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -17981,7 +17981,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -18110,7 +18110,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -18166,7 +18166,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -18185,7 +18185,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -18354,7 +18354,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -18398,7 +18398,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -18424,7 +18424,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -18453,7 +18453,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -18471,7 +18471,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -18501,7 +18501,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls-ca
@@ -18524,7 +18524,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls
@@ -18543,7 +18543,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -18616,7 +18616,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper:system:auth-delegator
@@ -18641,7 +18641,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -18683,7 +18683,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -18702,7 +18702,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -18827,7 +18827,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -18851,7 +18851,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-auth-reader
@@ -18877,7 +18877,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: seccompprofiles.kubescape.io
@@ -19201,7 +19201,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -19230,7 +19230,7 @@ disable otel:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -19254,7 +19254,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -19298,7 +19298,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: config
         sbob/tier: core
@@ -19328,7 +19328,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -19349,7 +19349,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
@@ -19810,7 +19810,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -19989,7 +19989,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -20068,7 +20068,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -20087,7 +20087,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -20364,7 +20364,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -20385,7 +20385,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -20461,7 +20461,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -20491,7 +20491,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -20520,7 +20520,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -20548,7 +20548,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -20576,7 +20576,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -20594,7 +20594,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -20622,7 +20622,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -20644,7 +20644,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-ca
@@ -20667,7 +20667,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-tls
@@ -20686,7 +20686,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -20713,7 +20713,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -20770,7 +20770,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -20899,7 +20899,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -20954,7 +20954,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -20973,7 +20973,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -21142,7 +21142,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -21186,7 +21186,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -21212,7 +21212,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -21241,7 +21241,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -21259,7 +21259,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -21289,7 +21289,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls-ca
@@ -21312,7 +21312,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls
@@ -21331,7 +21331,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -21404,7 +21404,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper:system:auth-delegator
@@ -21429,7 +21429,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -21471,7 +21471,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -21490,7 +21490,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -21615,7 +21615,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -21639,7 +21639,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-auth-reader
@@ -21665,7 +21665,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: seccompprofiles.kubescape.io
@@ -21989,7 +21989,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -22018,7 +22018,7 @@ minimal capabilities:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -22042,7 +22042,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -22086,7 +22086,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: config
         sbob/tier: core
@@ -22116,7 +22116,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -22137,7 +22137,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -22159,7 +22159,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
@@ -22620,7 +22620,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -22799,7 +22799,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -22879,7 +22879,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -22898,7 +22898,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -23167,7 +23167,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -23436,7 +23436,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: all-rules-all-pods
@@ -23494,7 +23494,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: default-rules
@@ -24277,7 +24277,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -24298,7 +24298,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -24377,7 +24377,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -24407,7 +24407,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -24436,7 +24436,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -24464,7 +24464,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -24492,7 +24492,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -24510,7 +24510,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -24569,7 +24569,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-scc
@@ -24595,7 +24595,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -24623,7 +24623,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -24645,7 +24645,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-ca
@@ -24668,7 +24668,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-tls
@@ -24687,7 +24687,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -24714,7 +24714,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -24771,7 +24771,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -24900,7 +24900,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -24956,7 +24956,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -24975,7 +24975,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -25164,7 +25164,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -25232,7 +25232,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -25276,7 +25276,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -25302,7 +25302,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator-scc
@@ -25328,7 +25328,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -25357,7 +25357,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -25380,7 +25380,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-proxy-certificate
@@ -25399,7 +25399,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -25425,7 +25425,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -25498,7 +25498,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper:system:auth-delegator
@@ -25523,7 +25523,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -25562,7 +25562,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -25581,7 +25581,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -25703,7 +25703,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -25762,7 +25762,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -25786,7 +25786,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-auth-reader
@@ -25812,7 +25812,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-scc
@@ -25838,7 +25838,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: seccompprofiles.kubescape.io
@@ -26162,7 +26162,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -26191,7 +26191,7 @@ multiple node agents:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -26215,7 +26215,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: credentials
         tier: bob-control-plane
@@ -26259,7 +26259,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/infra: config
         sbob/tier: core
@@ -26289,7 +26289,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -26310,7 +26310,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
@@ -26771,7 +26771,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -26950,7 +26950,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -27030,7 +27030,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -27049,7 +27049,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -27323,7 +27323,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -27344,7 +27344,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -27420,7 +27420,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -27450,7 +27450,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -27479,7 +27479,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -27507,7 +27507,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: NAMESPACE-bob-daemon-direct-keygen
@@ -27535,7 +27535,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
@@ -27553,7 +27553,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -27581,7 +27581,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-daemon
@@ -27603,7 +27603,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-ca
@@ -27626,7 +27626,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook-tls
@@ -27645,7 +27645,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -27672,7 +27672,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-admission-webhook
@@ -27729,7 +27729,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -27858,7 +27858,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -27914,7 +27914,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -27933,7 +27933,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -28103,7 +28103,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -28147,7 +28147,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -28173,7 +28173,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -28202,7 +28202,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-operator
@@ -28220,7 +28220,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: v1beta1.profiles.sbob
@@ -28250,7 +28250,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls-ca
@@ -28273,7 +28273,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-tls
@@ -28292,7 +28292,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -28365,7 +28365,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper:system:auth-delegator
@@ -28390,7 +28390,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -28432,7 +28432,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -28451,7 +28451,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         sbob/tier: core
         tier: bob-control-plane
@@ -28577,7 +28577,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -28601,7 +28601,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper-auth-reader
@@ -28627,7 +28627,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: seccompprofiles.kubescape.io
@@ -28951,7 +28951,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
@@ -28980,7 +28980,7 @@ priority class scheduling:
         app.kubernetes.io/name: bob-daemon
         app.kubernetes.io/part-of: bob
         app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
+        helm.sh/chart: bob-daemon-1.41.0-duckling257
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-keeper
