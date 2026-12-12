@@ -17,7 +17,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ .Values.nodeAgent.name }}-bundle-policy
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   labels:
     sbob/ignore: "true"
 data:

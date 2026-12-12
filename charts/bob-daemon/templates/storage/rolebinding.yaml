@@ -17,5 +17,5 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: {{ .Values.storage.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
 {{- end }}

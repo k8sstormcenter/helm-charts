@@ -2,12 +2,12 @@
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
-  name: kubescape-critical
+  name: bob-critical
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
-    {{- include "bob-daemon.labels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" "kubescape-critical" "tier" .Values.global.namespaceTier) | nindent 4 }}
+    {{- include "bob-daemon.labels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" "bob-critical" "tier" .Values.global.namespaceTier) | nindent 4 }}
 value: {{ .Values.configurations.priorityClass.daemonset }}
 globalDefault: false
-description: "This priority class is for node-agent daemonset pods"
+description: "This priority class is for bob-daemon daemonset pods"
 {{- end }}

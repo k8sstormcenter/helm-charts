@@ -15,7 +15,7 @@ apiVersion: kubescape.io/v1
 kind: Rules
 metadata:
   name: default-rules
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   labels:
     {{- include "labels" (dict
       "Chart" .Chart

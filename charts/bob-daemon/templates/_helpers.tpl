@@ -2,7 +2,7 @@
 Expand the name of the chart.
 */}}
 {{- define "bob-daemon.name" -}}
-{{- default "kubescape-operator" .Values.nameOverride | trunc 63 | trimSuffix "-" }}
+{{- default "bob-daemon" .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{/*
@@ -14,7 +14,7 @@ If release name contains chart name it will be used as a full name.
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
 {{- else }}
-{{- $name := default "kubescape-operator" .Values.nameOverride }}
+{{- $name := default "bob-daemon" .Values.nameOverride }}
 {{- if contains $name .Release.Name }}
 {{- .Release.Name | trunc 63 | trimSuffix "-" }}
 {{- else }}
@@ -64,7 +64,7 @@ helm.sh/chart: {{ include "bob-daemon.chart" . }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | replace "+" "_" | quote }}
 {{- end }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
-app.kubernetes.io/part-of: bob-daemon
+app.kubernetes.io/part-of: bob
 app: {{ .app }}
 tier: {{ .tier }}
 sbob/ignore: "true"
@@ -79,7 +79,7 @@ Pod labels: the common labels without chart and app version, so a version-only b
 {{- define "bob-daemon.podLabels" -}}
 {{ include "bob-daemon.selectorLabels" . }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
-app.kubernetes.io/part-of: kubescape
+app.kubernetes.io/part-of: bob
 app: {{ .app }}
 tier: {{ .tier }}
 sbob/ignore: "true"

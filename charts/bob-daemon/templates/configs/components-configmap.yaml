@@ -1,12 +1,12 @@
 kind: ConfigMap
 apiVersion: v1
 metadata:
-  name: ks-capabilities
-  namespace: {{ .Values.ksNamespace }}
+  name: bob-capabilities
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
-    {{- include "bob-daemon.labels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" "ks-capabilities" "tier" .Values.global.namespaceTier) | nindent 4 }}
+    {{- include "bob-daemon.labels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" "bob-capabilities" "tier" .Values.global.namespaceTier) | nindent 4 }}
     sbob/tier: "core"
 {{- $gates := fromYaml (include "capabilities.gates" .) }}
 data:

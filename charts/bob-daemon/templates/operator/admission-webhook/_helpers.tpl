@@ -1,54 +1,44 @@
-{{- define "kubescape-admission.name" -}}
-kubescape-admission-webhook
+{{- define "bob-admission.name" -}}
+bob-admission-webhook
 {{- end }}
 
-{{- define "kubescape-admission.clusterScopedName" -}}
-{{- printf "%s-%s" (include "kubescape-admission.name" .) .Values.ksNamespace | trunc 63 | trimSuffix "-" -}}
+{{- define "bob-admission.clusterScopedName" -}}
+{{- printf "%s-%s" (include "bob-admission.name" .) .Values.namespace | trunc 63 | trimSuffix "-" -}}
 {{- end }}
 
-{{- define "kubescape-admission.secretName" -}}
-{{- $strategy := include "kubescape.certificates.strategy" . }}
+{{- define "bob-admission.secretName" -}}
+{{- $strategy := include "bob-daemon.certificates.strategy" . }}
 {{- if eq $strategy "initContainer" -}}
-{{- printf "%s-tls-init" (include "kubescape-admission.name" .) -}}
+{{- printf "%s-tls-init" (include "bob-admission.name" .) -}}
 {{- else -}}
-{{- printf "%s-tls" (include "kubescape-admission.name" .) -}}
+{{- printf "%s-tls" (include "bob-admission.name" .) -}}
 {{- end -}}
 {{- end }}
 
-{{- define "kubescape-admission.caSecretName" -}}
-{{- printf "%s-ca" (include "kubescape-admission.name" .) -}}
+{{- define "bob-admission.caSecretName" -}}
+{{- printf "%s-ca" (include "bob-admission.name" .) -}}
 {{- end }}
 
-{{- define "kubescape-admission.legacyCaSecretName" -}}
-kubescape-admission-ca
+{{- define "bob-admission.svcDomainName" -}}
+{{- printf "%s.%s.svc" (include "bob-admission.name" .) .Values.namespace -}}
 {{- end }}
 
-{{- define "kubescape-admission.svcDomainName" -}}
-{{- printf "kubescape-admission-webhook.%s.svc" .Values.ksNamespace -}}
-{{- end }}
-
-{{- define "kubescape-admission.certificateData" -}}
+{{- define "bob-admission.certificateData" -}}
 {{- if not .Values.global._admissionCertData -}}
-  {{- $svcDomainName := (include "kubescape-admission.svcDomainName" .) -}}
+  {{- $svcDomainName := (include "bob-admission.svcDomainName" .) -}}
   {{- $ca := dict "Key" "mock-ca-key" "Cert" "mock-ca-cert" -}}
   {{- $cert := dict "Key" "mock-cert-key" "Cert" "mock-cert-cert" -}}
   {{- if not .Values.unittest }}
-    {{- $existingCASecret := (lookup "v1" "Secret" .Values.ksNamespace (include "kubescape-admission.caSecretName" .)) -}}
-    {{- if not (and $existingCASecret $existingCASecret.data) -}}
-      {{/* Fallback to legacy CA secret name to preserve the webhook trust chain across the first upgrade after the rename. */}}
-      {{- $existingCASecret = (lookup "v1" "Secret" .Values.ksNamespace (include "kubescape-admission.legacyCaSecretName" .)) -}}
-    {{- end -}}
+    {{- $existingCASecret := (lookup "v1" "Secret" .Values.namespace (include "bob-admission.caSecretName" .)) -}}
     {{- if and $existingCASecret $existingCASecret.data -}}
       {{- $_ := set $ca "Key" (index $existingCASecret.data "tls.key" | b64dec) -}}
       {{- $_ := set $ca "Cert" (index $existingCASecret.data "tls.crt" | b64dec) -}}
       {{- $existingCA := buildCustomCert ($ca.Cert | b64enc) ($ca.Key | b64enc) -}}
-      {{/* Leaf cert validity: 10 years (3650 days). After expiry, delete the kubescape-admission-ca Secret and run helm upgrade to regenerate. */}}
       {{- $generatedCert := genSignedCert $svcDomainName nil (list $svcDomainName) 3650 $existingCA -}}
       {{- $_ := set $cert "Key" $generatedCert.Key -}}
       {{- $_ := set $cert "Cert" $generatedCert.Cert -}}
     {{- else -}}
-      {{/* CA and leaf cert validity: 10 years (3650 days). After expiry, delete the kubescape-admission-ca Secret and run helm upgrade to regenerate. */}}
-      {{- $generatedCA := genCA (printf "*.%s.svc" .Values.ksNamespace) 3650 -}}
+      {{- $generatedCA := genCA (printf "*.%s.svc" .Values.namespace) 3650 -}}
       {{- $generatedCert := genSignedCert $svcDomainName nil (list $svcDomainName) 3650 $generatedCA -}}
       {{- $_ := set $ca "Key" $generatedCA.Key -}}
       {{- $_ := set $ca "Cert" $generatedCA.Cert -}}

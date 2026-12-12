@@ -3,7 +3,7 @@ kind: ConfigMap
 apiVersion: v1
 metadata:
   name: {{ .Values.global.cloudConfig }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
@@ -17,7 +17,7 @@ data:
       "clusterName": "{{ regexReplaceAll "\\W+" .Values.clusterName "-" }}",
       "storage": {{ $components.storage.enabled }},
       "relevantImageVulnerabilitiesEnabled": false,
-      "namespace": "{{ .Values.ksNamespace }}",
+      "namespace": "{{ .Values.namespace }}",
       "imageVulnerabilitiesScanningEnabled": false,
       "postureScanEnabled": false,
       "nodeAgent": "{{ $components.nodeAgent.enabled }}",

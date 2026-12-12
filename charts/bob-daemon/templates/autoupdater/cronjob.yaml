@@ -4,7 +4,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: {{ .Values.helmReleaseUpgrader.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
     "helm.sh/resource-policy": keep

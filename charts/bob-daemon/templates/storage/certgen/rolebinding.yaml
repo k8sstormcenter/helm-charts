@@ -1,10 +1,10 @@
 {{- $components := fromYaml (include "components" .) }}
-{{- if and $components.storage.enabled .Values.storage.mtls.enabled (eq (include "kubescape.certificates.strategy" .) "initContainer") }}
+{{- if and $components.storage.enabled .Values.storage.mtls.enabled (eq (include "bob-daemon.certificates.strategy" .) "initContainer") }}
 kind: RoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: {{ include "storage.certgen.name" . }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
@@ -16,5 +16,5 @@ roleRef:
 subjects:
 - kind: ServiceAccount
   name: {{ .Values.storage.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
 {{- end }}

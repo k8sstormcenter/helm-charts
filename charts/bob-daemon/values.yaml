@@ -15,7 +15,7 @@ clusterName: "cluster"
 
 # The namespace for running the chart
 # If you wish to run the chart in a different namespace, make sure to update this value
-ksNamespace: kubescape
+namespace: bob
 
 # Additional annotations and labels that should be applied to all resources
 additionalAnnotations: {}
@@ -176,10 +176,10 @@ global:
   httpsProxy: ""
   noProxy: ""
   proxySecretFile: "" # file content (not file path), e.g. `global.proxySecretFile=(cat /path/to/file)`
-  proxySecretName: kubescape-proxy-certificate
+  proxySecretName: bob-proxy-certificate
   enableClusterWideSecretAccess: true
-  namespaceTier: ks-control-plane
-  cloudConfig: ks-cloud-config
+  namespaceTier: bob-control-plane
+  cloudConfig: bob-cloud-config
   proxySecretDirectory: proxy-support
   configMapsDirectory: configs
   networkPolicy:
@@ -208,7 +208,7 @@ global:
 
 operator:
   # operator Deployment name
-  name: operator
+  name: bob-operator
 
   image:
     # -- source code: https://github.com/kubescape/operator
@@ -280,7 +280,7 @@ kubevuln:
 # purposes like storage
 storage:
   # Values or the Aggregated APIServer
-  name: "storage"
+  name: bob-keeper
   enabled: true
   mtls:
     enabled: true
@@ -344,7 +344,7 @@ storage:
 # +++++++++++++++++++++++++++++ Node-agent ++++++++++++++++++++++++++++++++++++++++++++++++
 
 nodeAgent:
-  name: node-agent
+  name: bob-daemon
   # GOMEMLIMIT as a fraction of resources.limits.memory. 0.8 = 80%.
   # Lower values give the runtime more headroom; raise toward 1.0 only if
   # GC is not aggressive enough.

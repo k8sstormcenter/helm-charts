@@ -3,7 +3,7 @@ apiVersion: rules.sbob/v1
 kind: RuntimeRuleAlertBinding
 metadata:
   name: all-rules-default-namespace
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:

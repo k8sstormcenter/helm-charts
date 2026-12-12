@@ -4,7 +4,7 @@ apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   name: runtime-monitor
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
@@ -15,7 +15,7 @@ metadata:
 spec:
   namespaceSelector:
     matchNames:
-      -  {{ .Values.ksNamespace }}
+      -  {{ .Values.namespace }}
   selector:
     matchLabels:
       {{- include "bob-daemon.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" .Values.nodeAgent.name) | nindent 6 }}

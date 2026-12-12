@@ -1,10 +1,10 @@
 {{- if and .Values.nodeAgent.directAlerts.enabled .Values.nodeAgent.directAlerts.keygen.enabled }}
-{{- $consumerNs := default .Values.ksNamespace .Values.nodeAgent.directAlerts.consumerNamespace }}
+{{- $consumerNs := default .Values.namespace .Values.nodeAgent.directAlerts.consumerNamespace }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: node-agent-direct-keygen
-  namespace: {{ .Values.ksNamespace }}
+  name: bob-daemon-direct-keygen
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
     "helm.sh/hook": pre-install,pre-upgrade

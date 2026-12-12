@@ -65,33 +65,33 @@
 █  ████  █  ████  ████  █████      ██  ████  █        ██      ███████  ████████      ██       ███      ███████       ██        █  ████  █  ████  ████  ████        █{{ "\x1b[0m" }}
 
   # learned profile of every container (its shadow)
-  kubectl get containerprofiles -n <namespace>
+  kubectl get runtimeprofiles.profiles.sbob -n <namespace>
 
   # runtime fragment, learned while the runtime starts each container
-  kubectl get containerprofiles -n <namespace> -l sbob/fragment-class=runtime
+  kubectl get runtimeprofiles.profiles.sbob -n <namespace> -l sbob/fragment-class=runtime
 
   # bind a workload: label its pod template
   sbob/user-defined-profile: <binding>
 
   # fragments of one bound container: base, admission, overlays, runtime
-  kubectl get containerprofiles -n <namespace> -l sbob/bundle=<binding>-<container> -L sbob/fragment-class
+  kubectl get runtimeprofiles.profiles.sbob -n <namespace> -l sbob/bundle=<binding>-<container> -L sbob/fragment-class
 {{- if $gates.effective.hostProfileServiceEnabled }}
 
   # host fragments of each node: kernel, packages, runtime, session, custom
-  kubectl get runtimeprofiles.profiles.sbob -n {{ .Values.ksNamespace }} -l sbob/subject-type=host -L sbob/workload-container-name
+  kubectl get runtimeprofiles.profiles.sbob -n {{ .Values.namespace }} -l sbob/subject-type=host -L sbob/workload-container-name
 
-  # bind a host: label its node; its fragments must be in {{ .Values.ksNamespace }}
+  # bind a host: label its node; its fragments must be in {{ .Values.namespace }}
   kubectl label node <node> sbob/user-defined-profile=<binding>
 {{- end }}
 {{- if .Values.nodeAgent.bundleTrustPolicy.enabled }}
 
   # who may sign which fragment class
-  kubectl -n {{ .Values.ksNamespace }} get cm {{ .Values.nodeAgent.name }}-bundle-policy
+  kubectl -n {{ .Values.namespace }} get cm {{ .Values.nodeAgent.name }}-bundle-policy
 {{- end }}
 
   # residual: what a bound container did that its fragments do not cover
-  kubectl get containerprofile <learned profile> -n <namespace> -o yaml > shadow.yaml
-  kubectl get containerprofile <fragment> -n <namespace> -o yaml > <fragment>.yaml
+  kubectl get runtimeprofiles.profiles.sbob <learned profile> -n <namespace> -o yaml > shadow.yaml
+  kubectl get runtimeprofiles.profiles.sbob <fragment> -n <namespace> -o yaml > <fragment>.yaml
   bobctl propose --shadow shadow.yaml --bound <base>.yaml --bound <overlay>.yaml --out residual.yaml
 
   bobctl: https://github.com/k8sstormcenter/bob/releases

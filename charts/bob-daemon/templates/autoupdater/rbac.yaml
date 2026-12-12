@@ -24,7 +24,7 @@ metadata:
 subjects:
 - kind: ServiceAccount
   name: {{ .Values.helmReleaseUpgrader.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
 roleRef:
   apiGroup: "rbac.authorization.k8s.io"
   kind: ClusterRole

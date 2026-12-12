@@ -4,7 +4,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ .Values.operator.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
@@ -18,13 +18,13 @@ data:
         {{- else if ne .Values.excludeNamespaces "" }}
       "excludeNamespaces": "{{ .Values.excludeNamespaces }}",
         {{- end }}
-      "namespace": "{{ .Values.ksNamespace }}",
+      "namespace": "{{ .Values.namespace }}",
       "excludeJsonPaths": {{- .Values.configurations.excludeJsonPaths | toJson }},
         {{- if .Values.operator.rulesUpdateConfig }}
       "rulesUpdateConfig": {
         "Enabled": {{ .Values.operator.rulesUpdateConfig.enabled }},
         "Interval": "{{ .Values.operator.rulesUpdateConfig.interval }}",
-        "Namespace": "{{ .Values.ksNamespace }}"
+        "Namespace": "{{ .Values.namespace }}"
       },
         {{- end }}
       "nodeAgentAutoscaler": {

@@ -4,7 +4,7 @@ kind: Role
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: {{ .Values.operator.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
@@ -17,7 +17,6 @@ rules:
     resources: ["cronjobs"]
     verbs: ["create", "get", "update", "watch", "list", "patch", "delete"]
   {{- if .Values.nodeAgent.autoscaler.enabled }}
-  # Node agent autoscaler needs to manage DaemonSets in the kubescape namespace
   - apiGroups: ["apps"]
     resources: ["daemonsets"]
     verbs: ["get", "watch", "list", "create", "update", "delete", "patch"]

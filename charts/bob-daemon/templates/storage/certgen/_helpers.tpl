@@ -3,11 +3,11 @@
 {{- end }}
 
 {{- define "storage.certgen.clusterScopedName" -}}
-{{- printf "%s-%s" (include "storage.certgen.name" .) .Values.ksNamespace | trunc 63 | trimSuffix "-" -}}
+{{- printf "%s-%s" (include "storage.certgen.name" .) .Values.namespace | trunc 63 | trimSuffix "-" -}}
 {{- end }}
 
 {{- define "storage.certgen.secretName" -}}
-{{- $strategy := include "kubescape.certificates.strategy" . }}
+{{- $strategy := include "bob-daemon.certificates.strategy" . }}
 {{- if eq $strategy "initContainer" -}}
 {{- printf "%s-tls-init" .Values.storage.name -}}
 {{- else -}}
@@ -20,7 +20,7 @@
 {{- end }}
 
 {{- define "storage.certgen.svcDomainName" -}}
-{{- printf "%s.%s.svc" .Values.storage.name .Values.ksNamespace -}}
+{{- printf "%s.%s.svc" .Values.storage.name .Values.namespace -}}
 {{- end }}
 
 {{- define "storage.certgen.certificateData" -}}
@@ -31,12 +31,12 @@
   {{- $ca := dict "Key" "mock-ca-key" "Cert" "mock-ca-cert" -}}
   {{- $cert := dict "Key" "mock-cert-key" "Cert" "mock-cert-cert" -}}
   {{- if not .Values.unittest }}
-    {{- $existingCASecret := (lookup "v1" "Secret" .Values.ksNamespace (include "storage.certgen.caSecretName" .)) -}}
+    {{- $existingCASecret := (lookup "v1" "Secret" .Values.namespace (include "storage.certgen.caSecretName" .)) -}}
     {{- if and $existingCASecret $existingCASecret.data -}}
       {{- $_ := set $ca "Key" (index $existingCASecret.data "tls.key" | b64dec) -}}
       {{- $_ := set $ca "Cert" (index $existingCASecret.data "tls.crt" | b64dec) -}}
       {{- $existingCA := buildCustomCert ($ca.Cert | b64enc) ($ca.Key | b64enc) -}}
-      {{- $existingLeaf := (lookup "v1" "Secret" .Values.ksNamespace (include "storage.certgen.secretName" .)) -}}
+      {{- $existingLeaf := (lookup "v1" "Secret" .Values.namespace (include "storage.certgen.secretName" .)) -}}
       {{- if and $existingLeaf $existingLeaf.data (index $existingLeaf.data "tls.crt") (index $existingLeaf.data "tls.key") (eq (index $existingLeaf.data "ca.crt" | default "") ($ca.Cert | b64enc)) -}}
         {{/* Reuse the leaf issued by this CA; delete the storage-tls Secret and run helm upgrade to re-issue. */}}
         {{- $_ := set $cert "Key" (index $existingLeaf.data "tls.key" | b64dec) -}}

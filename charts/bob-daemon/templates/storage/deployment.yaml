@@ -5,7 +5,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Values.storage.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
@@ -22,7 +22,7 @@ spec:
   template:
     metadata:
       {{- $podAnnotations := include "bob-daemon.annotations" (dict "Values" .Values) }}
-      {{- $hasCertgenChecksum := and .Values.storage.mtls.enabled (eq (include "kubescape.certificates.strategy" .) "initContainer") }}
+      {{- $hasCertgenChecksum := and .Values.storage.mtls.enabled (eq (include "bob-daemon.certificates.strategy" .) "initContainer") }}
       annotations:
         {{- with $podAnnotations }}{{- . | nindent 8 }}{{- end }}
         {{- with .Values.storage.podAnnotations }}{{- toYaml . | nindent 8 }}{{- end }}
@@ -56,7 +56,7 @@ spec:
           type: RuntimeDefault
         runAsUser: 65532
         fsGroup: 65532
-      {{- if and .Values.storage.mtls.enabled (eq (include "kubescape.certificates.strategy" .) "initContainer") }}
+      {{- if and .Values.storage.mtls.enabled (eq (include "bob-daemon.certificates.strategy" .) "initContainer") }}
       {{- $certgenImage := printf "%s:%s" .Values.certificates.certgen.image.repository (.Values.certificates.certgen.image.tag | toString) }}
       {{- $certgenSecret := include "storage.certgen.secretName" . }}
       {{- $certgenHosts := printf "%s,%s" .Values.storage.name (include "storage.certgen.svcDomainName" .) }}
@@ -74,7 +74,7 @@ spec:
           command: ["/scripts/certgen-create.sh"]
           args:
             - --namespace
-            - {{ .Values.ksNamespace }}
+            - {{ .Values.namespace }}
             - --secret-name
             - {{ $certgenSecret }}
             - --host
@@ -106,7 +106,7 @@ spec:
           command: ["/scripts/certgen-patch.sh"]
           args:
             - --namespace
-            - {{ .Values.ksNamespace }}
+            - {{ .Values.namespace }}
             - --secret-name
             - {{ $certgenSecret }}
             - --ca-name
@@ -125,7 +125,7 @@ spec:
               readOnly: true
       {{- end }}
       containers:
-      - name: apiserver
+      - name: {{ .Values.storage.name }}
         image: "{{ .Values.storage.image.repository }}:{{ .Values.storage.image.tag }}{{ if .Values.storage.image.digest }}@{{ .Values.storage.image.digest }}{{ end }}"
         imagePullPolicy: {{ .Values.storage.image.pullPolicy }}
         securityContext:
@@ -198,7 +198,7 @@ spec:
         - name: "data"
           {{- if eq .Values.configurations.persistence "enable" }}
           persistentVolumeClaim:
-            claimName: kubescape-{{ .Values.storage.name }}
+            claimName: {{ .Values.storage.name }}
           {{- else }}
           emptyDir: {}
           {{- end }}
@@ -215,12 +215,12 @@ spec:
               - key: "config.json"
                 path: "config.json"
         {{- if .Values.storage.mtls.enabled }}
-        {{- if eq (include "kubescape.certificates.strategy" .) "initContainer" }}
+        {{- if eq (include "bob-daemon.certificates.strategy" .) "initContainer" }}
         - name: "ca-certificates"
           emptyDir: {}
         - name: storage-certgen-scripts
           configMap:
-            name: {{ .Values.storage.name }}-certgen-scripts-{{ include "kubescape.certgen.scriptsHash" . }}
+            name: {{ .Values.storage.name }}-certgen-scripts-{{ include "bob-daemon.certgen.scriptsHash" . }}
             defaultMode: 0755
         {{- else }}
         - name: "ca-certificates"

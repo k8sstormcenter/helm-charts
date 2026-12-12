@@ -39,10 +39,10 @@ tests:
     template: node-agent/daemonset.yaml
     asserts:
       - equal:
-          path: spec.template.spec.containers[?(@.name == "node-agent")].image
+          path: spec.template.spec.containers[?(@.name == "bob-daemon")].image
           value: ghcr.io/k8sstormcenter/node-agent:v0.1.0-rogue89@sha256:1e0d0e214035758572f366251ae983a968b1c29811d04f2cecf1eef52b256774
       - contains:
-          path: spec.template.spec.containers[?(@.name == "node-agent")].env
+          path: spec.template.spec.containers[?(@.name == "bob-daemon")].env
           content:
             name: AGENT_VERSION
             value: v0.1.0-rogue89
@@ -53,7 +53,7 @@ tests:
     template: storage/deployment.yaml
     asserts:
       - equal:
-          path: spec.template.spec.containers[?(@.name == "apiserver")].image
+          path: spec.template.spec.containers[?(@.name == "bob-keeper")].image
           value: ghcr.io/k8sstormcenter/storage:rc-rogue-presave-3-c97d944b@sha256:e9cabbf439ca05b3c2cddf921fef31aa360a79216c6be499938fd90191e201b8
   - it: without a digest the image is repository and tag only
     template: storage/deployment.yaml
@@ -63,5 +63,5 @@ tests:
           digest: ""
     asserts:
       - equal:
-          path: spec.template.spec.containers[?(@.name == "apiserver")].image
+          path: spec.template.spec.containers[?(@.name == "bob-keeper")].image
           value: ghcr.io/k8sstormcenter/storage:rc-rogue-presave-3-c97d944b

@@ -14,16 +14,17 @@ When installing with ArgoCD or another GitOps controller that continuously re-re
 Run the install command:
 
 ```
-helm repo add k8sstormcenter https://k8sstormcenter.github.io/helm-charts/ ; helm repo update ; helm upgrade --install kubescape k8sstormcenter/bob-daemon -n kubescape --create-namespace --set clusterName=`kubectl config current-context`
+helm repo add k8sstormcenter https://k8sstormcenter.github.io/helm-charts/ ; helm repo update ; helm upgrade --install bob-daemon k8sstormcenter/bob-daemon -n bob --create-namespace --set clusterName=`kubectl config current-context`
 ```
 
 Verify that the installation was successful:
 
 ```shell
-$ kubectl get pods -n kubescape
-kubescape     node-agent-7m2xq                                    1/1     Running   0               60m
-kubescape     operator-5d745b5b84-ts7zq                           1/1     Running   0               60m
-kubescape     storage-59567854fd-hg8n8                            1/1     Running   0               60m
+$ kubectl get pods -n bob
+NAME                            READY   STATUS    RESTARTS   AGE
+bob-daemon-7m2xq                1/1     Running   0          60m
+bob-keeper-59567854fd-hg8n8     1/1     Running   0          60m
+bob-operator-5d745b5b84-ts7zq   1/1     Running   0          60m
 ```
 
 ## View results
@@ -48,13 +49,13 @@ kubectl get generatednetworkpolicies.profiles.sbob -A
 You can uninstall this helm chart by running the following command:
 
 ```shell
-helm uninstall kubescape -n kubescape
+helm uninstall bob-daemon -n bob
 ```
 
 Then, delete the namespace:
 
 ```shell
-kubectl delete ns kubescape
+kubectl delete ns bob
 ```
 
 ## Thank you, Kubescape
@@ -77,9 +78,9 @@ This chart and the components it installs are forks of [Kubescape](https://kubes
 | global.extraCaCertificates.secretName | bool | `""` | Name of the secret that contents will be mapped to `/etc/ssl/certs` in each workload |
 | certificates.strategy | string | `"template"` | Certificate management mode for the admission webhook and storage mTLS endpoints. Use `template` for standard Helm installs and `initContainer` for ArgoCD/GitOps-safe runtime certificate generation. |
 | operator.admissionService | object | `{}` | **DEPRECATED** — use `operator.admissionWebhooks.service.*` instead. If set, takes precedence over the new path for backward compatibility. Will be removed in a future release. |
-| customScheduling.affinity | yaml |  | Use the `affinity` sub-section to define affinity rules that will apply to all of the workloads managed by the kubescape-operator |
-| customScheduling.nodeSelector | yaml | | Configure `nodeSelector` rules under the nodeSelector sub-section that will apply to all of the workloads managed by the kubescape-operator |
-| customScheduling.tolerations | yaml | | Define `tolerations` in the tolerations sub-section that will apply to all of the workloads managed by the kubescape-operator |
+| customScheduling.affinity | yaml |  | Use the `affinity` sub-section to define affinity rules that will apply to all of the workloads of this chart |
+| customScheduling.nodeSelector | yaml | | Configure `nodeSelector` rules under the nodeSelector sub-section that will apply to all of the workloads of this chart |
+| customScheduling.tolerations | yaml | | Define `tolerations` in the tolerations sub-section that will apply to all of the workloads of this chart |
 | global.overrideRuntimePath | string | `""` | Override the runtime path for node-agent |
 | operator.affinity | object | `{}` | Assign custom [affinity](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/) rules to the deployment |
 | operator.podLabels| object | `{}` | Optional labels to add to the pods |
@@ -284,7 +285,7 @@ Each component is built as a distroless image. This means that the image does no
 In order to troubleshoot a component, you can use the `kubectl debug` command to add an [ephemeral container](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container) to the pod and run a shell in it:
 
 ```bash
-kubectl -n kubescape debug -it <pod-name> --image=docker.io/busybox --target=<container-name>
+kubectl -n bob debug -it <pod-name> --image=docker.io/busybox --target=<container-name>
 ```
 
 **Note:** The `--target` parameter must be supported by the Container Runtime.
@@ -293,7 +294,7 @@ When not supported, the Ephemeral Container may not be started, or it may be sta
 Use `kubectl delete` to remove the Pod when you're finished (there is no other way to remove the ephemeral container):
 
 ```bash
-kubectl -n kubescape delete pod <pod-name>
+kubectl -n bob delete pod <pod-name>
 ```
 
 ---
@@ -302,7 +303,7 @@ kubectl -n kubescape delete pod <pod-name>
 
 * Error starting the container watcher - `(fanotify)`.
 
-  This error is usually caused by the `node-agent` not being able to find `runc` in any of the default paths.
+  This error is usually caused by `bob-daemon` not being able to find `runc` in any of the default paths.
   This can be fixed by adding the path of `runc` to the global configuration [here](#values).
   If you aren't sure where `runc` is located, you can run the following command on the node to find it:
 

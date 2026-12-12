@@ -12,7 +12,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ .Values.nodeAgent.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
@@ -79,7 +79,7 @@ data:
         "scanFailureReporting": {{ .Values.nodeAgent.config.scanFailureReporting | default false }},
         {{- $suggester := .Values.nodeAgent.config.suggester | default (dict "enabled" false) }}
         {{- if not (hasKey $suggester "skipNamespaces") }}
-        {{- $_ := set $suggester "skipNamespaces" (list "kube-system" .Values.ksNamespace) }}
+        {{- $_ := set $suggester "skipNamespaces" (list "kube-system" .Values.namespace) }}
         {{- end }}
         "suggester": {{ $suggester | toJson }}
     }

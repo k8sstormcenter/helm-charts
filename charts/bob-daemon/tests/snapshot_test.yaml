@@ -11,7 +11,7 @@ kubernetesProvider:
       apiVersion: v1
       metadata:
         name: extra-certificates
-        namespace: kubescape
+        namespace: bob
       data:
         cert1.pem: Zm9v
         cert2.pem: Zm9v
@@ -122,7 +122,7 @@ tests:
     template: storage/service.yaml
     documentSelector:
       path: metadata.name
-      value: storage
+      value: bob-keeper
     capabilities:
       apiVersions:
         - batch/v1
@@ -142,7 +142,7 @@ tests:
     template: node-agent/daemonset.yaml
     documentSelector:
       path: metadata.name
-      value: node-agent
+      value: bob-daemon
     capabilities:
       apiVersions:
         - batch/v1
@@ -190,7 +190,7 @@ tests:
     template: node-agent/daemonset.yaml
     documentSelector:
       path: metadata.name
-      value: node-agent
+      value: bob-daemon
     capabilities:
       apiVersions:
         - batch/v1
@@ -388,7 +388,6 @@ tests:
       # global fallback for all deployments
       customScheduling:
         priorityClassName: "global-priority"
-      # node-agent override takes precedence over configurations.priorityClass (kubescape-critical)
       nodeAgent:
         priorityClassName: "node-agent-priority"
   - it: cert strategy template, admission disabled, mtls disabled

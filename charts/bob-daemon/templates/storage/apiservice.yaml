@@ -1,6 +1,6 @@
 {{- $components := fromYaml (include "components" .) }}
 {{- if $components.storage.enabled }}
-{{- $strategy := include "kubescape.certificates.strategy" . }}
+{{- $strategy := include "bob-daemon.certificates.strategy" . }}
 {{- $ca := dict }}
 {{- if and .Values.storage.mtls.enabled (eq $strategy "template") }}
 {{- $certData := fromYaml (include "storage.certgen.certificateData" .) }}
@@ -24,7 +24,7 @@ spec:
   version: "v1beta1"
   service:
     name: {{ .Values.storage.name }}
-    namespace: {{ .Values.ksNamespace }}
+    namespace: {{ .Values.namespace }}
   {{- if and .Values.storage.mtls.enabled (eq $strategy "template") }}
   caBundle: {{ $ca.Cert | b64enc }}
   {{- else if not .Values.storage.mtls.enabled }}

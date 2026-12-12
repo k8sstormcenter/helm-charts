@@ -42,14 +42,6 @@ autoUpdater:
   enabled: {{ eq .Values.capabilities.autoUpgrading "enable" }}
 {{- end -}}
 
-{{/*
-"capabilities.gates" is the single source of truth for capability flags that are
-silently ANDed with an internal precondition before they reach a rendered
-manifest. The node-agent configmap consumes the effective.* values, while the
-ks-capabilities configmap and NOTES.txt consume effectiveCapabilities/warnings.
-Because the gate logic lives here only, the rendered value and the warning about
-that value can never drift apart. See issue #851.
-*/}}
 {{- define "capabilities.gates" -}}
 {{- $c := .Values.capabilities -}}
 {{- $configurations := fromYaml (include "configurations" .) -}}
@@ -60,7 +52,6 @@ that value can never drift apart. See issue #851.
 effective:
   httpDetectionEnabled: {{ $httpDetection }}
   hostProfileServiceEnabled: {{ $hostProfile }}
-# effectiveCapabilities is requested-vs-effective per gated capability, consumed by ks-capabilities
 effectiveCapabilities:
   httpDetection: {{ if $httpDetection }}enable{{ else }}disable{{ end }}
 warnings:
@@ -69,11 +60,11 @@ warnings:
 {{- end }}
 {{- end -}}
 
-{{- define "kubescape.certgen.scriptsHash" -}}
+{{- define "bob-daemon.certgen.scriptsHash" -}}
 {{- printf "%s%s" (.Files.Get "scripts/certgen-create.sh") (.Files.Get "scripts/certgen-patch.sh") | sha256sum | trunc 8 -}}
 {{- end }}
 
-{{- define "kubescape.certificates.strategy" -}}
+{{- define "bob-daemon.certificates.strategy" -}}
 {{- $strategy := default "template" .Values.certificates.strategy -}}
 {{- if not (has $strategy (list "template" "initContainer")) -}}
 {{- fail (printf "certificates.strategy must be one of [template, initContainer], got %q" $strategy) -}}

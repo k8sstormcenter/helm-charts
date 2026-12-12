@@ -33,7 +33,7 @@ tests:
           content:
             name: node-agent-template
             configMap:
-              name: node-agent-daemonset-template
+              name: bob-daemon-daemonset-template
 
   - it: mounts the node-agent template when autoscaler and node-agent are both enabled
     template: operator/deployment.yaml
@@ -54,4 +54,4 @@ tests:
           content:
             name: node-agent-template
             configMap:
-              name: node-agent-daemonset-template
+              name: bob-daemon-daemonset-template

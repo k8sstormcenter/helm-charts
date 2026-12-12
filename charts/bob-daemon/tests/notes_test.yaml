@@ -17,7 +17,7 @@ tests:
   - it: show how to bind a host and that its fragments live in the agent's namespace
     set:
       capabilities.hostProfileService: enable
-      ksNamespace: kubescape
+      namespace: bob
     asserts:
       - matchRegexRaw:
-          pattern: '# bind a host: label its node; its fragments must be in kubescape\n  kubectl label node <node> sbob/user-defined-profile=<binding>\n'
+          pattern: '# bind a host: label its node; its fragments must be in bob\n  kubectl label node <node> sbob/user-defined-profile=<binding>\n'

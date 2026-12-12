@@ -167,7 +167,7 @@ Parameters:
   readOnly: true
 {{- end }}
 {{- if .Values.global.extraCaCertificates.enabled }}
-{{- range $key, $value := (lookup "v1" "Secret" .Values.ksNamespace .Values.global.extraCaCertificates.secretName).data }}
+{{- range $key, $value := (lookup "v1" "Secret" .Values.namespace .Values.global.extraCaCertificates.secretName).data }}
 - name: extra-ca-certificates
   mountPath: /etc/ssl/certs/{{ $key }}
   subPath: {{ $key }}
@@ -309,7 +309,7 @@ Parameters:
       readOnly: true
   {{- end }}
   {{- if .Values.global.extraCaCertificates.enabled }}
-  {{- range $key, $value := (lookup "v1" "Secret" .Values.ksNamespace .Values.global.extraCaCertificates.secretName).data }}
+  {{- range $key, $value := (lookup "v1" "Secret" .Values.namespace .Values.global.extraCaCertificates.secretName).data }}
     - name: extra-ca-certificates
       mountPath: /etc/ssl/certs/{{ $key }}
       subPath: {{ $key }}
@@ -493,7 +493,7 @@ imagePullSecrets:
 {{- if .Values.nodeAgent.priorityClassName }}
 priorityClassName: {{ .Values.nodeAgent.priorityClassName }}
 {{- else if .Values.configurations.priorityClass.enabled }}
-priorityClassName: kubescape-critical
+priorityClassName: bob-critical
 {{- else if .Values.customScheduling.priorityClassName }}
 priorityClassName: {{ .Values.customScheduling.priorityClassName }}
 {{- end }}

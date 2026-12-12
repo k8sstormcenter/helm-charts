@@ -10,7 +10,7 @@ kind: DaemonSet
 {{- end }}
 metadata:
   name: {{ .Values.nodeAgent.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:

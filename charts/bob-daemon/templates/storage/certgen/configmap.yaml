@@ -1,10 +1,10 @@
 {{- $components := fromYaml (include "components" .) }}
-{{- if and $components.storage.enabled .Values.storage.mtls.enabled (eq (include "kubescape.certificates.strategy" .) "initContainer") }}
+{{- if and $components.storage.enabled .Values.storage.mtls.enabled (eq (include "bob-daemon.certificates.strategy" .) "initContainer") }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Values.storage.name }}-certgen-scripts-{{ include "kubescape.certgen.scriptsHash" . }}
-  namespace: {{ .Values.ksNamespace }}
+  name: {{ .Values.storage.name }}-certgen-scripts-{{ include "bob-daemon.certgen.scriptsHash" . }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:

@@ -6,7 +6,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Values.operator.name }}
-  namespace: {{ .Values.ksNamespace }}
+  namespace: {{ .Values.namespace }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
   labels:
@@ -35,7 +35,7 @@ spec:
       {{- if ne .Values.global.proxySecretFile "" }}
         checksum/proxy-config: {{ $checksums.proxySecret }}
       {{- end }}
-      {{- if and (eq .Values.capabilities.admissionController "enable") (eq (include "kubescape.certificates.strategy" .) "initContainer") }}
+      {{- if and (eq .Values.capabilities.admissionController "enable") (eq (include "bob-daemon.certificates.strategy" .) "initContainer") }}
         checksum/admission-certgen-scripts: {{ $checksums.admissionCertgenScripts }}
       {{- end }}
       labels:
@@ -58,10 +58,10 @@ spec:
           type: RuntimeDefault
         runAsUser: 65532
         fsGroup: 65532
-      {{- if and (eq .Values.capabilities.admissionController "enable") (eq (include "kubescape.certificates.strategy" .) "initContainer") }}
-      {{- $admissionName := include "kubescape-admission.name" . }}
-      {{- $admissionSecret := include "kubescape-admission.secretName" . }}
-      {{- $admissionHosts := printf "%s,%s" $admissionName (include "kubescape-admission.svcDomainName" .) }}
+      {{- if and (eq .Values.capabilities.admissionController "enable") (eq (include "bob-daemon.certificates.strategy" .) "initContainer") }}
+      {{- $admissionName := include "bob-admission.name" . }}
+      {{- $admissionSecret := include "bob-admission.secretName" . }}
+      {{- $admissionHosts := printf "%s,%s" $admissionName (include "bob-admission.svcDomainName" .) }}
       {{- $certgenImage := printf "%s:%s" .Values.certificates.certgen.image.repository (.Values.certificates.certgen.image.tag | toString) }}
       initContainers:
         - name: certgen-create
@@ -77,7 +77,7 @@ spec:
           command: ["/scripts/certgen-create.sh"]
           args:
             - --namespace
-            - {{ .Values.ksNamespace }}
+            - {{ .Values.namespace }}
             - --secret-name
             - {{ $admissionSecret }}
             - --host
@@ -109,7 +109,7 @@ spec:
           command: ["/scripts/certgen-patch.sh"]
           args:
             - --namespace
-            - {{ .Values.ksNamespace }}
+            - {{ .Values.namespace }}
             - --secret-name
             - {{ $admissionSecret }}
             - --ca-name
@@ -200,7 +200,7 @@ spec:
               mountPath: /etc/config/clusterData.json
               readOnly: true
               subPath: "clusterData.json"
-            - name: ks-capabilities
+            - name: bob-capabilities
               mountPath: /etc/config/capabilities.json
               readOnly: true
               subPath: "capabilities.json"
@@ -219,7 +219,7 @@ spec:
               subPath: ca-certificates.crt
             {{- end }}
             {{- if .Values.global.extraCaCertificates.enabled }}
-            {{- range $key, $value := (lookup "v1" "Secret" .Values.ksNamespace .Values.global.extraCaCertificates.secretName).data }}
+            {{- range $key, $value := (lookup "v1" "Secret" .Values.namespace .Values.global.extraCaCertificates.secretName).data }}
             - name: extra-ca-certificates
               mountPath: /etc/ssl/certs/{{ $key }}
               subPath: {{ $key }}
@@ -261,17 +261,17 @@ spec:
             secretName: {{ .Values.global.extraCaCertificates.secretName }}
         {{- end }}
         {{- if eq .Values.capabilities.admissionController "enable" }}
-        {{- if eq (include "kubescape.certificates.strategy" .) "initContainer" }}
+        {{- if eq (include "bob-daemon.certificates.strategy" .) "initContainer" }}
         - name: tls-certs
           emptyDir: {}
         - name: admission-certgen-scripts
           configMap:
-            name: {{ include "kubescape-admission.name" . }}-certgen-scripts-{{ include "kubescape.certgen.scriptsHash" . }}
+            name: {{ include "bob-admission.name" . }}-certgen-scripts-{{ include "bob-daemon.certgen.scriptsHash" . }}
             defaultMode: 0755
         {{- else }}
         - name: tls-certs
           secret:
-            secretName: {{ include "kubescape-admission.secretName" . }}
+            secretName: {{ include "bob-admission.secretName" . }}
         {{- end }}
         {{- end }}
         - name: tmp-dir
@@ -282,9 +282,9 @@ spec:
             items:
             - key: "clusterData"
               path: "clusterData.json"
-        - name: ks-capabilities
+        - name: bob-capabilities
           configMap:
-            name: ks-capabilities
+            name: bob-capabilities
             items:
               - key: "capabilities"
                 path: "capabilities.json"
@@ -297,7 +297,7 @@ spec:
         {{- if and $components.nodeAgent.enabled .Values.nodeAgent.autoscaler.enabled }}
         - name: node-agent-template
           configMap:
-            name: node-agent-daemonset-template
+            name: bob-daemon-daemonset-template
         {{- end }}
 {{- if .Values.volumes }}
 {{ toYaml .Values.volumes | indent 8 }}
