@@ -253,7 +253,7 @@ Parameters:
 {{- define "node-agent.sbomScannerContainer" -}}
 {{- if .components.sbomScanner.enabled }}
 - name: {{ .Values.nodeAgent.sbomScanner.name }}
-  image: "{{ .Values.nodeAgent.sbomScanner.image.repository }}:{{ .Values.nodeAgent.sbomScanner.image.tag | default .Values.nodeAgent.image.tag }}"
+  image: "{{ .Values.nodeAgent.sbomScanner.image.repository | default .Values.nodeAgent.image.repository }}:{{ .Values.nodeAgent.sbomScanner.image.tag | default .Values.nodeAgent.image.tag }}"
   imagePullPolicy: {{ .Values.nodeAgent.sbomScanner.image.pullPolicy }}
   {{- if .Values.nodeAgent.sbomScanner.command }}
   command: {{ toYaml .Values.nodeAgent.sbomScanner.command | nindent 4 }}

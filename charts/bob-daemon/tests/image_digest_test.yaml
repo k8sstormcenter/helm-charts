@@ -49,6 +49,12 @@ tests:
       - notMatchRegex:
           path: spec.template.spec.containers[?(@.name == "sbom-scanner")].image
           pattern: "@sha256:"
+  - it: the SBOM sidecar runs the daemon image
+    template: node-agent/daemonset.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "sbom-scanner")].image
+          value: ghcr.io/k8sstormcenter/node-agent:v0.1.0-rogue89
   - it: storage image carries tag and digest
     template: storage/deployment.yaml
     asserts:

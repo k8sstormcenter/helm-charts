@@ -613,8 +613,7 @@ nodeAgent:
     enabled: false
     name: sbom-scanner
     image:
-      # Same image as node-agent — shared pull, different entrypoint
-      repository: quay.io/kubescape/node-agent
+      repository: ""
       tag: ""
       pullPolicy: IfNotPresent
     command: ["/usr/bin/sbom-scanner"]
