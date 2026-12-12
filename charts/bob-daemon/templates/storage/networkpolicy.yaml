@@ -23,7 +23,6 @@ spec:
   {{- end }}
   ingress:
     # Allow traffic from kube-apiserver to storage API (port 8443)
-    # This is required for the v1beta1.spdx.softwarecomposition.kubescape.io APIService
     - ports:
         - port: {{ .Values.storage.serverPort }}
           protocol: TCP

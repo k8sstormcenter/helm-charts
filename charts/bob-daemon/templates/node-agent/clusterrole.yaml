@@ -32,23 +32,20 @@ rules:
   resources: ["seccompprofiles"]
   verbs: ["get", "watch", "list"]
 {{- else }}
-- apiGroups: ["spdx.softwarecomposition.kubescape.io"]
+- apiGroups: ["profiles.sbob"]
   resources: ["seccompprofiles"]
   verbs: ["get", "watch", "list"]
 {{- end }}
-- apiGroups: ["spdx.softwarecomposition.kubescape.io"]
-  resources: ["containerprofiles"]
-  verbs: ["get", "watch", "list", "delete"]
 - apiGroups: ["profiles.sbob"]
   resources: ["runtimeprofiles"]
   verbs: ["create", "get", "update", "watch", "list", "patch", "delete"]
-- apiGroups: ["spdx.softwarecomposition.kubescape.io"]
+- apiGroups: ["profiles.sbob"]
   resources: ["sbomsyfts"]
   verbs: ["create", "get", "update", "watch", "list", "patch"]
-- apiGroups: ["spdx.softwarecomposition.kubescape.io"]
+- apiGroups: ["profiles.sbob"]
   resources: ["rogueartifacts"]
   verbs: ["create", "get", "update", "watch", "list", "patch", "delete"]
-- apiGroups: ["kubescape.io"]
+- apiGroups: ["rules.sbob"]
   resources: ["runtimerulealertbindings"]
   verbs: ["list", "watch"]
 - apiGroups: ["kubescape.io"]
@@ -60,11 +57,11 @@ rules:
 - apiGroups: ["events.k8s.io"]
   resources: ["events"]
   verbs: ["create", "patch", "get"]
-- apiGroups: ["kubescape.io"]
+- apiGroups: ["rules.sbob"]
   resources: ["rules"]
   verbs: ["list", "watch"]
 {{- if .Values.nodeAgent.config.hostSensor.enabled }}
-- apiGroups: ["hostdata.kubescape.cloud"]
+- apiGroups: ["hostdata.sbob"]
   resources:
     - osreleasefiles
     - kernelversions

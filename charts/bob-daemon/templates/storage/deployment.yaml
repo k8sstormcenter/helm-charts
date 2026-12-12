@@ -34,7 +34,7 @@ spec:
       labels:
         {{- include "bob-daemon.podLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" .Values.storage.name "tier" .Values.global.namespaceTier) | nindent 8 }}
         {{- with .Values.storage.podLabels }}{{- toYaml . | nindent 8 }}{{- end }}
-        kubescape.io/tier: "core"
+        sbob/tier: "core"
     spec:
       {{- if .Values.imagePullSecrets }}
       imagePullSecrets:
@@ -93,36 +93,6 @@ spec:
               readOnly: true
             - name: ca-certificates
               mountPath: /etc/storage-ca-certificates
-        - name: certgen-patch
-          image: {{ $certgenImage }}
-          imagePullPolicy: {{ .Values.certificates.certgen.image.pullPolicy }}
-          securityContext:
-            runAsUser: 65532
-            runAsNonRoot: true
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-          command: ["/scripts/certgen-patch.sh"]
-          args:
-            - --namespace
-            - {{ .Values.ksNamespace }}
-            - --secret-name
-            - {{ $certgenSecret }}
-            - --ca-name
-            - ca.crt
-            - --resource-type
-            - apiservice
-            - --resource-name
-            - {{ include "storage.certgen.apiServiceName" . }}
-            - --retries
-            - {{ .Values.storage.mtls.certgen.retries | quote }}
-            - --retry-interval
-            - {{ .Values.storage.mtls.certgen.retryIntervalSeconds | quote }}
-          volumeMounts:
-            - name: storage-certgen-scripts
-              mountPath: /scripts
-              readOnly: true
         - name: certgen-patch-profiles
           image: {{ $certgenImage }}
           imagePullPolicy: {{ .Values.certificates.certgen.image.pullPolicy }}

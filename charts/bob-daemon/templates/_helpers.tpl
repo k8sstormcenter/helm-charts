@@ -82,7 +82,7 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 app.kubernetes.io/part-of: kubescape
 app: {{ .app }}
 tier: {{ .tier }}
-kubescape.io/ignore: "true"
+sbob/ignore: "true"
 {{- if .Values.additionalLabels }}
 {{ toYaml .Values.additionalLabels }}
 {{- end }}

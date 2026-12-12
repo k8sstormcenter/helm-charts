@@ -19,10 +19,6 @@
 {{- printf "%s-tls-ca" .Values.storage.name -}}
 {{- end }}
 
-{{- define "storage.certgen.apiServiceName" -}}
-v1beta1.spdx.softwarecomposition.kubescape.io
-{{- end }}
-
 {{- define "storage.certgen.svcDomainName" -}}
 {{- printf "%s.%s.svc" .Values.storage.name .Values.ksNamespace -}}
 {{- end }}

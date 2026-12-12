@@ -1,7 +1,7 @@
 apiVersion: v2
 name: bob-daemon
 description:
-  Kubescape is an E2E Kubernetes cluster security platform
+  bob-daemon learns behaviour documents (SBoB) of containers and hosts and detects deviations at runtime; a fork of the Kubescape operator chart
 
 type: application
 
@@ -25,20 +25,13 @@ version: 1.41.0-duckling252
 appVersion: "v0.1.0-subtract-ecde94cd"
 
 maintainers:
-- name: Ben Hirschberg
-  email: ben@armosec.io
-  url: https://www.linkedin.com/in/benyamin-ben-hirschberg-66141890
-- name: Bezalel Brandwine
-  email: bez@armosec.io
-  url: https://www.linkedin.com/in/bezalel-brandwine
-- name: Matthias Bertschy
-  email: matthiasb@armosec.io
-  url: https://www.linkedin.com/in/matthias-bertschy-b427b815/
-- name: Amir Malka
-  email: amirm@armosec.io
-  url: https://www.linkedin.com/in/amirmalka
+- name: k8sstormcenter
+  url: https://github.com/k8sstormcenter
 
-home: https://kubescape.io/
+home: https://github.com/k8sstormcenter/bob-daemon
+sources:
+- https://github.com/k8sstormcenter/helm-charts
+- https://github.com/kubescape/helm-charts
 
 dependencies:
   - name: bob-daemon-alert-crd

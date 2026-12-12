@@ -1,48 +1,46 @@
-# Kubescape Operator
+# bob-daemon
 
-![Version: 1.40.3](https://img.shields.io/badge/Version-1.40.3-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: v1.40.3](https://img.shields.io/badge/AppVersion-v1.40.3-informational?style=flat-square)
+The bob-daemon chart installs bob-daemon, a runtime security agent that learns the behaviour of every container and host as a behaviour document (SBoB), together with bob-keeper, which stores those documents, and the operator.
 
-[Kubescape operator documentation](https://kubescape.io/docs/install-operator/)
+This chart is a fork of the [Kubescape operator chart](https://github.com/kubescape/helm-charts): bob-daemon is a fork of the [Kubescape node-agent](https://github.com/kubescape/node-agent), bob-keeper of [Kubescape storage](https://github.com/kubescape/storage) and the operator of the [Kubescape operator](https://github.com/kubescape/operator). See [Thank you, Kubescape](#thank-you-kubescape).
 
 ## Install
 
 > **Warning:** We only support installing this chart using Helm or ArgoCD.
 Using alternative installation methods, such as Kustomize, Helmfile or using custom scripts, may lead to unexpected behavior and issues.
-We cannot guarantee compatibility or provide support for deployments that are installed using methods other than Helm or ArgoCD.
 
 When installing with ArgoCD or another GitOps controller that continuously re-renders Helm charts, set `certificates.strategy=initContainer` so the admission and storage certificates are generated and patched at runtime instead of during template rendering.
-
-> **Migrating from `strategy: hook`:** The `hook` strategy was removed in favour of `initContainer`. Update your values from `certificates.strategy: hook` to `certificates.strategy: initContainer`.
 
 Run the install command:
 
 ```
-helm repo add kubescape https://kubescape.github.io/helm-charts/ ; helm repo update ; helm upgrade --install kubescape kubescape/kubescape-operator -n kubescape --create-namespace --set clusterName=`kubectl config current-context`
+helm repo add k8sstormcenter https://k8sstormcenter.github.io/helm-charts/ ; helm repo update ; helm upgrade --install kubescape k8sstormcenter/bob-daemon -n kubescape --create-namespace --set clusterName=`kubectl config current-context`
 ```
 
 Verify that the installation was successful:
 
 ```shell
 $ kubectl get pods -n kubescape
+kubescape     node-agent-7m2xq                                    1/1     Running   0               60m
 kubescape     operator-5d745b5b84-ts7zq                           1/1     Running   0               60m
 kubescape     storage-59567854fd-hg8n8                            1/1     Running   0               60m
 ```
 
 ## View results
 
-The node agent records the runtime behaviour of each container and stores it through the storage API.
+bob-daemon records the runtime behaviour of each container and host and stores it through bob-keeper as `RuntimeProfile` documents in the `profiles.sbob` API group.
 
-View the recorded profiles:
+View the learned profiles:
 
 ```
-kubectl get applicationprofiles -A
-kubectl get networkneighborhoods -A
+kubectl get runtimeprofiles.profiles.sbob -A
+kubectl get runtimeprofiles.profiles.sbob -A -l sbob/subject-type=host
 ```
 
 View the suggested network policies:
 
 ```
-kubectl get generatednetworkpolicies -A
+kubectl get generatednetworkpolicies.profiles.sbob -A
 ```
 
 ## Uninstall
@@ -53,11 +51,15 @@ You can uninstall this helm chart by running the following command:
 helm uninstall kubescape -n kubescape
 ```
 
-Then, delete the kubescape namespace:
+Then, delete the namespace:
 
 ```shell
 kubectl delete ns kubescape
 ```
+
+## Thank you, Kubescape
+
+This chart and the components it installs are forks of [Kubescape](https://kubescape.io), a CNCF incubating project. The eBPF tracing, the learned profiles, the rule engine, the storage and the operator were designed and built by the Kubescape maintainers and contributors and shared with everyone under the Apache License 2.0. We are deeply grateful for their work and for building it in the open. If you are looking for a complete, supported Kubernetes security platform, please have a look at [Kubescape](https://github.com/kubescape/kubescape).
 
 ## Chart support
 
@@ -113,7 +115,7 @@ Configuration scanning, vulnerability scanning, the Prometheus exporter for scan
 
 # In-cluster components overview
 
-An overview of each in-cluster component which is part of the Kubescape platform helm chart.
+An overview of each in-cluster component which is part of this chart.
 Follow the repository link for in-depth information on a specific component.
 
 ---
@@ -141,7 +143,7 @@ graph TB
 
 ---
 
-## [Storage](https://github.com/kubescape/storage)
+## Storage (bob-keeper, a fork of [Kubescape storage](https://github.com/kubescape/storage))
 
 * **Resource Kind:** `Deployment` (singleton)
 * **Communication:** gRPC, REST API
@@ -176,7 +178,7 @@ class agent,kubectl,Lens,Headlamp,etcd,file,k9s,sqlite plain
 
 ---
 
-## [Operator](https://github.com/kubescape/operator)
+## Operator (a fork of the [Kubescape operator](https://github.com/kubescape/operator))
 
 * **Resource Kind:** `Deployment`
 * **Communication:** gRPC, REST API
@@ -204,7 +206,7 @@ graph TB
 
 ---
 
-## [Node Agent](https://github.com/kubescape/node-agent)
+## Node Agent (bob-daemon, a fork of the [Kubescape node-agent](https://github.com/kubescape/node-agent))
 
 * **Resource Kind:** `Daemonset`
 * **Communication:** gRPC, REST API
@@ -255,15 +257,15 @@ The in-cluster components communicate with the Kubernetes API server for differe
 
 * Node Agent
 
-  Watches pods, workloads, rules and rule bindings, and stores container profiles through the storage API.
+  Watches pods, workloads, rules and rule bindings (`rules.sbob`), and stores runtime profiles through the storage API.
 
 * Operator
 
-  Watches rules and rule bindings for the admission controller. With the node agent autoscaler enabled it also watches nodes and manages the node agent DaemonSets.
+  Watches rules and rule bindings (`rules.sbob`) for the admission controller. With the node agent autoscaler enabled it also watches nodes and manages the node agent DaemonSets.
 
 * Storage
 
-  Serves the `spdx.softwarecomposition.kubescape.io` API group as an aggregated API server.
+  Serves the `profiles.sbob` API group as an aggregated API server.
 
 ---
 

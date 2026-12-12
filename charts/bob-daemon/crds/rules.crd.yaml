@@ -1,9 +1,9 @@
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
-  name: rules.kubescape.io
+  name: rules.rules.sbob
 spec:
-  group: kubescape.io
+  group: rules.sbob
   names:
     kind: Rules
     listKind: RulesList

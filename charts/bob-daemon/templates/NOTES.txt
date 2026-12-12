@@ -78,7 +78,7 @@
 {{- if $gates.effective.hostProfileServiceEnabled }}
 
   # host fragments of each node: kernel, packages, runtime, session, custom
-  kubectl get containerprofiles -n {{ .Values.ksNamespace }} -l kubescape.io/workload-kind=Node -L kubescape.io/workload-container-name
+  kubectl get runtimeprofiles.profiles.sbob -n {{ .Values.ksNamespace }} -l sbob/subject-type=host -L sbob/workload-container-name
 
   # bind a host: label its node; its fragments must be in {{ .Values.ksNamespace }}
   kubectl label node <node> sbob/user-defined-profile=<binding>

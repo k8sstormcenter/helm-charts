@@ -449,9 +449,9 @@ Parameters:
 {{- if .Values.nodeAgent.gke.allowlist.enabled }}
 cloud.google.com/matching-allowlist: {{ .Values.nodeAgent.gke.allowlist.name }}
 {{- end }}
-kubescape.io/tier: "core"
+sbob/tier: "core"
 {{- if .autoscalerMode }}
-kubescape.io/node-group: "{{`{{ .NodeGroupLabel }}`}}"
+sbob/node-group: "{{`{{ .NodeGroupLabel }}`}}"
 {{- end }}
 {{- if .Values.configurations.otelUrl }}
 otel: enabled
@@ -570,7 +570,7 @@ selector:
   matchLabels:
     {{- include "bob-daemon.selectorLabels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" .Values.nodeAgent.name) | nindent 4 }}
     {{- if .autoscalerMode }}
-    kubescape.io/node-group: "{{`{{ .NodeGroupLabel }}`}}"
+    sbob/node-group: "{{`{{ .NodeGroupLabel }}`}}"
     {{- end }}
 template:
   metadata:

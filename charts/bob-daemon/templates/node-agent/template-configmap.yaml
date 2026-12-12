@@ -24,8 +24,8 @@ data:
       labels:
         {{- include "bob-daemon.labels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" .Values.nodeAgent.name "tier" .Values.global.namespaceTier) | nindent 8 }}
         sbob/tier: "core"
-        kubescape.io/managed-by: operator-autoscaler
-        kubescape.io/node-group: "{{`{{ .NodeGroupLabel }}`}}"
+        app.kubernetes.io/managed-by: operator-autoscaler
+        sbob/node-group: "{{`{{ .NodeGroupLabel }}`}}"
     spec:
       {{- include "node-agent.daemonsetSpec" (dict
         "Values" .Values
