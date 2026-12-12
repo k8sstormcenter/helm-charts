@@ -213,7 +213,7 @@ operator:
   image:
     # -- source code: https://github.com/kubescape/operator
     repository: docker.io/entlein/duckling
-    tag: operator-2f6cacc1
+    tag: operator-dc7da08b
     pullPolicy: IfNotPresent
 
   nodeSelector:
@@ -298,8 +298,8 @@ storage:
   # -- source code: https://github.com/kubescape/storage
   image:
     repository: docker.io/entlein/duckling
-    tag: m3-b196ac5c
-    digest: sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+    tag: m3-593dab98
+    digest: sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
     pullPolicy: IfNotPresent
 
   nodeSelector:
@@ -354,8 +354,8 @@ nodeAgent:
     # imagePullSecrets (and optionally the imagePullSecret generator) with
     # docker.io credentials authorized for entlein/duckling.
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-m3-73cb54fa
-    digest: sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa
+    tag: v0.1.0-m3-1969ebfe
+    digest: sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the

@@ -1163,12 +1163,12 @@ all capabilities:
                 - name: KUBELET_ROOT
                   value: /var/lib/kubelet
                 - name: AGENT_VERSION
-                  value: v0.1.0-m3-73cb54fa
+                  value: v0.1.0-m3-1969ebfe
                 - name: NodeName
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-              image: docker.io/entlein/duckling:v0.1.0-m3-73cb54fa@sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa
+              image: docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 3
@@ -2956,7 +2956,7 @@ all capabilities:
                   value: https://foo:bar@baz:1234
                 - name: no_proxy
                   value: bob-daemon,bob-operator,kubernetes.default.svc.*,127.0.0.1,*.foo,bar.baz
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -3541,7 +3541,7 @@ all capabilities:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -5264,7 +5264,7 @@ autoscaler mode with sbom sidecar:
   29: |
     apiVersion: v1
     data:
-      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: bob\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling255\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-subtract-ecde94cd\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 55978a40d2fa64e08dcdcaef0ae4f32e70ec74b5dc70627b44469cda5f95a180\n        checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c\n        checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - emptyDir:\n          medium: Memory\n          sizeLimit: 10Mi\n        name: sbom-comm\n      - emptyDir: {}\n        name: sbom-scanner-tmp\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: sbom-scanner\n        image: \"quay.io/kubescape/node-agent:v0.1.0-m3-73cb54fa\"\n        imagePullPolicy: IfNotPresent\n        command: \n          - /usr/bin/sbom-scanner\n        securityContext:\n          runAsUser: 0\n          readOnlyRootFilesystem: true\n          capabilities:\n            drop: [\"ALL\"]\n        resources:\n          limits:\n            cpu: 1000m\n            memory: 4Gi\n          requests:\n            cpu: 50m\n            memory: 256Mi\n        env:\n          - name: GOMEMLIMIT\n            value: \"3276MiB\"\n          - name: SOCKET_PATH\n            value: \"/sbom-comm/scanner.sock\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: CLUSTER_NAME\n            value: \"kind-kind\"\n        volumeMounts:\n          - mountPath: /sbom-comm\n            name: sbom-comm\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /tmp\n            name: sbom-scanner-tmp\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-73cb54fa@sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: SBOM_SCANNER_SOCKET\n            value: \"/sbom-comm/scanner.sock\"\n          - name: SCANNER_MEMORY_LIMIT\n            value: \"4Gi\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-73cb54fa\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: sbom-comm\n            mountPath: /sbom-comm\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
+      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: bob\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling255\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-subtract-ecde94cd\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 55978a40d2fa64e08dcdcaef0ae4f32e70ec74b5dc70627b44469cda5f95a180\n        checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c\n        checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - emptyDir:\n          medium: Memory\n          sizeLimit: 10Mi\n        name: sbom-comm\n      - emptyDir: {}\n        name: sbom-scanner-tmp\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: sbom-scanner\n        image: \"quay.io/kubescape/node-agent:v0.1.0-m3-1969ebfe\"\n        imagePullPolicy: IfNotPresent\n        command: \n          - /usr/bin/sbom-scanner\n        securityContext:\n          runAsUser: 0\n          readOnlyRootFilesystem: true\n          capabilities:\n            drop: [\"ALL\"]\n        resources:\n          limits:\n            cpu: 1000m\n            memory: 4Gi\n          requests:\n            cpu: 50m\n            memory: 256Mi\n        env:\n          - name: GOMEMLIMIT\n            value: \"3276MiB\"\n          - name: SOCKET_PATH\n            value: \"/sbom-comm/scanner.sock\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: CLUSTER_NAME\n            value: \"kind-kind\"\n        volumeMounts:\n          - mountPath: /sbom-comm\n            name: sbom-comm\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /tmp\n            name: sbom-scanner-tmp\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: SBOM_SCANNER_SOCKET\n            value: \"/sbom-comm/scanner.sock\"\n          - name: SCANNER_MEMORY_LIMIT\n            value: \"4Gi\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-1969ebfe\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: sbom-comm\n            mountPath: /sbom-comm\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
     kind: ConfigMap
     metadata:
       annotations: null
@@ -5685,7 +5685,7 @@ autoscaler mode with sbom sidecar:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -6204,7 +6204,7 @@ autoscaler mode with sbom sidecar:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -7845,7 +7845,7 @@ autoscaler mode without sbom sidecar:
   29: |
     apiVersion: v1
     data:
-      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: bob\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling255\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-subtract-ecde94cd\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 55978a40d2fa64e08dcdcaef0ae4f32e70ec74b5dc70627b44469cda5f95a180\n        checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c\n        checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-73cb54fa@sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-73cb54fa\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
+      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: bob\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling255\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-subtract-ecde94cd\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 55978a40d2fa64e08dcdcaef0ae4f32e70ec74b5dc70627b44469cda5f95a180\n        checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c\n        checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-1969ebfe\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
     kind: ConfigMap
     metadata:
       annotations: null
@@ -8266,7 +8266,7 @@ autoscaler mode without sbom sidecar:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -8785,7 +8785,7 @@ autoscaler mode without sbom sidecar:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -9344,7 +9344,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -9514,7 +9514,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -9646,7 +9646,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -9918,7 +9918,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -10310,7 +10310,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -10557,7 +10557,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -10875,7 +10875,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -11224,7 +11224,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -11430,7 +11430,7 @@ cert strategy template, admission disabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -11600,7 +11600,7 @@ cert strategy template, admission disabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -11732,7 +11732,7 @@ cert strategy template, admission disabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -11948,7 +11948,7 @@ cert strategy template, admission disabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -12216,7 +12216,7 @@ cert strategy template, admission enabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -12395,7 +12395,7 @@ cert strategy template, admission enabled, mtls disabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -12657,7 +12657,7 @@ cert strategy template, admission enabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -12882,7 +12882,7 @@ cert strategy template, admission enabled, mtls enabled:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -13869,12 +13869,12 @@ default capabilities:
                 - name: KUBELET_ROOT
                   value: /var/lib/kubelet
                 - name: AGENT_VERSION
-                  value: v0.1.0-m3-73cb54fa
+                  value: v0.1.0-m3-1969ebfe
                 - name: NodeName
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-              image: docker.io/entlein/duckling:v0.1.0-m3-73cb54fa@sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa
+              image: docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 3
@@ -15490,7 +15490,7 @@ default capabilities:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -16075,7 +16075,7 @@ default capabilities:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -17533,12 +17533,12 @@ disable otel:
                 - name: KUBELET_ROOT
                   value: /var/lib/kubelet
                 - name: AGENT_VERSION
-                  value: v0.1.0-m3-73cb54fa
+                  value: v0.1.0-m3-1969ebfe
                 - name: NodeName
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-              image: docker.io/entlein/duckling:v0.1.0-m3-73cb54fa@sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa
+              image: docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 3
@@ -18408,7 +18408,7 @@ disable otel:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -18909,7 +18909,7 @@ disable otel:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -20318,12 +20318,12 @@ minimal capabilities:
                 - name: KUBELET_ROOT
                   value: /var/lib/kubelet
                 - name: AGENT_VERSION
-                  value: v0.1.0-m3-73cb54fa
+                  value: v0.1.0-m3-1969ebfe
                 - name: NodeName
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-              image: docker.io/entlein/duckling:v0.1.0-m3-73cb54fa@sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa
+              image: docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 3
@@ -21192,7 +21192,7 @@ minimal capabilities:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -21693,7 +21693,7 @@ minimal capabilities:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -23347,12 +23347,12 @@ multiple node agents:
                 - name: KUBELET_ROOT
                   value: /var/lib/kubelet
                 - name: AGENT_VERSION
-                  value: v0.1.0-m3-73cb54fa
+                  value: v0.1.0-m3-1969ebfe
                 - name: NodeName
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-              image: docker.io/entlein/duckling:v0.1.0-m3-73cb54fa@sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa
+              image: docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 3
@@ -23617,12 +23617,12 @@ multiple node agents:
                 - name: KUBELET_ROOT
                   value: /var/lib/kubelet
                 - name: AGENT_VERSION
-                  value: v0.1.0-m3-73cb54fa
+                  value: v0.1.0-m3-1969ebfe
                 - name: NodeName
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-              image: docker.io/entlein/duckling:v0.1.0-m3-73cb54fa@sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa
+              image: docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 3
@@ -25411,7 +25411,7 @@ multiple node agents:
                   value: https://foo:bar@baz:1234
                 - name: no_proxy
                   value: bob-daemon,bob-operator,kubernetes.default.svc.*,127.0.0.1,*.foo,bar.baz
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -25996,7 +25996,7 @@ multiple node agents:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -27485,12 +27485,12 @@ priority class scheduling:
                 - name: KUBELET_ROOT
                   value: /var/lib/kubelet
                 - name: AGENT_VERSION
-                  value: v0.1.0-m3-73cb54fa
+                  value: v0.1.0-m3-1969ebfe
                 - name: NodeName
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-              image: docker.io/entlein/duckling:v0.1.0-m3-73cb54fa@sha256:eceb0fc8a4ab9542d7cdea55d87a46b40b82934b41fc3511d92a1f059d39effa
+              image: docker.io/entlein/duckling:v0.1.0-m3-1969ebfe@sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 failureThreshold: 3
@@ -28360,7 +28360,7 @@ priority class scheduling:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:operator-2f6cacc1
+              image: docker.io/entlein/duckling:operator-dc7da08b
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
@@ -28862,7 +28862,7 @@ priority class scheduling:
                   value: info
                 - name: KS_LOGGER_NAME
                   value: zap
-              image: docker.io/entlein/duckling:m3-b196ac5c@sha256:0a75da88bb3c3eb65d0968548529837cb7fb361a72024fb7e5ffede135bad231
+              image: docker.io/entlein/duckling:m3-593dab98@sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
               imagePullPolicy: IfNotPresent
               livenessProbe:
                 httpGet:
