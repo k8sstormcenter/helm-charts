@@ -11,7 +11,7 @@ kubernetesProvider:
       apiVersion: v1
       metadata:
         name: extra-certificates
-        namespace: bob
+        namespace: honey
       data:
         cert1.pem: Zm9v
         cert2.pem: Zm9v

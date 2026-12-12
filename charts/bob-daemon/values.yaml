@@ -13,7 +13,7 @@ clusterName: "cluster"
 
 # The namespace for running the chart
 # If you wish to run the chart in a different namespace, make sure to update this value
-namespace: bob
+namespace: honey
 
 # Additional annotations and labels that should be applied to all resources
 additionalAnnotations: {}

@@ -14,13 +14,13 @@ When installing with ArgoCD or another GitOps controller that continuously re-re
 Run the install command:
 
 ```
-helm repo add k8sstormcenter https://k8sstormcenter.github.io/helm-charts/ ; helm repo update ; helm upgrade --install bob-daemon k8sstormcenter/bob-daemon -n bob --create-namespace --set clusterName=`kubectl config current-context`
+helm repo add k8sstormcenter https://k8sstormcenter.github.io/helm-charts/ ; helm repo update ; helm upgrade --install bob-daemon k8sstormcenter/bob-daemon -n honey --create-namespace --set clusterName=`kubectl config current-context`
 ```
 
 Verify that the installation was successful:
 
 ```shell
-$ kubectl get pods -n bob
+$ kubectl get pods -n honey
 NAME                            READY   STATUS    RESTARTS   AGE
 bob-daemon-7m2xq                1/1     Running   0          60m
 bob-keeper-59567854fd-hg8n8     1/1     Running   0          60m
@@ -49,13 +49,13 @@ kubectl get generatednetworkpolicies.profiles.sbob -A
 You can uninstall this helm chart by running the following command:
 
 ```shell
-helm uninstall bob-daemon -n bob
+helm uninstall bob-daemon -n honey
 ```
 
 Then, delete the namespace:
 
 ```shell
-kubectl delete ns bob
+kubectl delete ns honey
 ```
 
 ## Thank you, Kubescape
@@ -286,7 +286,7 @@ Each component is built as a distroless image. This means that the image does no
 In order to troubleshoot a component, you can use the `kubectl debug` command to add an [ephemeral container](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#ephemeral-container) to the pod and run a shell in it:
 
 ```bash
-kubectl -n bob debug -it <pod-name> --image=docker.io/busybox --target=<container-name>
+kubectl -n honey debug -it <pod-name> --image=docker.io/busybox --target=<container-name>
 ```
 
 **Note:** The `--target` parameter must be supported by the Container Runtime.
@@ -295,7 +295,7 @@ When not supported, the Ephemeral Container may not be started, or it may be sta
 Use `kubectl delete` to remove the Pod when you're finished (there is no other way to remove the ephemeral container):
 
 ```bash
-kubectl -n bob delete pod <pod-name>
+kubectl -n honey delete pod <pod-name>
 ```
 
 ---
