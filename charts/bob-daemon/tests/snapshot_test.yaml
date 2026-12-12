@@ -63,9 +63,6 @@ tests:
           scc:
             enabled: true
       imagePullSecrets: [foo, bar]
-      nodeAgent.gke.allowlist:
-        enabled: true
-        name: armo-kubescape-node-agent-1.27
       nodeAgent.config.skipKernelVersionCheck: true
       storage.mtls.enabled: false
   - it: minimal capabilities
@@ -346,9 +343,6 @@ tests:
           scc:
             enabled: true
       imagePullSecrets: [foo, bar]
-      nodeAgent.gke.allowlist:
-        enabled: true
-        name: armo-kubescape-node-agent-1.27
       nodeAgent.multipleDaemonSets:
         enabled: true # set to true to enable multiple DaemonSets for the node-agent, with different configurations.
         configurations:

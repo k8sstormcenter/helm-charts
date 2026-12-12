@@ -446,9 +446,6 @@ Parameters:
 {{- with .Values.nodeAgent.podLabels }}
 {{ toYaml . }}
 {{- end }}
-{{- if .Values.nodeAgent.gke.allowlist.enabled }}
-cloud.google.com/matching-allowlist: {{ .Values.nodeAgent.gke.allowlist.name }}
-{{- end }}
 sbob/tier: "core"
 {{- if .autoscalerMode }}
 sbob/node-group: "{{`{{ .NodeGroupLabel }}`}}"

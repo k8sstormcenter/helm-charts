@@ -509,26 +509,6 @@ all capabilities:
           served: true
           storage: true
   17: |
-    apiVersion: auto.gke.io/v1
-    kind: AllowlistSynchronizer
-    metadata:
-      annotations: null
-      labels:
-        app: bob-daemon
-        app.kubernetes.io/component: bob-daemon
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-daemon-gke-allowlist
-    spec:
-      allowlistPaths:
-        - ARMO/armo-kubescape-node-agent/*
-  18: |
     apiVersion: v1
     data:
       trust-policy.json: |
@@ -602,7 +582,7 @@ all capabilities:
         sbob/ignore: "true"
       name: bob-daemon-bundle-policy
       namespace: bob
-  19: |
+  18: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -781,7 +761,7 @@ all capabilities:
           - patch
           - list
           - watch
-  20: |
+  19: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -806,7 +786,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-daemon
         namespace: bob
-  21: |
+  20: |
     apiVersion: v1
     data:
       config.json: |
@@ -880,7 +860,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-daemon
       namespace: bob
-  22: |
+  21: |
     apiVersion: apps/v1
     kind: DaemonSet
     metadata:
@@ -920,7 +900,6 @@ all capabilities:
             app.kubernetes.io/managed-by: Helm
             app.kubernetes.io/name: bob-daemon
             app.kubernetes.io/part-of: bob
-            cloud.google.com/matching-allowlist: armo-kubescape-node-agent-1.27
             otel: enabled
             sbob/ignore: "true"
             sbob/tier: core
@@ -1149,7 +1128,7 @@ all capabilities:
             - name: custom-ca-certificates
               secret:
                 secretName: custom-ca-certificates
-  23: |
+  22: |
     apiVersion: rules.sbob/v1
     kind: RuntimeRuleAlertBinding
     metadata:
@@ -1207,7 +1186,7 @@ all capabilities:
         - ruleName: Unexpected io_uring Operation Detected
         - ruleName: Kubelet TLS Exec Request Detected
         - ruleName: Signed profile tampered
-  24: |
+  23: |
     apiVersion: rules.sbob/v1
     kind: Rules
     metadata:
@@ -1957,7 +1936,7 @@ all capabilities:
             - admission
             - exec
             - portability:native
-  25: |
+  24: |
     apiVersion: v1
     data:
       direct-keygen.sh: |
@@ -2008,7 +1987,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
       namespace: bob
-  26: |
+  25: |
     apiVersion: batch/v1
     kind: Job
     metadata:
@@ -2087,7 +2066,7 @@ all capabilities:
             - emptyDir: {}
               name: tmp
       ttlSecondsAfterFinished: 300
-  27: |
+  26: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -2117,7 +2096,7 @@ all capabilities:
           - get
           - create
           - delete
-  28: |
+  27: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -2146,7 +2125,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-daemon-direct-keygen
         namespace: bob
-  29: |
+  28: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -2174,7 +2153,7 @@ all capabilities:
         verbs:
           - get
           - create
-  30: |
+  29: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -2202,7 +2181,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-daemon-direct-keygen
         namespace: bob
-  31: |
+  30: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -2223,7 +2202,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
       namespace: bob
-  32: |
+  31: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -2282,7 +2261,7 @@ all capabilities:
           app.kubernetes.io/name: bob-daemon
       policyTypes:
         - Egress
-  33: |
+  32: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -2308,7 +2287,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-daemon
         namespace: bob
-  34: |
+  33: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -2336,7 +2315,7 @@ all capabilities:
         app.kubernetes.io/component: bob-daemon
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
-  35: |
+  34: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -2354,7 +2333,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-daemon
       namespace: bob
-  36: |
+  35: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -2377,7 +2356,7 @@ all capabilities:
       name: bob-admission-webhook-ca
       namespace: bob
     type: kubernetes.io/tls
-  37: |
+  36: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -2400,7 +2379,7 @@ all capabilities:
       name: bob-admission-webhook-tls
       namespace: bob
     type: kubernetes.io/tls
-  38: |
+  37: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -2427,7 +2406,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  39: |
+  38: |
     apiVersion: admissionregistration.k8s.io/v1
     kind: ValidatingWebhookConfiguration
     metadata:
@@ -2484,7 +2463,7 @@ all capabilities:
               - networkpolicies
             scope: '*'
         sideEffects: None
-  40: |
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -2613,7 +2592,7 @@ all capabilities:
           - list
           - update
           - patch
-  41: |
+  40: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -2638,7 +2617,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  42: |
+  41: |
     apiVersion: v1
     data:
       config.json: |
@@ -2688,7 +2667,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  43: |
+  42: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -2877,7 +2856,7 @@ all capabilities:
                     path: config.json
                 name: bob-operator
               name: config
-  44: |
+  43: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -2945,7 +2924,7 @@ all capabilities:
       policyTypes:
         - Ingress
         - Egress
-  45: |
+  44: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -2989,7 +2968,7 @@ all capabilities:
           - list
           - patch
           - delete
-  46: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3015,7 +2994,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3041,7 +3020,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  48: |
+  47: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -3069,7 +3048,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  49: |
+  48: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -3088,7 +3067,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  50: |
+  49: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -3112,7 +3091,7 @@ all capabilities:
       name: bob-proxy-certificate
       namespace: bob
     type: Opaque
-  51: |
+  50: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -3138,7 +3117,7 @@ all capabilities:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  52: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -3211,7 +3190,7 @@ all capabilities:
           - get
           - watch
           - list
-  53: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -3236,7 +3215,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  54: |
+  53: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -3261,7 +3240,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  55: |
+  54: |
     apiVersion: v1
     data:
       config.json: |
@@ -3294,7 +3273,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  56: |
+  55: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -3416,7 +3395,7 @@ all capabilities:
                     path: config.json
                 name: bob-keeper
               name: config
-  57: |
+  56: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -3475,7 +3454,7 @@ all capabilities:
       policyTypes:
         - Ingress
         - Egress
-  58: |
+  57: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -3499,7 +3478,7 @@ all capabilities:
       resources:
         requests:
           storage: 5Gi
-  59: |
+  58: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3525,7 +3504,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  60: |
+  59: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3551,7 +3530,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  61: |
+  60: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -3875,7 +3854,7 @@ all capabilities:
           storage: true
           subresources:
             status: {}
-  62: |
+  61: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -3904,7 +3883,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  63: |
+  62: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -22555,26 +22534,6 @@ multiple node agents:
           served: true
           storage: true
   17: |
-    apiVersion: auto.gke.io/v1
-    kind: AllowlistSynchronizer
-    metadata:
-      annotations: null
-      labels:
-        app: bob-daemon
-        app.kubernetes.io/component: bob-daemon
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-daemon-gke-allowlist
-    spec:
-      allowlistPaths:
-        - ARMO/armo-kubescape-node-agent/*
-  18: |
     apiVersion: v1
     data:
       trust-policy.json: |
@@ -22648,7 +22607,7 @@ multiple node agents:
         sbob/ignore: "true"
       name: bob-daemon-bundle-policy
       namespace: bob
-  19: |
+  18: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -22827,7 +22786,7 @@ multiple node agents:
           - patch
           - list
           - watch
-  20: |
+  19: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -22852,7 +22811,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-daemon
         namespace: bob
-  21: |
+  20: |
     apiVersion: v1
     data:
       config.json: |
@@ -22926,7 +22885,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-daemon
       namespace: bob
-  22: |
+  21: |
     apiVersion: apps/v1
     kind: DaemonSet
     metadata:
@@ -22966,7 +22925,6 @@ multiple node agents:
             app.kubernetes.io/managed-by: Helm
             app.kubernetes.io/name: bob-daemon
             app.kubernetes.io/part-of: bob
-            cloud.google.com/matching-allowlist: armo-kubescape-node-agent-1.27
             otel: enabled
             sbob/ignore: "true"
             sbob/tier: core
@@ -23196,7 +23154,7 @@ multiple node agents:
             - name: custom-ca-certificates
               secret:
                 secretName: custom-ca-certificates
-  23: |
+  22: |
     apiVersion: apps/v1
     kind: DaemonSet
     metadata:
@@ -23236,7 +23194,6 @@ multiple node agents:
             app.kubernetes.io/managed-by: Helm
             app.kubernetes.io/name: bob-daemon
             app.kubernetes.io/part-of: bob
-            cloud.google.com/matching-allowlist: armo-kubescape-node-agent-1.27
             otel: enabled
             sbob/ignore: "true"
             sbob/tier: core
@@ -23466,7 +23423,7 @@ multiple node agents:
             - name: custom-ca-certificates
               secret:
                 secretName: custom-ca-certificates
-  24: |
+  23: |
     apiVersion: rules.sbob/v1
     kind: RuntimeRuleAlertBinding
     metadata:
@@ -23524,7 +23481,7 @@ multiple node agents:
         - ruleName: Unexpected io_uring Operation Detected
         - ruleName: Kubelet TLS Exec Request Detected
         - ruleName: Signed profile tampered
-  25: |
+  24: |
     apiVersion: rules.sbob/v1
     kind: Rules
     metadata:
@@ -24274,7 +24231,7 @@ multiple node agents:
             - admission
             - exec
             - portability:native
-  26: |
+  25: |
     apiVersion: v1
     data:
       direct-keygen.sh: |
@@ -24325,7 +24282,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
       namespace: bob
-  27: |
+  26: |
     apiVersion: batch/v1
     kind: Job
     metadata:
@@ -24404,7 +24361,7 @@ multiple node agents:
             - emptyDir: {}
               name: tmp
       ttlSecondsAfterFinished: 300
-  28: |
+  27: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -24434,7 +24391,7 @@ multiple node agents:
           - get
           - create
           - delete
-  29: |
+  28: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -24463,7 +24420,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-daemon-direct-keygen
         namespace: bob
-  30: |
+  29: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -24491,7 +24448,7 @@ multiple node agents:
         verbs:
           - get
           - create
-  31: |
+  30: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -24519,7 +24476,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-daemon-direct-keygen
         namespace: bob
-  32: |
+  31: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -24540,7 +24497,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
       namespace: bob
-  33: |
+  32: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -24599,7 +24556,7 @@ multiple node agents:
           app.kubernetes.io/name: bob-daemon
       policyTypes:
         - Egress
-  34: |
+  33: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -24625,7 +24582,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-daemon
         namespace: bob
-  35: |
+  34: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -24653,7 +24610,7 @@ multiple node agents:
         app.kubernetes.io/component: bob-daemon
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
-  36: |
+  35: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -24671,7 +24628,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-daemon
       namespace: bob
-  37: |
+  36: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -24694,7 +24651,7 @@ multiple node agents:
       name: bob-admission-webhook-ca
       namespace: bob
     type: kubernetes.io/tls
-  38: |
+  37: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -24717,7 +24674,7 @@ multiple node agents:
       name: bob-admission-webhook-tls
       namespace: bob
     type: kubernetes.io/tls
-  39: |
+  38: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -24744,7 +24701,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  40: |
+  39: |
     apiVersion: admissionregistration.k8s.io/v1
     kind: ValidatingWebhookConfiguration
     metadata:
@@ -24801,7 +24758,7 @@ multiple node agents:
               - networkpolicies
             scope: '*'
         sideEffects: None
-  41: |
+  40: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -24930,7 +24887,7 @@ multiple node agents:
           - list
           - update
           - patch
-  42: |
+  41: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -24955,7 +24912,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  43: |
+  42: |
     apiVersion: v1
     data:
       config.json: |
@@ -25005,7 +24962,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  44: |
+  43: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -25194,7 +25151,7 @@ multiple node agents:
                     path: config.json
                 name: bob-operator
               name: config
-  45: |
+  44: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -25262,7 +25219,7 @@ multiple node agents:
       policyTypes:
         - Ingress
         - Egress
-  46: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -25306,7 +25263,7 @@ multiple node agents:
           - list
           - patch
           - delete
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25332,7 +25289,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  48: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25358,7 +25315,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  49: |
+  48: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -25386,7 +25343,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  50: |
+  49: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -25405,7 +25362,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  51: |
+  50: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -25429,7 +25386,7 @@ multiple node agents:
       name: bob-proxy-certificate
       namespace: bob
     type: Opaque
-  52: |
+  51: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -25455,7 +25412,7 @@ multiple node agents:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  53: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -25528,7 +25485,7 @@ multiple node agents:
           - get
           - watch
           - list
-  54: |
+  53: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -25553,7 +25510,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  55: |
+  54: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -25578,7 +25535,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  56: |
+  55: |
     apiVersion: v1
     data:
       config.json: |
@@ -25611,7 +25568,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  57: |
+  56: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -25733,7 +25690,7 @@ multiple node agents:
                     path: config.json
                 name: bob-keeper
               name: config
-  58: |
+  57: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -25792,7 +25749,7 @@ multiple node agents:
       policyTypes:
         - Ingress
         - Egress
-  59: |
+  58: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -25816,7 +25773,7 @@ multiple node agents:
       resources:
         requests:
           storage: 5Gi
-  60: |
+  59: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25842,7 +25799,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  61: |
+  60: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25868,7 +25825,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  62: |
+  61: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -26192,7 +26149,7 @@ multiple node agents:
           storage: true
           subresources:
             status: {}
-  63: |
+  62: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -26221,7 +26178,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  64: |
+  63: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
