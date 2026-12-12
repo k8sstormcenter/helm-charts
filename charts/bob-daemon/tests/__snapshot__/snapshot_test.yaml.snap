@@ -2618,31 +2618,6 @@ all capabilities:
         name: bob-operator
         namespace: bob
   41: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations: null
-      labels:
-        app: bob-operator
-        app.kubernetes.io/component: bob-operator
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling258
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-operator:system:auth-delegator
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: system:auth-delegator
-    subjects:
-      - kind: ServiceAccount
-        name: bob-operator
-        namespace: bob
-  42: |
     apiVersion: v1
     data:
       config.json: |
@@ -2692,7 +2667,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  43: |
+  42: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -2751,10 +2726,6 @@ all capabilities:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -2881,7 +2852,7 @@ all capabilities:
                     path: config.json
                 name: bob-operator
               name: config
-  44: |
+  43: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -2949,7 +2920,7 @@ all capabilities:
       policyTypes:
         - Ingress
         - Egress
-  45: |
+  44: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -2993,7 +2964,7 @@ all capabilities:
           - list
           - patch
           - delete
-  46: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3019,7 +2990,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3045,7 +3016,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  48: |
+  47: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -3073,7 +3044,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  49: |
+  48: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -3092,7 +3063,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  50: |
+  49: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -3116,7 +3087,7 @@ all capabilities:
       name: bob-proxy-certificate
       namespace: bob
     type: Opaque
-  51: |
+  50: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -3142,7 +3113,7 @@ all capabilities:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  52: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -3215,7 +3186,7 @@ all capabilities:
           - get
           - watch
           - list
-  53: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -3240,7 +3211,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  54: |
+  53: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -3265,7 +3236,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  55: |
+  54: |
     apiVersion: v1
     data:
       config.json: |
@@ -3298,7 +3269,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  56: |
+  55: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -3420,7 +3391,7 @@ all capabilities:
                     path: config.json
                 name: bob-keeper
               name: config
-  57: |
+  56: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -3479,7 +3450,7 @@ all capabilities:
       policyTypes:
         - Ingress
         - Egress
-  58: |
+  57: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -3503,7 +3474,7 @@ all capabilities:
       resources:
         requests:
           storage: 5Gi
-  59: |
+  58: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3529,7 +3500,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  60: |
+  59: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3555,7 +3526,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  61: |
+  60: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -3879,7 +3850,7 @@ all capabilities:
           storage: true
           subresources:
             status: {}
-  62: |
+  61: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -3908,7 +3879,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  63: |
+  62: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -5381,31 +5352,6 @@ autoscaler mode with sbom sidecar:
         name: bob-operator
         namespace: bob
   36: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations: null
-      labels:
-        app: bob-operator
-        app.kubernetes.io/component: bob-operator
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling258
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-operator:system:auth-delegator
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: system:auth-delegator
-    subjects:
-      - kind: ServiceAccount
-        name: bob-operator
-        namespace: bob
-  37: |
     apiVersion: v1
     data:
       config.json: |
@@ -5455,7 +5401,7 @@ autoscaler mode with sbom sidecar:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  38: |
+  37: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -5513,10 +5459,6 @@ autoscaler mode with sbom sidecar:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -5630,7 +5572,7 @@ autoscaler mode with sbom sidecar:
             - configMap:
                 name: bob-daemon-daemonset-template
               name: node-agent-template
-  39: |
+  38: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -5686,7 +5628,7 @@ autoscaler mode with sbom sidecar:
           - update
           - delete
           - patch
-  40: |
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -5712,7 +5654,7 @@ autoscaler mode with sbom sidecar:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  41: |
+  40: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -5740,7 +5682,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  42: |
+  41: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -5759,7 +5701,7 @@ autoscaler mode with sbom sidecar:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  43: |
+  42: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -5785,7 +5727,7 @@ autoscaler mode with sbom sidecar:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  44: |
+  43: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -5808,7 +5750,7 @@ autoscaler mode with sbom sidecar:
       name: bob-keeper-tls-ca
       namespace: bob
     type: kubernetes.io/tls
-  45: |
+  44: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -5831,7 +5773,7 @@ autoscaler mode with sbom sidecar:
       name: bob-keeper-tls
       namespace: bob
     type: kubernetes.io/tls
-  46: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -5904,7 +5846,7 @@ autoscaler mode with sbom sidecar:
           - get
           - watch
           - list
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -5929,7 +5871,7 @@ autoscaler mode with sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  48: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -5954,7 +5896,7 @@ autoscaler mode with sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  49: |
+  48: |
     apiVersion: v1
     data:
       config.json: |
@@ -5990,7 +5932,7 @@ autoscaler mode with sbom sidecar:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  50: |
+  49: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -6115,7 +6057,7 @@ autoscaler mode with sbom sidecar:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  51: |
+  50: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -6139,7 +6081,7 @@ autoscaler mode with sbom sidecar:
       resources:
         requests:
           storage: 5Gi
-  52: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -6165,7 +6107,7 @@ autoscaler mode with sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  53: |
+  52: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -6489,7 +6431,7 @@ autoscaler mode with sbom sidecar:
           storage: true
           subresources:
             status: {}
-  54: |
+  53: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -6518,7 +6460,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  55: |
+  54: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -7991,31 +7933,6 @@ autoscaler mode without sbom sidecar:
         name: bob-operator
         namespace: bob
   36: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations: null
-      labels:
-        app: bob-operator
-        app.kubernetes.io/component: bob-operator
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling258
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-operator:system:auth-delegator
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: system:auth-delegator
-    subjects:
-      - kind: ServiceAccount
-        name: bob-operator
-        namespace: bob
-  37: |
     apiVersion: v1
     data:
       config.json: |
@@ -8065,7 +7982,7 @@ autoscaler mode without sbom sidecar:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  38: |
+  37: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -8123,10 +8040,6 @@ autoscaler mode without sbom sidecar:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -8240,7 +8153,7 @@ autoscaler mode without sbom sidecar:
             - configMap:
                 name: bob-daemon-daemonset-template
               name: node-agent-template
-  39: |
+  38: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -8296,7 +8209,7 @@ autoscaler mode without sbom sidecar:
           - update
           - delete
           - patch
-  40: |
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -8322,7 +8235,7 @@ autoscaler mode without sbom sidecar:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  41: |
+  40: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -8350,7 +8263,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  42: |
+  41: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -8369,7 +8282,7 @@ autoscaler mode without sbom sidecar:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  43: |
+  42: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -8395,7 +8308,7 @@ autoscaler mode without sbom sidecar:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  44: |
+  43: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -8418,7 +8331,7 @@ autoscaler mode without sbom sidecar:
       name: bob-keeper-tls-ca
       namespace: bob
     type: kubernetes.io/tls
-  45: |
+  44: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -8441,7 +8354,7 @@ autoscaler mode without sbom sidecar:
       name: bob-keeper-tls
       namespace: bob
     type: kubernetes.io/tls
-  46: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -8514,7 +8427,7 @@ autoscaler mode without sbom sidecar:
           - get
           - watch
           - list
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -8539,7 +8452,7 @@ autoscaler mode without sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  48: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -8564,7 +8477,7 @@ autoscaler mode without sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  49: |
+  48: |
     apiVersion: v1
     data:
       config.json: |
@@ -8600,7 +8513,7 @@ autoscaler mode without sbom sidecar:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  50: |
+  49: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -8725,7 +8638,7 @@ autoscaler mode without sbom sidecar:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  51: |
+  50: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -8749,7 +8662,7 @@ autoscaler mode without sbom sidecar:
       resources:
         requests:
           storage: 5Gi
-  52: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -8775,7 +8688,7 @@ autoscaler mode without sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  53: |
+  52: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -9099,7 +9012,7 @@ autoscaler mode without sbom sidecar:
           storage: true
           subresources:
             status: {}
-  54: |
+  53: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -9128,7 +9041,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  55: |
+  54: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -9205,10 +9118,6 @@ cert strategy initContainer, admission disabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -9511,10 +9420,6 @@ cert strategy initContainer, admission disabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -10179,10 +10084,6 @@ cert strategy initContainer, admission enabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -10748,10 +10649,6 @@ cert strategy initContainer, admission enabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -11307,10 +11204,6 @@ cert strategy template, admission disabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -11613,10 +11506,6 @@ cert strategy template, admission disabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -12101,10 +11990,6 @@ cert strategy template, admission enabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -12546,10 +12431,6 @@ cert strategy template, admission enabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -15275,31 +15156,6 @@ default capabilities:
         name: bob-operator
         namespace: bob
   35: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations: null
-      labels:
-        app: bob-operator
-        app.kubernetes.io/component: bob-operator
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling258
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-operator:system:auth-delegator
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: system:auth-delegator
-    subjects:
-      - kind: ServiceAccount
-        name: bob-operator
-        namespace: bob
-  36: |
     apiVersion: v1
     data:
       config.json: |
@@ -15349,7 +15205,7 @@ default capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  37: |
+  36: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -15408,10 +15264,6 @@ default capabilities:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -15525,7 +15377,7 @@ default capabilities:
                     path: config.json
                 name: bob-operator
               name: config
-  38: |
+  37: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -15579,7 +15431,7 @@ default capabilities:
       policyTypes:
         - Ingress
         - Egress
-  39: |
+  38: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -15623,7 +15475,7 @@ default capabilities:
           - list
           - patch
           - delete
-  40: |
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -15649,7 +15501,7 @@ default capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  41: |
+  40: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -15677,7 +15529,7 @@ default capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  42: |
+  41: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -15696,7 +15548,7 @@ default capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  43: |
+  42: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -15720,7 +15572,7 @@ default capabilities:
       name: bob-proxy-certificate
       namespace: bob
     type: Opaque
-  44: |
+  43: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -15746,7 +15598,7 @@ default capabilities:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  45: |
+  44: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -15769,7 +15621,7 @@ default capabilities:
       name: bob-keeper-tls-ca
       namespace: bob
     type: kubernetes.io/tls
-  46: |
+  45: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -15792,7 +15644,7 @@ default capabilities:
       name: bob-keeper-tls
       namespace: bob
     type: kubernetes.io/tls
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -15865,7 +15717,7 @@ default capabilities:
           - get
           - watch
           - list
-  48: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -15890,7 +15742,7 @@ default capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  49: |
+  48: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -15915,7 +15767,7 @@ default capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  50: |
+  49: |
     apiVersion: v1
     data:
       config.json: |
@@ -15951,7 +15803,7 @@ default capabilities:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  51: |
+  50: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -16076,7 +15928,7 @@ default capabilities:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  52: |
+  51: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -16127,7 +15979,7 @@ default capabilities:
       policyTypes:
         - Ingress
         - Egress
-  53: |
+  52: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -16151,7 +16003,7 @@ default capabilities:
       resources:
         requests:
           storage: 5Gi
-  54: |
+  53: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -16177,7 +16029,7 @@ default capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  55: |
+  54: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -16501,7 +16353,7 @@ default capabilities:
           storage: true
           subresources:
             status: {}
-  56: |
+  55: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -16530,7 +16382,7 @@ default capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  57: |
+  56: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -18223,31 +18075,6 @@ disable otel:
         name: bob-operator
         namespace: bob
   36: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations: null
-      labels:
-        app: bob-operator
-        app.kubernetes.io/component: bob-operator
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling258
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-operator:system:auth-delegator
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: system:auth-delegator
-    subjects:
-      - kind: ServiceAccount
-        name: bob-operator
-        namespace: bob
-  37: |
     apiVersion: v1
     data:
       config.json: |
@@ -18297,7 +18124,7 @@ disable otel:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  38: |
+  37: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -18355,10 +18182,6 @@ disable otel:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -18466,7 +18289,7 @@ disable otel:
                     path: config.json
                 name: bob-operator
               name: config
-  39: |
+  38: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -18510,7 +18333,7 @@ disable otel:
           - list
           - patch
           - delete
-  40: |
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -18536,7 +18359,7 @@ disable otel:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  41: |
+  40: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -18564,7 +18387,7 @@ disable otel:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  42: |
+  41: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -18583,7 +18406,7 @@ disable otel:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  43: |
+  42: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -18609,7 +18432,7 @@ disable otel:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  44: |
+  43: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -18632,7 +18455,7 @@ disable otel:
       name: bob-keeper-tls-ca
       namespace: bob
     type: kubernetes.io/tls
-  45: |
+  44: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -18655,7 +18478,7 @@ disable otel:
       name: bob-keeper-tls
       namespace: bob
     type: kubernetes.io/tls
-  46: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -18728,7 +18551,7 @@ disable otel:
           - get
           - watch
           - list
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -18753,7 +18576,7 @@ disable otel:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  48: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -18778,7 +18601,7 @@ disable otel:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  49: |
+  48: |
     apiVersion: v1
     data:
       config.json: |
@@ -18814,7 +18637,7 @@ disable otel:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  50: |
+  49: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -18939,7 +18762,7 @@ disable otel:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  51: |
+  50: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -18963,7 +18786,7 @@ disable otel:
       resources:
         requests:
           storage: 5Gi
-  52: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -18989,7 +18812,7 @@ disable otel:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  53: |
+  52: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -19313,7 +19136,7 @@ disable otel:
           storage: true
           subresources:
             status: {}
-  54: |
+  53: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -19342,7 +19165,7 @@ disable otel:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  55: |
+  54: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -21037,31 +20860,6 @@ minimal capabilities:
         name: bob-operator
         namespace: bob
   36: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations: null
-      labels:
-        app: bob-operator
-        app.kubernetes.io/component: bob-operator
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling258
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-operator:system:auth-delegator
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: system:auth-delegator
-    subjects:
-      - kind: ServiceAccount
-        name: bob-operator
-        namespace: bob
-  37: |
     apiVersion: v1
     data:
       config.json: |
@@ -21110,7 +20908,7 @@ minimal capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  38: |
+  37: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -21168,10 +20966,6 @@ minimal capabilities:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -21279,7 +21073,7 @@ minimal capabilities:
                     path: config.json
                 name: bob-operator
               name: config
-  39: |
+  38: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -21323,7 +21117,7 @@ minimal capabilities:
           - list
           - patch
           - delete
-  40: |
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -21349,7 +21143,7 @@ minimal capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  41: |
+  40: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -21377,7 +21171,7 @@ minimal capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  42: |
+  41: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -21396,7 +21190,7 @@ minimal capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  43: |
+  42: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -21422,7 +21216,7 @@ minimal capabilities:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  44: |
+  43: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -21445,7 +21239,7 @@ minimal capabilities:
       name: bob-keeper-tls-ca
       namespace: bob
     type: kubernetes.io/tls
-  45: |
+  44: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -21468,7 +21262,7 @@ minimal capabilities:
       name: bob-keeper-tls
       namespace: bob
     type: kubernetes.io/tls
-  46: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -21541,7 +21335,7 @@ minimal capabilities:
           - get
           - watch
           - list
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -21566,7 +21360,7 @@ minimal capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  48: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -21591,7 +21385,7 @@ minimal capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  49: |
+  48: |
     apiVersion: v1
     data:
       config.json: |
@@ -21627,7 +21421,7 @@ minimal capabilities:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  50: |
+  49: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -21752,7 +21546,7 @@ minimal capabilities:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  51: |
+  50: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -21776,7 +21570,7 @@ minimal capabilities:
       resources:
         requests:
           storage: 5Gi
-  52: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -21802,7 +21596,7 @@ minimal capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  53: |
+  52: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22126,7 +21920,7 @@ minimal capabilities:
           storage: true
           subresources:
             status: {}
-  54: |
+  53: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -22155,7 +21949,7 @@ minimal capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  55: |
+  54: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -25063,31 +24857,6 @@ multiple node agents:
         name: bob-operator
         namespace: bob
   42: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations: null
-      labels:
-        app: bob-operator
-        app.kubernetes.io/component: bob-operator
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling258
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-operator:system:auth-delegator
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: system:auth-delegator
-    subjects:
-      - kind: ServiceAccount
-        name: bob-operator
-        namespace: bob
-  43: |
     apiVersion: v1
     data:
       config.json: |
@@ -25137,7 +24906,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  44: |
+  43: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -25196,10 +24965,6 @@ multiple node agents:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -25326,7 +25091,7 @@ multiple node agents:
                     path: config.json
                 name: bob-operator
               name: config
-  45: |
+  44: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -25394,7 +25159,7 @@ multiple node agents:
       policyTypes:
         - Ingress
         - Egress
-  46: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -25438,7 +25203,7 @@ multiple node agents:
           - list
           - patch
           - delete
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25464,7 +25229,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  48: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25490,7 +25255,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  49: |
+  48: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -25518,7 +25283,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  50: |
+  49: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -25537,7 +25302,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  51: |
+  50: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -25561,7 +25326,7 @@ multiple node agents:
       name: bob-proxy-certificate
       namespace: bob
     type: Opaque
-  52: |
+  51: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -25587,7 +25352,7 @@ multiple node agents:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  53: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -25660,7 +25425,7 @@ multiple node agents:
           - get
           - watch
           - list
-  54: |
+  53: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -25685,7 +25450,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  55: |
+  54: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -25710,7 +25475,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  56: |
+  55: |
     apiVersion: v1
     data:
       config.json: |
@@ -25743,7 +25508,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  57: |
+  56: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -25865,7 +25630,7 @@ multiple node agents:
                     path: config.json
                 name: bob-keeper
               name: config
-  58: |
+  57: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -25924,7 +25689,7 @@ multiple node agents:
       policyTypes:
         - Ingress
         - Egress
-  59: |
+  58: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -25948,7 +25713,7 @@ multiple node agents:
       resources:
         requests:
           storage: 5Gi
-  60: |
+  59: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25974,7 +25739,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  61: |
+  60: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -26000,7 +25765,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  62: |
+  61: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -26324,7 +26089,7 @@ multiple node agents:
           storage: true
           subresources:
             status: {}
-  63: |
+  62: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -26353,7 +26118,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  64: |
+  63: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -28046,31 +27811,6 @@ priority class scheduling:
         name: bob-operator
         namespace: bob
   36: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations: null
-      labels:
-        app: bob-operator
-        app.kubernetes.io/component: bob-operator
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling258
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: bob-operator:system:auth-delegator
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: system:auth-delegator
-    subjects:
-      - kind: ServiceAccount
-        name: bob-operator
-        namespace: bob
-  37: |
     apiVersion: v1
     data:
       config.json: |
@@ -28120,7 +27860,7 @@ priority class scheduling:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  38: |
+  37: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -28178,10 +27918,6 @@ priority class scheduling:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
-                - name: POD_NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -28290,7 +28026,7 @@ priority class scheduling:
                     path: config.json
                 name: bob-operator
               name: config
-  39: |
+  38: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -28334,7 +28070,7 @@ priority class scheduling:
           - list
           - patch
           - delete
-  40: |
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -28360,7 +28096,7 @@ priority class scheduling:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  41: |
+  40: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -28388,7 +28124,7 @@ priority class scheduling:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  42: |
+  41: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -28407,7 +28143,7 @@ priority class scheduling:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  43: |
+  42: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -28433,7 +28169,7 @@ priority class scheduling:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  44: |
+  43: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -28456,7 +28192,7 @@ priority class scheduling:
       name: bob-keeper-tls-ca
       namespace: bob
     type: kubernetes.io/tls
-  45: |
+  44: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -28479,7 +28215,7 @@ priority class scheduling:
       name: bob-keeper-tls
       namespace: bob
     type: kubernetes.io/tls
-  46: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -28552,7 +28288,7 @@ priority class scheduling:
           - get
           - watch
           - list
-  47: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -28577,7 +28313,7 @@ priority class scheduling:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  48: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -28602,7 +28338,7 @@ priority class scheduling:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  49: |
+  48: |
     apiVersion: v1
     data:
       config.json: |
@@ -28638,7 +28374,7 @@ priority class scheduling:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  50: |
+  49: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -28764,7 +28500,7 @@ priority class scheduling:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  51: |
+  50: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -28788,7 +28524,7 @@ priority class scheduling:
       resources:
         requests:
           storage: 5Gi
-  52: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -28814,7 +28550,7 @@ priority class scheduling:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  53: |
+  52: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -29138,7 +28874,7 @@ priority class scheduling:
           storage: true
           subresources:
             status: {}
-  54: |
+  53: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -29167,7 +28903,7 @@ priority class scheduling:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  55: |
+  54: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
