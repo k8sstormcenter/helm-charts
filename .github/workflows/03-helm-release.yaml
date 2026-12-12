@@ -6,7 +6,7 @@ on:
       CHARTS_NAME:
         type: choice
         description: What chart do you want to release?
-        default: kubescape-operator
+        default: bob-daemon
         options:
           - bob-daemon
       HELM_E2E_TEST:
