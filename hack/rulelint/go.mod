@@ -3,7 +3,7 @@ module github.com/k8sstormcenter/helm-charts/hack/rulelint
 go 1.24
 
 require (
-	github.com/k8sstormcenter/sbob-go v0.4.0
+	github.com/k8sstormcenter/sbob-go v0.9.1
 	sigs.k8s.io/yaml v1.6.0
 )
 

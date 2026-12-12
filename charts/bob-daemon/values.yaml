@@ -28,8 +28,8 @@ certificates:
   strategy: template
   certgen:
     image:
-      repository: quay.io/kubescape/kubectl
-      tag: "1.36.1"
+      repository: docker.io/entlein/duckling
+      tag: "kubectl-1.36.1"
       pullPolicy: IfNotPresent
 
 # global logger name and level
