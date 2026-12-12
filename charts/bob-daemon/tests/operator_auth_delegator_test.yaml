@@ -1,0 +1,22 @@
+suite: Operator auth delegator
+templates:
+  - operator/clusterrolebinding.yaml
+tests:
+  - it: lets the operator create token and access reviews for API auth
+    set:
+      unittest: true
+      clusterName: kind-kind
+    asserts:
+      - hasDocuments:
+          count: 2
+      - equal:
+          path: roleRef.name
+          value: system:auth-delegator
+        documentIndex: 1
+      - contains:
+          path: subjects
+          content:
+            kind: ServiceAccount
+            name: bob-operator
+            namespace: bob
+        documentIndex: 1
