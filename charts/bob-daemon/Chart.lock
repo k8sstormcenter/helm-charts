@@ -1,0 +1,9 @@
+dependencies:
+- name: bob-daemon-alert-crd
+  repository: file://../dependency_chart/clustered-crds
+  version: 0.0.2
+- name: bob-daemon-alert-crd-ns
+  repository: file://../dependency_chart/namespaced-crds
+  version: 0.0.2
+digest: sha256:949121e76b31d13f0d5e106b8ee12af6d46110121f4bb3a5861eac4722447de0
+generated: "2026-12-12T11:36:58.066007187Z"

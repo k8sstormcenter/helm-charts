@@ -1,0 +1,64 @@
+{{- define "storage.certgen.name" -}}
+{{- printf "%s-certgen" .Values.storage.name -}}
+{{- end }}
+
+{{- define "storage.certgen.clusterScopedName" -}}
+{{- printf "%s-%s" (include "storage.certgen.name" .) .Values.namespace | trunc 63 | trimSuffix "-" -}}
+{{- end }}
+
+{{- define "storage.certgen.secretName" -}}
+{{- $strategy := include "bob-daemon.certificates.strategy" . }}
+{{- if eq $strategy "initContainer" -}}
+{{- printf "%s-tls-init" .Values.storage.name -}}
+{{- else -}}
+{{- printf "%s-tls" .Values.storage.name -}}
+{{- end -}}
+{{- end }}
+
+{{- define "storage.certgen.caSecretName" -}}
+{{- printf "%s-tls-ca" .Values.storage.name -}}
+{{- end }}
+
+{{- define "storage.certgen.svcDomainName" -}}
+{{- printf "%s.%s.svc" .Values.storage.name .Values.namespace -}}
+{{- end }}
+
+{{- define "storage.certgen.certificateData" -}}
+{{- if not .Values.global._storageCertData -}}
+  {{- $svcDomainName := (include "storage.certgen.svcDomainName" .) -}}
+  {{- $svcDomainNameLocal := printf "%s.cluster.local" $svcDomainName -}}
+  {{- $validityDays := int .Values.storage.mtls.certificateValidityInDays -}}
+  {{- $ca := dict "Key" "mock-ca-key" "Cert" "mock-ca-cert" -}}
+  {{- $cert := dict "Key" "mock-cert-key" "Cert" "mock-cert-cert" -}}
+  {{- if not .Values.unittest }}
+    {{- $existingCASecret := (lookup "v1" "Secret" .Values.namespace (include "storage.certgen.caSecretName" .)) -}}
+    {{- if and $existingCASecret $existingCASecret.data -}}
+      {{- $_ := set $ca "Key" (index $existingCASecret.data "tls.key" | b64dec) -}}
+      {{- $_ := set $ca "Cert" (index $existingCASecret.data "tls.crt" | b64dec) -}}
+      {{- $existingCA := buildCustomCert ($ca.Cert | b64enc) ($ca.Key | b64enc) -}}
+      {{- $existingLeaf := (lookup "v1" "Secret" .Values.namespace (include "storage.certgen.secretName" .)) -}}
+      {{- if and $existingLeaf $existingLeaf.data (index $existingLeaf.data "tls.crt") (index $existingLeaf.data "tls.key") (eq (index $existingLeaf.data "ca.crt" | default "") ($ca.Cert | b64enc)) -}}
+        {{/* Reuse the leaf issued by this CA; delete the storage-tls Secret and run helm upgrade to re-issue. */}}
+        {{- $_ := set $cert "Key" (index $existingLeaf.data "tls.key" | b64dec) -}}
+        {{- $_ := set $cert "Cert" (index $existingLeaf.data "tls.crt" | b64dec) -}}
+      {{- else -}}
+        {{/* Leaf cert validity governed by storage.mtls.certificateValidityInDays. After expiry, delete the storage-tls-ca Secret and run helm upgrade to regenerate. */}}
+        {{- $generatedCert := genSignedCert $svcDomainName nil (list $svcDomainName $svcDomainNameLocal) $validityDays $existingCA -}}
+        {{- $_ := set $cert "Key" $generatedCert.Key -}}
+        {{- $_ := set $cert "Cert" $generatedCert.Cert -}}
+      {{- end -}}
+    {{- else -}}
+      {{/* CA and leaf cert validity governed by storage.mtls.certificateValidityInDays. After expiry, delete the storage-tls-ca Secret and run helm upgrade to regenerate. */}}
+      {{- $generatedCA := genCA (printf "%s-ca" .Values.storage.name) $validityDays -}}
+      {{- $generatedCert := genSignedCert $svcDomainName nil (list $svcDomainName $svcDomainNameLocal) $validityDays $generatedCA -}}
+      {{- $_ := set $ca "Key" $generatedCA.Key -}}
+      {{- $_ := set $ca "Cert" $generatedCA.Cert -}}
+      {{- $_ := set $cert "Key" $generatedCert.Key -}}
+      {{- $_ := set $cert "Cert" $generatedCert.Cert -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $_ := set .Values.global "_storageCertData" (dict "ca" $ca "cert" $cert) -}}
+{{- end -}}
+{{- toYaml .Values.global._storageCertData -}}
+{{- end -}}
+

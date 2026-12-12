@@ -14,7 +14,7 @@ on:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
     paths:
-      - 'charts/kubescape-operator/**'
+      - 'charts/bob-daemon/**'
       - 'gke-allowlist/**'
       - 'scripts/gke-allowlist/**'
 
@@ -63,7 +63,7 @@ jobs:
         run: |
           set +e
           OUT=$(scripts/gke-allowlist/check-drift.sh \
-            charts/kubescape-operator \
+            charts/bob-daemon \
             gke-allowlist/armo-kubescape-node-agent-1.40-v2.yaml 2>&1)
           rc=$?
           set -e
