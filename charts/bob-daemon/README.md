@@ -111,6 +111,7 @@ Configuration scanning, vulnerability scanning, the Prometheus exporter for scan
 * `cloudProviderMetadata.cloudRegion`, `cloudProviderMetadata.gkeProject`, `cloudProviderMetadata.secretRef`
 * `operator.triggerSecurityFramework`, `operator.podScanGuardTime`
 * `storage.forceVirtualCrds`
+* `helmReleaseUpgrader.*`, `capabilities.autoUpgrading`
 * `nodeAgent.config.httpExporterConfig`, `nodeAgent.config.malwareScanAllFiles`, `nodeAgent.config.hostMalwareSensor`, `nodeAgent.config.nodeProfileInterval`, `nodeAgent.config.networkStreamingInterval`
 * `capabilities.configurationScan`, `capabilities.continuousScan`, `capabilities.nodeScan`, `capabilities.vulnerabilityScan`, `capabilities.vexGeneration`, `capabilities.relevancy`, `capabilities.malwareDetection`, `capabilities.networkEventsStreaming`, `capabilities.nodeProfileService`, `capabilities.prometheusExporter`, `capabilities.kubescapeOffline`, `capabilities.agentRuntimePosture`, `capabilities.riskAcceptance`, `capabilities.remediation`, `capabilities.manageWorkloads`, `capabilities.backend-storage`
 

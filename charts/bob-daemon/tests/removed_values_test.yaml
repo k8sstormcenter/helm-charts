@@ -36,6 +36,9 @@ set:
     riskAcceptance: enable
     remediation: enable
     manageWorkloads: enable
+    autoUpgrading: enable
+  helmReleaseUpgrader:
+    name: helm-release-upgrader
   nodeAgent:
     config:
       malwareScanAllFiles: true
@@ -106,7 +109,7 @@ tests:
     asserts:
       - notMatchRegex:
           path: data.capabilities
-          pattern: configurationScan|continuousScan|nodeScan|vulnerabilityScan|vexGeneration|relevancy|malwareDetection|networkEventsStreaming|nodeProfileService|prometheusExporter|kubescapeOffline|riskAcceptance|remediation|manageWorkloads
+          pattern: configurationScan|continuousScan|nodeScan|vulnerabilityScan|vexGeneration|relevancy|malwareDetection|networkEventsStreaming|nodeProfileService|prometheusExporter|kubescapeOffline|riskAcceptance|remediation|manageWorkloads|autoUpgrading
       - matchRegex:
           path: data.capabilities
           pattern: '"runtimeDetection":"enable"'

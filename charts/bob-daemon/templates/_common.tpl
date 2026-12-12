@@ -38,8 +38,6 @@ sbomScanner:
   enabled: {{ and (eq .Values.capabilities.nodeSbomGeneration "enable") .Values.nodeAgent.sbomScanner.enabled }}
 customCaCertificates:
   name: custom-ca-certificates
-autoUpdater:
-  enabled: {{ eq .Values.capabilities.autoUpgrading "enable" }}
 {{- end -}}
 
 {{- define "capabilities.gates" -}}

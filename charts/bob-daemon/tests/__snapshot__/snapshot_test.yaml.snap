@@ -2,200 +2,6 @@ all capabilities:
   1: |
     raw: "\e[32m@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@*=+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@-..:-+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%  .=#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@+    .-+%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@    .-*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@+     .-+#@#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@    .:=*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@#      .:=*%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      :=+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@.      .-=*##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#      :-+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@       .-==*#@@@@. :#@@@@  +@@@@@@ :#@@@@@@      .-=+*@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@%       .:=*#@@@@%   -#@@@#  *@@@@@   :+@@@@+      :=++*@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@%        :-=*%@@@=   :+%.++- -%@# *%   :=%@@-      :==++*@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@         .:-+*%@.   .   +*+  +@@  *%=---+#*-.    .:=++=+%@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@:         .:-=+=:::---=+++=   +*%#%@%@%##*++==-:::-====-#@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@          :-++**++====- +:.  :%+**%@@@@@%%####**++++=--%@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@*         .:==+*#*++===---.  =*++=+*#%%###%@@@@@@@%+-:-@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@=               .-+*+=--:.   =-----::..:-=+++#@@@@#:.=@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@+                  ::-:..  .+-:.    :=*##*+-:::#@#::@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@+                   ....  .=:::: :+*=          :+:%@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@#  =@@+                        .::-====.  .-=+-  .   ==@@%%@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@:     %        :-=             ..:-==:     *@@@@- -..:=+==+@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@#             -=*-              .:-=:       .@@@@ -:.:::::%@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@-            :-%:              .:-:  .      %@@@ -:.--  -@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@%           .:+@              .--: .*:     @@@@:=.:%-  @@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@%        :+**::+:        .--. .:@@. #@@@-*-:++-*@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@:.=@@@@@@@@-                        .==:.:=-:    .:==-    -@@%##@@%@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@     :@@@@@@*                            :====-:.     :  -@@@+      -*@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@=        +@@@@@@@@%                              :.      %@@@#          :+@@@@@@@@@@@@@@@\n@@@@@@@@@@+           #@@@@@@@@@@@                            %@@@@@@@#              -*@@@@@@@@@@@@@\n@@@@@@@@@#              =@@@@@@@@@                           :%@@@@@+                  :@@@@@@@@@@@@\n@@@@@@@@@                 :@@@@@@=                           :#%%@-                      @@@@@@@@@@@\n@@@@@@@@%                    #@@@                            .-%.                         #@@@@@@@@@\n@@@@@@@@*                       :                             ..:                          @@@@@@@@@\n@@@@@@@@+                                                    ....                           @@@@@@@@\n@@@@@@@@=                                              ..   .....                           -@@@@@@@\n@@@@@@@@=                                                  .......                           @@@@@@@\n@@@@@@@@#                                                        ..              -@@@@@@@-   -@@@@@@\n@@@@@@@@@     .                                                   .            =@@@@@@@@@@@: :@@@@@@\n@@@@@@@@@  @@@@@@@.                                              :..    -**-  =@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@+               :                            .=-..-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@%*@@@@@#.      ::                           .+=..@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@+      .=                           .==: #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@*           .-=                          .=-: =#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@-             :+-                         .--. .:+*@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@%              .-+:                        .::. .--.=@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@%               :=-                        ...   .. -@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@%                :-.                                :@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@                .:.                                -@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@                 ..                                *@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@                ..                       .--:.     @@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@                                              ..   #@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@%.                   . =+%@@@@@   =    .      .=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@=       .=    :+     @@@@@@@@:      .:   ::   %@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@#           :#%@@@@@@@@@@@@@@@@@#=--=+*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n\n░       ░░░      ░░       ░░░░░░░       ░░░      ░░        ░  ░░░░  ░░      ░░   ░░░  ░░░░░░\n▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒   ▒▒   ▒  ▒▒▒▒  ▒    ▒▒  ▒▒▒▒▒▒\n▓       ▓▓  ▓▓▓▓  ▓       ▓▓▓▓▓▓▓  ▓▓▓▓  ▓  ▓▓▓▓  ▓      ▓▓▓        ▓  ▓▓▓▓  ▓  ▓  ▓  ▓▓▓▓▓▓\n█  ████  █  ████  █  ████  ██████  ████  █        █  ███████  █  █  █  ████  █  ██    ██████\n█       ███      ██       ███████       ██  ████  █        █  ████  ██      ██  ███   ██████\n░  ░░░░  ░░      ░░        ░░      ░░  ░░░░  ░        ░░      ░░░░░░░       ░░░      ░░       ░░░      ░░░░░░░       ░░        ░  ░░░░  ░░      ░░  ░░░░  ░        ░\n▒  ▒  ▒  ▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒\n▓        ▓  ▓▓▓▓  ▓▓▓▓  ▓▓▓▓  ▓▓▓▓▓▓▓        ▓      ▓▓▓▓      ▓▓▓▓▓▓▓       ▓▓  ▓▓▓▓  ▓  ▓▓▓▓  ▓▓      ▓▓▓▓▓▓▓       ▓▓      ▓▓▓        ▓  ▓▓▓▓  ▓▓  ▓▓  ▓▓      ▓▓▓\n█   ██   █        ████  ████  ████  █  ████  █  █████████████  ██████  ███████  ████  █  ████  ███████  ██████  ████  █  ███████  ████  █        ███    ███  ███████\n█  ████  █  ████  ████  █████      ██  ████  █        ██      ███████  ████████      ██       ███      ███████       ██        █  ████  █  ████  ████  ████        █\e[0m\n\n  # learned profile of every container (its shadow)\n  kubectl get runtimeprofiles.profiles.sbob -n <namespace>\n\n  # runtime fragment, learned while the runtime starts each container\n  kubectl get runtimeprofiles.profiles.sbob -n <namespace> -l sbob/fragment-class=runtime\n\n  # bind a workload: label its pod template\n  sbob/user-defined-profile: <binding>\n\n  # fragments of one bound container: base, admission, overlays, runtime\n  kubectl get runtimeprofiles.profiles.sbob -n <namespace> -l sbob/bundle=<binding>-<container> -L sbob/fragment-class\n\n  # who may sign which fragment class\n  kubectl -n bob get cm bob-daemon-bundle-policy\n\n  # residual: what a bound container did that its fragments do not cover\n  kubectl get runtimeprofiles.profiles.sbob <learned profile> -n <namespace> -o yaml > shadow.yaml\n  kubectl get runtimeprofiles.profiles.sbob <fragment> -n <namespace> -o yaml > <fragment>.yaml\n  bobctl propose --shadow shadow.yaml --bound <base>.yaml --bound <overlay>.yaml --out residual.yaml\n\n  bobctl: https://github.com/k8sstormcenter/bob/releases\n\n"
   2: |
-    apiVersion: batch/v1
-    kind: CronJob
-    metadata:
-      annotations:
-        helm.sh/resource-policy: keep
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-      namespace: bob
-    spec:
-      failedJobsHistoryLimit: 1
-      jobTemplate:
-        spec:
-          template:
-            metadata:
-              annotations: null
-              labels:
-                app: helm-release-upgrader
-                app.kubernetes.io/component: helm-release-upgrader
-                app.kubernetes.io/instance: RELEASE-NAME
-                app.kubernetes.io/managed-by: Helm
-                app.kubernetes.io/name: bob-daemon
-                app.kubernetes.io/part-of: bob
-                sbob/ignore: "true"
-                tier: bob-control-plane
-            spec:
-              affinity: null
-              containers:
-                - env:
-                    - name: HELM_CACHE_HOME
-                      value: /data/helm-scratch-data/.cache
-                    - name: HELM_CONFIG_HOME
-                      value: /data/helm-scratch-data/.config
-                    - name: HELM_DATA_HOME
-                      value: /data/helm-scratch-data/.data
-                  image: quay.io/kubescape/helm-release-upgrader:v0.1.0
-                  imagePullPolicy: IfNotPresent
-                  name: helm-release-upgrader
-                  resources:
-                    limits:
-                      cpu: 500m
-                      memory: 256Mi
-                    requests:
-                      cpu: 500m
-                      memory: 256Mi
-                  securityContext:
-                    allowPrivilegeEscalation: false
-                    capabilities:
-                      drop:
-                        - ALL
-                    readOnlyRootFilesystem: true
-                  volumeMounts:
-                    - mountPath: /data/helm-scratch-data
-                      name: helm-scratch-data
-              nodeSelector:
-                kubernetes.io/os: linux
-              restartPolicy: OnFailure
-              securityContext:
-                fsGroup: 1000
-                runAsGroup: 1000
-                runAsNonRoot: true
-                runAsUser: 1000
-                seccompProfile:
-                  type: RuntimeDefault
-              serviceAccountName: helm-release-upgrader
-              tolerations: null
-              volumes:
-                - emptyDir:
-                    sizeLimit: 500Mi
-                  name: helm-scratch-data
-      schedule: 0 14 * * *
-      successfulJobsHistoryLimit: 3
-  3: |
-    apiVersion: networking.k8s.io/v1
-    kind: NetworkPolicy
-    metadata:
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-      namespace: bob
-    spec:
-      egress:
-        - ports:
-            - port: 53
-              protocol: UDP
-          to:
-            - namespaceSelector:
-                matchLabels:
-                  kubernetes.io/metadata.name: kube-system
-              podSelector:
-                matchLabels:
-                  k8s-app: kube-dns
-        - ports:
-            - port: 1234
-              protocol: TCP
-          to:
-            - ipBlock:
-                cidr: 1.1.1.1/32
-      podSelector:
-        matchLabels:
-          app.kubernetes.io/component: helm-release-upgrader
-          app.kubernetes.io/instance: RELEASE-NAME
-          app.kubernetes.io/name: bob-daemon
-      policyTypes:
-        - Egress
-  4: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRole
-    metadata:
-      annotations:
-        helm.sh/resource-policy: keep
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-    rules:
-      - apiGroups:
-          - '*'
-        resources:
-          - '*'
-        verbs:
-          - '*'
-  5: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations:
-        helm.sh/resource-policy: keep
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: helm-release-upgrader
-    subjects:
-      - kind: ServiceAccount
-        name: helm-release-upgrader
-        namespace: bob
-  6: |
-    apiVersion: v1
-    kind: ServiceAccount
-    metadata:
-      annotations:
-        helm.sh/resource-policy: keep
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-      namespace: bob
-  7: |
     apiVersion: v1
     data:
       accessKey: ""
@@ -218,7 +24,7 @@ all capabilities:
       name: cloud-secret
       namespace: bob
     type: Opaque
-  8: |
+  3: |
     apiVersion: v1
     data:
       clusterData: |
@@ -262,15 +68,15 @@ all capabilities:
         tier: bob-control-plane
       name: bob-cloud-config
       namespace: bob
-  9: |
+  4: |
     apiVersion: v1
     data:
       capabilities: |
         {
-          "capabilities":{"admissionController":"enable","autoUpgrading":"enable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"enable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"enable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
+          "capabilities":{"admissionController":"enable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"enable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"enable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
           "effectiveCapabilities":{"httpDetection":"enable"},
           "capabilityWarnings":[],
-          "components":{"autoUpdater":{"enabled":true},"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
+          "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
           "configurations":{"excludeJsonPaths":[".containers[*].env[?(@.name==\"KUBECONFIG\")]"],"otelUrl":"otelCollector.svc.monitoring:4317","persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
@@ -291,7 +97,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-capabilities
       namespace: bob
-  10: |
+  5: |
     apiVersion: v1
     data:
       ca-certificates.crt: Zm9v
@@ -313,7 +119,7 @@ all capabilities:
       name: custom-ca-certificates
       namespace: bob
     type: Opaque
-  11: |
+  6: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
     globalDefault: false
@@ -333,7 +139,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-critical
     value: 1.000001e+08
-  12: |
+  7: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -367,7 +173,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  13: |
+  8: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -401,7 +207,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  14: |
+  9: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -435,7 +241,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  15: |
+  10: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -469,7 +275,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  16: |
+  11: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -503,7 +309,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  17: |
+  12: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -537,7 +343,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  18: |
+  13: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -571,7 +377,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  19: |
+  14: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -605,7 +411,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  20: |
+  15: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -639,7 +445,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  21: |
+  16: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -702,7 +508,7 @@ all capabilities:
               type: object
           served: true
           storage: true
-  22: |
+  17: |
     apiVersion: auto.gke.io/v1
     kind: AllowlistSynchronizer
     metadata:
@@ -722,7 +528,7 @@ all capabilities:
     spec:
       allowlistPaths:
         - ARMO/armo-kubescape-node-agent/*
-  23: |
+  18: |
     apiVersion: v1
     data:
       trust-policy.json: |
@@ -796,7 +602,7 @@ all capabilities:
         sbob/ignore: "true"
       name: bob-daemon-bundle-policy
       namespace: bob
-  24: |
+  19: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -975,7 +781,7 @@ all capabilities:
           - patch
           - list
           - watch
-  25: |
+  20: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -1000,7 +806,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-daemon
         namespace: bob
-  26: |
+  21: |
     apiVersion: v1
     data:
       config.json: |
@@ -1074,7 +880,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-daemon
       namespace: bob
-  27: |
+  22: |
     apiVersion: apps/v1
     kind: DaemonSet
     metadata:
@@ -1343,7 +1149,7 @@ all capabilities:
             - name: custom-ca-certificates
               secret:
                 secretName: custom-ca-certificates
-  28: |
+  23: |
     apiVersion: rules.sbob/v1
     kind: RuntimeRuleAlertBinding
     metadata:
@@ -1401,7 +1207,7 @@ all capabilities:
         - ruleName: Unexpected io_uring Operation Detected
         - ruleName: Kubelet TLS Exec Request Detected
         - ruleName: Signed profile tampered
-  29: |
+  24: |
     apiVersion: rules.sbob/v1
     kind: Rules
     metadata:
@@ -2151,7 +1957,7 @@ all capabilities:
             - admission
             - exec
             - portability:native
-  30: |
+  25: |
     apiVersion: v1
     data:
       direct-keygen.sh: |
@@ -2202,7 +2008,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
       namespace: bob
-  31: |
+  26: |
     apiVersion: batch/v1
     kind: Job
     metadata:
@@ -2281,7 +2087,7 @@ all capabilities:
             - emptyDir: {}
               name: tmp
       ttlSecondsAfterFinished: 300
-  32: |
+  27: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -2311,7 +2117,7 @@ all capabilities:
           - get
           - create
           - delete
-  33: |
+  28: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -2340,7 +2146,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-daemon-direct-keygen
         namespace: bob
-  34: |
+  29: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -2368,7 +2174,7 @@ all capabilities:
         verbs:
           - get
           - create
-  35: |
+  30: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -2396,7 +2202,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-daemon-direct-keygen
         namespace: bob
-  36: |
+  31: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -2417,7 +2223,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
       namespace: bob
-  37: |
+  32: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -2476,7 +2282,7 @@ all capabilities:
           app.kubernetes.io/name: bob-daemon
       policyTypes:
         - Egress
-  38: |
+  33: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -2502,7 +2308,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-daemon
         namespace: bob
-  39: |
+  34: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -2530,7 +2336,7 @@ all capabilities:
         app.kubernetes.io/component: bob-daemon
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
-  40: |
+  35: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -2548,7 +2354,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-daemon
       namespace: bob
-  41: |
+  36: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -2571,7 +2377,7 @@ all capabilities:
       name: bob-admission-webhook-ca
       namespace: bob
     type: kubernetes.io/tls
-  42: |
+  37: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -2594,7 +2400,7 @@ all capabilities:
       name: bob-admission-webhook-tls
       namespace: bob
     type: kubernetes.io/tls
-  43: |
+  38: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -2621,7 +2427,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  44: |
+  39: |
     apiVersion: admissionregistration.k8s.io/v1
     kind: ValidatingWebhookConfiguration
     metadata:
@@ -2678,7 +2484,7 @@ all capabilities:
               - networkpolicies
             scope: '*'
         sideEffects: None
-  45: |
+  40: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -2807,7 +2613,7 @@ all capabilities:
           - list
           - update
           - patch
-  46: |
+  41: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -2832,7 +2638,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  47: |
+  42: |
     apiVersion: v1
     data:
       config.json: |
@@ -2882,7 +2688,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  48: |
+  43: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -2917,7 +2723,7 @@ all capabilities:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: ac8ad932591340fd69b6a26a33a6c5b91d68ba42309464907b2a0c29b1b03005
+            checksum/capabilities-config: 34da665520a9de9a4e409606b6053b62b32d60a72687b9166511646bd2c3507a
             checksum/cloud-config: 8981013539c668201fc475b2ea182dd88962bd288bf41e17355ce79f546e1613
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: f7dd609ecb9551331d9fc663082869ac5118bedff5ba5a8823df6deacb29e418
@@ -3071,7 +2877,7 @@ all capabilities:
                     path: config.json
                 name: bob-operator
               name: config
-  49: |
+  44: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -3139,7 +2945,7 @@ all capabilities:
       policyTypes:
         - Ingress
         - Egress
-  50: |
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -3183,7 +2989,7 @@ all capabilities:
           - list
           - patch
           - delete
-  51: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3209,7 +3015,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  52: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3235,7 +3041,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  53: |
+  48: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -3263,7 +3069,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  54: |
+  49: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -3282,7 +3088,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  55: |
+  50: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -3306,7 +3112,7 @@ all capabilities:
       name: bob-proxy-certificate
       namespace: bob
     type: Opaque
-  56: |
+  51: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -3332,7 +3138,7 @@ all capabilities:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  57: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -3405,7 +3211,7 @@ all capabilities:
           - get
           - watch
           - list
-  58: |
+  53: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -3430,7 +3236,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  59: |
+  54: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -3455,7 +3261,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  60: |
+  55: |
     apiVersion: v1
     data:
       config.json: |
@@ -3488,7 +3294,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  61: |
+  56: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -3610,7 +3416,7 @@ all capabilities:
                     path: config.json
                 name: bob-keeper
               name: config
-  62: |
+  57: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -3669,7 +3475,7 @@ all capabilities:
       policyTypes:
         - Ingress
         - Egress
-  63: |
+  58: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -3693,7 +3499,7 @@ all capabilities:
       resources:
         requests:
           storage: 5Gi
-  64: |
+  59: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3719,7 +3525,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  65: |
+  60: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3745,7 +3551,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  66: |
+  61: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -4069,7 +3875,7 @@ all capabilities:
           storage: true
           subresources:
             status: {}
-  67: |
+  62: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -4098,7 +3904,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  68: |
+  63: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -4191,10 +3997,10 @@ autoscaler mode with sbom sidecar:
     data:
       capabilities: |
         {
-          "capabilities":{"admissionController":"enable","autoUpgrading":"disable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
+          "capabilities":{"admissionController":"enable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
           "effectiveCapabilities":{"httpDetection":"enable"},
           "capabilityWarnings":[],
-          "components":{"autoUpdater":{"enabled":false},"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":true},"storage":{"enabled":true}},
+          "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":true},"storage":{"enabled":true}},
           "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
@@ -5655,7 +5461,7 @@ autoscaler mode with sbom sidecar:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 070c22a6b86609d3b2cbfba89c2f3ca307ab6e71363b30f4340c15a70c60e8a9
+            checksum/capabilities-config: 950f3c775271c2b21e33bf74a83ccf93d559cb3bc6fbecedfbf91e7284773072
             checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 70c8f1eaf198801e72a55e5383670ca16ed698d293d97ffa92d32ab8175e883c
@@ -6776,10 +6582,10 @@ autoscaler mode without sbom sidecar:
     data:
       capabilities: |
         {
-          "capabilities":{"admissionController":"enable","autoUpgrading":"disable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
+          "capabilities":{"admissionController":"enable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
           "effectiveCapabilities":{"httpDetection":"enable"},
           "capabilityWarnings":[],
-          "components":{"autoUpdater":{"enabled":false},"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
+          "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
           "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
@@ -8240,7 +8046,7 @@ autoscaler mode without sbom sidecar:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: a377b884f58d6239b4624ec0c6ea1fa9780bb445fca41995a883022839a1beb3
+            checksum/capabilities-config: accf73baf1e55045f5d047782946af53cc8d810d55026b5ac70853bcc4f43cb8
             checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: ae6926f4b452e1bc4e26c93f22082db9be9a39fc0197bbadbeeaa13d31c3f7dc
@@ -9322,7 +9128,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 4c3e9c88926b097d733742aa43633404ce80840ab30e15a41ce2c526769972e1
+            checksum/capabilities-config: 6e5e0befc0925a355e51753b6271f6da467e0df0c4ec9ac0f01fed72f9f93013
             checksum/cloud-config: 37a252579364188db4b7845acf171beaa7dd37465e892ff7790f6181d8de9b36
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
@@ -9628,7 +9434,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 4c3e9c88926b097d733742aa43633404ce80840ab30e15a41ce2c526769972e1
+            checksum/capabilities-config: 6e5e0befc0925a355e51753b6271f6da467e0df0c4ec9ac0f01fed72f9f93013
             checksum/cloud-config: 37a252579364188db4b7845acf171beaa7dd37465e892ff7790f6181d8de9b36
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
@@ -10296,7 +10102,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         metadata:
           annotations:
             checksum/admission-certgen-scripts: 6599a0665d4aa21604099f332facb1267f129fb1797016e987651121a6bfd6e4
-            checksum/capabilities-config: 5d69eead7faade6afa0a7d635a0dbe101077a56bc054d886d2394f1e6724e9dc
+            checksum/capabilities-config: a84b38cbd951096901f20781c63916504eee6f56a09063242d2c2ff3ba296163
             checksum/cloud-config: 37a252579364188db4b7845acf171beaa7dd37465e892ff7790f6181d8de9b36
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
@@ -10865,7 +10671,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         metadata:
           annotations:
             checksum/admission-certgen-scripts: 6599a0665d4aa21604099f332facb1267f129fb1797016e987651121a6bfd6e4
-            checksum/capabilities-config: 5d69eead7faade6afa0a7d635a0dbe101077a56bc054d886d2394f1e6724e9dc
+            checksum/capabilities-config: a84b38cbd951096901f20781c63916504eee6f56a09063242d2c2ff3ba296163
             checksum/cloud-config: 37a252579364188db4b7845acf171beaa7dd37465e892ff7790f6181d8de9b36
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
@@ -11424,7 +11230,7 @@ cert strategy template, admission disabled, mtls disabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 4c3e9c88926b097d733742aa43633404ce80840ab30e15a41ce2c526769972e1
+            checksum/capabilities-config: 6e5e0befc0925a355e51753b6271f6da467e0df0c4ec9ac0f01fed72f9f93013
             checksum/cloud-config: 37a252579364188db4b7845acf171beaa7dd37465e892ff7790f6181d8de9b36
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
@@ -11730,7 +11536,7 @@ cert strategy template, admission disabled, mtls enabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 4c3e9c88926b097d733742aa43633404ce80840ab30e15a41ce2c526769972e1
+            checksum/capabilities-config: 6e5e0befc0925a355e51753b6271f6da467e0df0c4ec9ac0f01fed72f9f93013
             checksum/cloud-config: 37a252579364188db4b7845acf171beaa7dd37465e892ff7790f6181d8de9b36
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
@@ -12218,7 +12024,7 @@ cert strategy template, admission enabled, mtls disabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 5d69eead7faade6afa0a7d635a0dbe101077a56bc054d886d2394f1e6724e9dc
+            checksum/capabilities-config: a84b38cbd951096901f20781c63916504eee6f56a09063242d2c2ff3ba296163
             checksum/cloud-config: 37a252579364188db4b7845acf171beaa7dd37465e892ff7790f6181d8de9b36
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
@@ -12663,7 +12469,7 @@ cert strategy template, admission enabled, mtls enabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 5d69eead7faade6afa0a7d635a0dbe101077a56bc054d886d2394f1e6724e9dc
+            checksum/capabilities-config: a84b38cbd951096901f20781c63916504eee6f56a09063242d2c2ff3ba296163
             checksum/cloud-config: 37a252579364188db4b7845acf171beaa7dd37465e892ff7790f6181d8de9b36
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
@@ -13069,10 +12875,10 @@ default capabilities:
     data:
       capabilities: |
         {
-          "capabilities":{"admissionController":"disable","autoUpgrading":"disable","hostProfileService":"disable","httpDetection":"disable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"disable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
+          "capabilities":{"admissionController":"disable","hostProfileService":"disable","httpDetection":"disable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"disable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
           "effectiveCapabilities":{"httpDetection":"disable"},
           "capabilityWarnings":[],
-          "components":{"autoUpdater":{"enabled":false},"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
+          "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
           "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
@@ -15499,7 +15305,7 @@ default capabilities:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 48b9e5f17a1b01913def93f6d3bc43d33947cfc7c11ad61cf4ebdb32d6f466cd
+            checksum/capabilities-config: e524ad54dbc6af41b2ec3c59d3af5bfa9bfa655270010946fdacc7c814f55a0c
             checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: aa6dbcb2a860cc13b3ad8ecb709166d2acedeeb7f29e33f61a46e05756117417
@@ -16738,10 +16544,10 @@ disable otel:
     data:
       capabilities: |
         {
-          "capabilities":{"admissionController":"enable","autoUpgrading":"disable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"disable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
+          "capabilities":{"admissionController":"enable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"disable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
           "effectiveCapabilities":{"httpDetection":"disable"},
           "capabilityWarnings":["capabilities.httpDetection=enable but capabilities.runtimeDetection is not enabled. HTTP detection runs on top of runtime detection, so httpDetectionEnabled renders as FALSE in the node-agent configmap. To use it, set capabilities.runtimeDetection=enable."],
-          "components":{"autoUpdater":{"enabled":false},"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
+          "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
           "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
@@ -18422,7 +18228,7 @@ disable otel:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 5d69eead7faade6afa0a7d635a0dbe101077a56bc054d886d2394f1e6724e9dc
+            checksum/capabilities-config: a84b38cbd951096901f20781c63916504eee6f56a09063242d2c2ff3ba296163
             checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
@@ -19525,10 +19331,10 @@ minimal capabilities:
     data:
       capabilities: |
         {
-          "capabilities":{"admissionController":"enable","autoUpgrading":"disable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"disable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
+          "capabilities":{"admissionController":"enable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"disable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
           "effectiveCapabilities":{"httpDetection":"disable"},
           "capabilityWarnings":["capabilities.httpDetection=enable but capabilities.runtimeDetection is not enabled. HTTP detection runs on top of runtime detection, so httpDetectionEnabled renders as FALSE in the node-agent configmap. To use it, set capabilities.runtimeDetection=enable."],
-          "components":{"autoUpdater":{"enabled":false},"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
+          "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
           "configurations":{"excludeJsonPaths":null,"otelUrl":"otelCollector.svc.monitoring:4317","persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
@@ -21210,7 +21016,7 @@ minimal capabilities:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: b95ae2bd7c4e8c87e574fbd8ed2c38b7345d34afd56347339373789bf3da8860
+            checksum/capabilities-config: 0e3a2c99c1fea16bb1fcd9f4d3bb56abd8e48dbf8a3c9bca32ce37f7b45c0839
             checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 41d5d8788eef544277dc57ad63be2403995b1d94389bf9f388fd4a1e112277a5
@@ -22242,200 +22048,6 @@ multiple node agents:
   1: |
     raw: "\e[32m@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@*=+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@-..:-+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%  .=#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@+    .-+%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@    .-*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@+     .-+#@#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@    .:=*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@#      .:=*%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      :=+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@.      .-=*##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#      :-+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@       .-==*#@@@@. :#@@@@  +@@@@@@ :#@@@@@@      .-=+*@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@%       .:=*#@@@@%   -#@@@#  *@@@@@   :+@@@@+      :=++*@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@%        :-=*%@@@=   :+%.++- -%@# *%   :=%@@-      :==++*@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@         .:-+*%@.   .   +*+  +@@  *%=---+#*-.    .:=++=+%@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@:         .:-=+=:::---=+++=   +*%#%@%@%##*++==-:::-====-#@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@          :-++**++====- +:.  :%+**%@@@@@%%####**++++=--%@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@*         .:==+*#*++===---.  =*++=+*#%%###%@@@@@@@%+-:-@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@=               .-+*+=--:.   =-----::..:-=+++#@@@@#:.=@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@+                  ::-:..  .+-:.    :=*##*+-:::#@#::@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@+                   ....  .=:::: :+*=          :+:%@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@#  =@@+                        .::-====.  .-=+-  .   ==@@%%@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@:     %        :-=             ..:-==:     *@@@@- -..:=+==+@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@#             -=*-              .:-=:       .@@@@ -:.:::::%@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@-            :-%:              .:-:  .      %@@@ -:.--  -@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@%           .:+@              .--: .*:     @@@@:=.:%-  @@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@%        :+**::+:        .--. .:@@. #@@@-*-:++-*@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@:.=@@@@@@@@-                        .==:.:=-:    .:==-    -@@%##@@%@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@     :@@@@@@*                            :====-:.     :  -@@@+      -*@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@=        +@@@@@@@@%                              :.      %@@@#          :+@@@@@@@@@@@@@@@\n@@@@@@@@@@+           #@@@@@@@@@@@                            %@@@@@@@#              -*@@@@@@@@@@@@@\n@@@@@@@@@#              =@@@@@@@@@                           :%@@@@@+                  :@@@@@@@@@@@@\n@@@@@@@@@                 :@@@@@@=                           :#%%@-                      @@@@@@@@@@@\n@@@@@@@@%                    #@@@                            .-%.                         #@@@@@@@@@\n@@@@@@@@*                       :                             ..:                          @@@@@@@@@\n@@@@@@@@+                                                    ....                           @@@@@@@@\n@@@@@@@@=                                              ..   .....                           -@@@@@@@\n@@@@@@@@=                                                  .......                           @@@@@@@\n@@@@@@@@#                                                        ..              -@@@@@@@-   -@@@@@@\n@@@@@@@@@     .                                                   .            =@@@@@@@@@@@: :@@@@@@\n@@@@@@@@@  @@@@@@@.                                              :..    -**-  =@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@+               :                            .=-..-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@%*@@@@@#.      ::                           .+=..@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@+      .=                           .==: #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@*           .-=                          .=-: =#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@-             :+-                         .--. .:+*@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@%              .-+:                        .::. .--.=@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@%               :=-                        ...   .. -@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@%                :-.                                :@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@                .:.                                -@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@                 ..                                *@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@                ..                       .--:.     @@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@                                              ..   #@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@%.                   . =+%@@@@@   =    .      .=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@=       .=    :+     @@@@@@@@:      .:   ::   %@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@#           :#%@@@@@@@@@@@@@@@@@#=--=+*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n\n░       ░░░      ░░       ░░░░░░░       ░░░      ░░        ░  ░░░░  ░░      ░░   ░░░  ░░░░░░\n▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒   ▒▒   ▒  ▒▒▒▒  ▒    ▒▒  ▒▒▒▒▒▒\n▓       ▓▓  ▓▓▓▓  ▓       ▓▓▓▓▓▓▓  ▓▓▓▓  ▓  ▓▓▓▓  ▓      ▓▓▓        ▓  ▓▓▓▓  ▓  ▓  ▓  ▓▓▓▓▓▓\n█  ████  █  ████  █  ████  ██████  ████  █        █  ███████  █  █  █  ████  █  ██    ██████\n█       ███      ██       ███████       ██  ████  █        █  ████  ██      ██  ███   ██████\n░  ░░░░  ░░      ░░        ░░      ░░  ░░░░  ░        ░░      ░░░░░░░       ░░░      ░░       ░░░      ░░░░░░░       ░░        ░  ░░░░  ░░      ░░  ░░░░  ░        ░\n▒  ▒  ▒  ▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒\n▓        ▓  ▓▓▓▓  ▓▓▓▓  ▓▓▓▓  ▓▓▓▓▓▓▓        ▓      ▓▓▓▓      ▓▓▓▓▓▓▓       ▓▓  ▓▓▓▓  ▓  ▓▓▓▓  ▓▓      ▓▓▓▓▓▓▓       ▓▓      ▓▓▓        ▓  ▓▓▓▓  ▓▓  ▓▓  ▓▓      ▓▓▓\n█   ██   █        ████  ████  ████  █  ████  █  █████████████  ██████  ███████  ████  █  ████  ███████  ██████  ████  █  ███████  ████  █        ███    ███  ███████\n█  ████  █  ████  ████  █████      ██  ████  █        ██      ███████  ████████      ██       ███      ███████       ██        █  ████  █  ████  ████  ████        █\e[0m\n\n  # learned profile of every container (its shadow)\n  kubectl get runtimeprofiles.profiles.sbob -n <namespace>\n\n  # runtime fragment, learned while the runtime starts each container\n  kubectl get runtimeprofiles.profiles.sbob -n <namespace> -l sbob/fragment-class=runtime\n\n  # bind a workload: label its pod template\n  sbob/user-defined-profile: <binding>\n\n  # fragments of one bound container: base, admission, overlays, runtime\n  kubectl get runtimeprofiles.profiles.sbob -n <namespace> -l sbob/bundle=<binding>-<container> -L sbob/fragment-class\n\n  # who may sign which fragment class\n  kubectl -n bob get cm bob-daemon-bundle-policy\n\n  # residual: what a bound container did that its fragments do not cover\n  kubectl get runtimeprofiles.profiles.sbob <learned profile> -n <namespace> -o yaml > shadow.yaml\n  kubectl get runtimeprofiles.profiles.sbob <fragment> -n <namespace> -o yaml > <fragment>.yaml\n  bobctl propose --shadow shadow.yaml --bound <base>.yaml --bound <overlay>.yaml --out residual.yaml\n\n  bobctl: https://github.com/k8sstormcenter/bob/releases\n\n"
   2: |
-    apiVersion: batch/v1
-    kind: CronJob
-    metadata:
-      annotations:
-        helm.sh/resource-policy: keep
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-      namespace: bob
-    spec:
-      failedJobsHistoryLimit: 1
-      jobTemplate:
-        spec:
-          template:
-            metadata:
-              annotations: null
-              labels:
-                app: helm-release-upgrader
-                app.kubernetes.io/component: helm-release-upgrader
-                app.kubernetes.io/instance: RELEASE-NAME
-                app.kubernetes.io/managed-by: Helm
-                app.kubernetes.io/name: bob-daemon
-                app.kubernetes.io/part-of: bob
-                sbob/ignore: "true"
-                tier: bob-control-plane
-            spec:
-              affinity: null
-              containers:
-                - env:
-                    - name: HELM_CACHE_HOME
-                      value: /data/helm-scratch-data/.cache
-                    - name: HELM_CONFIG_HOME
-                      value: /data/helm-scratch-data/.config
-                    - name: HELM_DATA_HOME
-                      value: /data/helm-scratch-data/.data
-                  image: quay.io/kubescape/helm-release-upgrader:v0.1.0
-                  imagePullPolicy: IfNotPresent
-                  name: helm-release-upgrader
-                  resources:
-                    limits:
-                      cpu: 500m
-                      memory: 256Mi
-                    requests:
-                      cpu: 500m
-                      memory: 256Mi
-                  securityContext:
-                    allowPrivilegeEscalation: false
-                    capabilities:
-                      drop:
-                        - ALL
-                    readOnlyRootFilesystem: true
-                  volumeMounts:
-                    - mountPath: /data/helm-scratch-data
-                      name: helm-scratch-data
-              nodeSelector:
-                kubernetes.io/os: linux
-              restartPolicy: OnFailure
-              securityContext:
-                fsGroup: 1000
-                runAsGroup: 1000
-                runAsNonRoot: true
-                runAsUser: 1000
-                seccompProfile:
-                  type: RuntimeDefault
-              serviceAccountName: helm-release-upgrader
-              tolerations: null
-              volumes:
-                - emptyDir:
-                    sizeLimit: 500Mi
-                  name: helm-scratch-data
-      schedule: 0 14 * * *
-      successfulJobsHistoryLimit: 3
-  3: |
-    apiVersion: networking.k8s.io/v1
-    kind: NetworkPolicy
-    metadata:
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-      namespace: bob
-    spec:
-      egress:
-        - ports:
-            - port: 53
-              protocol: UDP
-          to:
-            - namespaceSelector:
-                matchLabels:
-                  kubernetes.io/metadata.name: kube-system
-              podSelector:
-                matchLabels:
-                  k8s-app: kube-dns
-        - ports:
-            - port: 1234
-              protocol: TCP
-          to:
-            - ipBlock:
-                cidr: 1.1.1.1/32
-      podSelector:
-        matchLabels:
-          app.kubernetes.io/component: helm-release-upgrader
-          app.kubernetes.io/instance: RELEASE-NAME
-          app.kubernetes.io/name: bob-daemon
-      policyTypes:
-        - Egress
-  4: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRole
-    metadata:
-      annotations:
-        helm.sh/resource-policy: keep
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-    rules:
-      - apiGroups:
-          - '*'
-        resources:
-          - '*'
-        verbs:
-          - '*'
-  5: |
-    apiVersion: rbac.authorization.k8s.io/v1
-    kind: ClusterRoleBinding
-    metadata:
-      annotations:
-        helm.sh/resource-policy: keep
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-    roleRef:
-      apiGroup: rbac.authorization.k8s.io
-      kind: ClusterRole
-      name: helm-release-upgrader
-    subjects:
-      - kind: ServiceAccount
-        name: helm-release-upgrader
-        namespace: bob
-  6: |
-    apiVersion: v1
-    kind: ServiceAccount
-    metadata:
-      annotations:
-        helm.sh/resource-policy: keep
-      labels:
-        app: helm-release-upgrader
-        app.kubernetes.io/component: helm-release-upgrader
-        app.kubernetes.io/instance: RELEASE-NAME
-        app.kubernetes.io/managed-by: Helm
-        app.kubernetes.io/name: bob-daemon
-        app.kubernetes.io/part-of: bob
-        app.kubernetes.io/version: v0.1.0-m3-1969ebfe
-        helm.sh/chart: bob-daemon-1.41.0-duckling256
-        sbob/ignore: "true"
-        tier: bob-control-plane
-      name: helm-release-upgrader
-      namespace: bob
-  7: |
     apiVersion: v1
     data:
       accessKey: ""
@@ -22458,7 +22070,7 @@ multiple node agents:
       name: cloud-secret
       namespace: bob
     type: Opaque
-  8: |
+  3: |
     apiVersion: v1
     data:
       clusterData: |
@@ -22502,15 +22114,15 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-cloud-config
       namespace: bob
-  9: |
+  4: |
     apiVersion: v1
     data:
       capabilities: |
         {
-          "capabilities":{"admissionController":"enable","autoUpgrading":"enable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"enable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"enable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
+          "capabilities":{"admissionController":"enable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"enable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"enable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
           "effectiveCapabilities":{"httpDetection":"enable"},
           "capabilityWarnings":[],
-          "components":{"autoUpdater":{"enabled":true},"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
+          "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
           "configurations":{"excludeJsonPaths":[".containers[*].env[?(@.name==\"KUBECONFIG\")]"],"otelUrl":"otelCollector.svc.monitoring:4317","persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
@@ -22531,7 +22143,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-capabilities
       namespace: bob
-  10: |
+  5: |
     apiVersion: v1
     data:
       ca-certificates.crt: Zm9v
@@ -22553,7 +22165,7 @@ multiple node agents:
       name: custom-ca-certificates
       namespace: bob
     type: Opaque
-  11: |
+  6: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
     globalDefault: false
@@ -22573,7 +22185,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-critical
     value: 1.000001e+08
-  12: |
+  7: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22607,7 +22219,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  13: |
+  8: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22641,7 +22253,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  14: |
+  9: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22675,7 +22287,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  15: |
+  10: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22709,7 +22321,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  16: |
+  11: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22743,7 +22355,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  17: |
+  12: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22777,7 +22389,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  18: |
+  13: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22811,7 +22423,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  19: |
+  14: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22845,7 +22457,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  20: |
+  15: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22879,7 +22491,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  21: |
+  16: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -22942,7 +22554,7 @@ multiple node agents:
               type: object
           served: true
           storage: true
-  22: |
+  17: |
     apiVersion: auto.gke.io/v1
     kind: AllowlistSynchronizer
     metadata:
@@ -22962,7 +22574,7 @@ multiple node agents:
     spec:
       allowlistPaths:
         - ARMO/armo-kubescape-node-agent/*
-  23: |
+  18: |
     apiVersion: v1
     data:
       trust-policy.json: |
@@ -23036,7 +22648,7 @@ multiple node agents:
         sbob/ignore: "true"
       name: bob-daemon-bundle-policy
       namespace: bob
-  24: |
+  19: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -23215,7 +22827,7 @@ multiple node agents:
           - patch
           - list
           - watch
-  25: |
+  20: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -23240,7 +22852,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-daemon
         namespace: bob
-  26: |
+  21: |
     apiVersion: v1
     data:
       config.json: |
@@ -23314,7 +22926,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-daemon
       namespace: bob
-  27: |
+  22: |
     apiVersion: apps/v1
     kind: DaemonSet
     metadata:
@@ -23584,7 +23196,7 @@ multiple node agents:
             - name: custom-ca-certificates
               secret:
                 secretName: custom-ca-certificates
-  28: |
+  23: |
     apiVersion: apps/v1
     kind: DaemonSet
     metadata:
@@ -23854,7 +23466,7 @@ multiple node agents:
             - name: custom-ca-certificates
               secret:
                 secretName: custom-ca-certificates
-  29: |
+  24: |
     apiVersion: rules.sbob/v1
     kind: RuntimeRuleAlertBinding
     metadata:
@@ -23912,7 +23524,7 @@ multiple node agents:
         - ruleName: Unexpected io_uring Operation Detected
         - ruleName: Kubelet TLS Exec Request Detected
         - ruleName: Signed profile tampered
-  30: |
+  25: |
     apiVersion: rules.sbob/v1
     kind: Rules
     metadata:
@@ -24662,7 +24274,7 @@ multiple node agents:
             - admission
             - exec
             - portability:native
-  31: |
+  26: |
     apiVersion: v1
     data:
       direct-keygen.sh: |
@@ -24713,7 +24325,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
       namespace: bob
-  32: |
+  27: |
     apiVersion: batch/v1
     kind: Job
     metadata:
@@ -24792,7 +24404,7 @@ multiple node agents:
             - emptyDir: {}
               name: tmp
       ttlSecondsAfterFinished: 300
-  33: |
+  28: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -24822,7 +24434,7 @@ multiple node agents:
           - get
           - create
           - delete
-  34: |
+  29: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -24851,7 +24463,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-daemon-direct-keygen
         namespace: bob
-  35: |
+  30: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -24879,7 +24491,7 @@ multiple node agents:
         verbs:
           - get
           - create
-  36: |
+  31: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -24907,7 +24519,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-daemon-direct-keygen
         namespace: bob
-  37: |
+  32: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -24928,7 +24540,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-daemon-direct-keygen
       namespace: bob
-  38: |
+  33: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -24987,7 +24599,7 @@ multiple node agents:
           app.kubernetes.io/name: bob-daemon
       policyTypes:
         - Egress
-  39: |
+  34: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25013,7 +24625,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-daemon
         namespace: bob
-  40: |
+  35: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -25041,7 +24653,7 @@ multiple node agents:
         app.kubernetes.io/component: bob-daemon
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
-  41: |
+  36: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -25059,7 +24671,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-daemon
       namespace: bob
-  42: |
+  37: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -25082,7 +24694,7 @@ multiple node agents:
       name: bob-admission-webhook-ca
       namespace: bob
     type: kubernetes.io/tls
-  43: |
+  38: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -25105,7 +24717,7 @@ multiple node agents:
       name: bob-admission-webhook-tls
       namespace: bob
     type: kubernetes.io/tls
-  44: |
+  39: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -25132,7 +24744,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  45: |
+  40: |
     apiVersion: admissionregistration.k8s.io/v1
     kind: ValidatingWebhookConfiguration
     metadata:
@@ -25189,7 +24801,7 @@ multiple node agents:
               - networkpolicies
             scope: '*'
         sideEffects: None
-  46: |
+  41: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -25318,7 +24930,7 @@ multiple node agents:
           - list
           - update
           - patch
-  47: |
+  42: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -25343,7 +24955,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  48: |
+  43: |
     apiVersion: v1
     data:
       config.json: |
@@ -25393,7 +25005,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  49: |
+  44: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -25428,7 +25040,7 @@ multiple node agents:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: ac8ad932591340fd69b6a26a33a6c5b91d68ba42309464907b2a0c29b1b03005
+            checksum/capabilities-config: 34da665520a9de9a4e409606b6053b62b32d60a72687b9166511646bd2c3507a
             checksum/cloud-config: 8981013539c668201fc475b2ea182dd88962bd288bf41e17355ce79f546e1613
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: f7dd609ecb9551331d9fc663082869ac5118bedff5ba5a8823df6deacb29e418
@@ -25582,7 +25194,7 @@ multiple node agents:
                     path: config.json
                 name: bob-operator
               name: config
-  50: |
+  45: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -25650,7 +25262,7 @@ multiple node agents:
       policyTypes:
         - Ingress
         - Egress
-  51: |
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -25694,7 +25306,7 @@ multiple node agents:
           - list
           - patch
           - delete
-  52: |
+  47: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25720,7 +25332,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  53: |
+  48: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -25746,7 +25358,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: bob
-  54: |
+  49: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -25774,7 +25386,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  55: |
+  50: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -25793,7 +25405,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-operator
       namespace: bob
-  56: |
+  51: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -25817,7 +25429,7 @@ multiple node agents:
       name: bob-proxy-certificate
       namespace: bob
     type: Opaque
-  57: |
+  52: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -25843,7 +25455,7 @@ multiple node agents:
         namespace: bob
       version: v1beta1
       versionPriority: 15
-  58: |
+  53: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -25916,7 +25528,7 @@ multiple node agents:
           - get
           - watch
           - list
-  59: |
+  54: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -25941,7 +25553,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  60: |
+  55: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -25966,7 +25578,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  61: |
+  56: |
     apiVersion: v1
     data:
       config.json: |
@@ -25999,7 +25611,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-keeper
       namespace: bob
-  62: |
+  57: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -26121,7 +25733,7 @@ multiple node agents:
                     path: config.json
                 name: bob-keeper
               name: config
-  63: |
+  58: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -26180,7 +25792,7 @@ multiple node agents:
       policyTypes:
         - Ingress
         - Egress
-  64: |
+  59: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -26204,7 +25816,7 @@ multiple node agents:
       resources:
         requests:
           storage: 5Gi
-  65: |
+  60: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -26230,7 +25842,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  66: |
+  61: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -26256,7 +25868,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: bob
-  67: |
+  62: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -26580,7 +26192,7 @@ multiple node agents:
           storage: true
           subresources:
             status: {}
-  68: |
+  63: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -26609,7 +26221,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  69: |
+  64: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -26702,10 +26314,10 @@ priority class scheduling:
     data:
       capabilities: |
         {
-          "capabilities":{"admissionController":"enable","autoUpgrading":"disable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
+          "capabilities":{"admissionController":"enable","hostProfileService":"disable","httpDetection":"enable","networkPolicyService":"enable","nodeSbomGeneration":"enable","operator":"enable","runtimeDetection":"enable","runtimeObservability":"enable","scanEmbeddedSBOMs":"disable","seccompProfileBackend":"crd","seccompProfileService":"enable","syncSBOM":"disable","testing":{"nodeAgentMultiplication":{"enabled":false,"replicas":5}}},
           "effectiveCapabilities":{"httpDetection":"enable"},
           "capabilityWarnings":[],
-          "components":{"autoUpdater":{"enabled":false},"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
+          "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
           "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
@@ -28386,7 +27998,7 @@ priority class scheduling:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: a377b884f58d6239b4624ec0c6ea1fa9780bb445fca41995a883022839a1beb3
+            checksum/capabilities-config: accf73baf1e55045f5d047782946af53cc8d810d55026b5ac70853bcc4f43cb8
             checksum/cloud-config: 4b3e340792e9f7468b3449f1feb237a130f5b49de7d80a8aec04da4bf6078606
             checksum/cloud-secret: c79293a18b309cd22a51fe9c1d8dd205e13b618d06a45184d18f790f6131cb6c
             checksum/operator-config: 2674d3c09a01a06e0549584f9079cc823d8b6b8fb29e82f9e0a4868cfe2f07c0
