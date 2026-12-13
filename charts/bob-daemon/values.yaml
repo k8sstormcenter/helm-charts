@@ -202,7 +202,7 @@ operator:
 
   image:
     repository: docker.io/entlein/duckling
-    tag: operator-dc7da08b
+    tag: operator-fd64f3db
     pullPolicy: IfNotPresent
 
   nodeSelector:
@@ -284,8 +284,8 @@ storage:
 
   image:
     repository: docker.io/entlein/duckling
-    tag: m3-593dab98
-    digest: sha256:e9ecc5bd636c626b8fa372104c84633270edac534a60d37ee9713886eff0d69e
+    tag: m3-6b86afb6
+    digest: sha256:a5a6051940c1fb13453c7ff250cf79d2c2e7def830122ffd6277f755070b8166
     pullPolicy: IfNotPresent
 
   nodeSelector:
@@ -340,8 +340,8 @@ nodeAgent:
     # imagePullSecrets (and optionally the imagePullSecret generator) with
     # docker.io credentials authorized for entlein/duckling.
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-m3-1969ebfe
-    digest: sha256:cb778f82a9bebdd45c3eb8a7da2c44d6ab78caeb9080adc4430fed99be8d4117
+    tag: v0.1.0-m3-0656df9b
+    digest: sha256:5701278b20987a59444c46c90b4d0ab40d94f5f2688288568579884b62d5ec86
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
