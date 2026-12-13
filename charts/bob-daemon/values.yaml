@@ -336,9 +336,9 @@ nodeAgent:
   # GC is not aggressive enough.
   gomemlimitPercentage: 0.8
   image:
-    repository: docker.io/billofbehavior/bob-daemon
-    tag: v0.1.0-m3-0656df9b
-    digest: sha256:5701278b20987a59444c46c90b4d0ab40d94f5f2688288568579884b62d5ec86
+    repository: docker.io/entlein/duckling
+    tag: v0.1.0-m3-f6b497b3
+    digest: sha256:4d85b6d24fd870b7291f2ece4ad847fcdf575ad9b4a3e00daffd4133aa627fe2
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
