@@ -892,7 +892,6 @@ all capabilities:
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/node-agent-config: b5ed7649c927230272488103d18da2bab2ebb469e91e83116d6d46654e08bb09
             checksum/proxy-config: f589a9acf8eeca9060cb156c7275dc5b239f4985424494e486bb2762d05a3aa9
-            container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined
           labels:
             app: bob-daemon
             app.kubernetes.io/component: bob-daemon
@@ -1062,7 +1061,9 @@ all capabilities:
           nodeSelector:
             kubernetes.io/os: linux
           priorityClassName: bob-critical
-          securityContext: null
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           serviceAccountName: bob-daemon
           tolerations: null
           volumes:
@@ -3976,7 +3977,7 @@ autoscaler mode with sbom sidecar:
           "effectiveCapabilities":{"httpDetection":"enable"},
           "capabilityWarnings":[],
           "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":true},"storage":{"enabled":true}},
-          "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
+          "configurations":{"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
     kind: ConfigMap
@@ -5049,7 +5050,7 @@ autoscaler mode with sbom sidecar:
   29: |
     apiVersion: v1
     data:
-      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: honey\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling263\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-m3-f6b497b3\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 4a8e117156221c173f8552bf286e240f7bc526ba2e835067cdce3f8333ce57b6\n        checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465\n        checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - emptyDir:\n          medium: Memory\n          sizeLimit: 10Mi\n        name: sbom-comm\n      - emptyDir: {}\n        name: sbom-scanner-tmp\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: sbom-scanner\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-f6b497b3\"\n        imagePullPolicy: IfNotPresent\n        command: \n          - /usr/bin/sbom-scanner\n        securityContext:\n          runAsUser: 0\n          readOnlyRootFilesystem: true\n          capabilities:\n            drop: [\"ALL\"]\n        resources:\n          limits:\n            cpu: 1000m\n            memory: 4Gi\n          requests:\n            cpu: 50m\n            memory: 256Mi\n        env:\n          - name: GOMEMLIMIT\n            value: \"3276MiB\"\n          - name: SOCKET_PATH\n            value: \"/sbom-comm/scanner.sock\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: CLUSTER_NAME\n            value: \"kind-kind\"\n        volumeMounts:\n          - mountPath: /sbom-comm\n            name: sbom-comm\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /tmp\n            name: sbom-scanner-tmp\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-f6b497b3@sha256:4d85b6d24fd870b7291f2ece4ad847fcdf575ad9b4a3e00daffd4133aa627fe2\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: SBOM_SCANNER_SOCKET\n            value: \"/sbom-comm/scanner.sock\"\n          - name: SCANNER_MEMORY_LIMIT\n            value: \"4Gi\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-f6b497b3\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: sbom-comm\n            mountPath: /sbom-comm\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
+      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: honey\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling263\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-m3-f6b497b3\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 4a8e117156221c173f8552bf286e240f7bc526ba2e835067cdce3f8333ce57b6\n        checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465\n        checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n        appArmorProfile:\n          type: Unconfined\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - emptyDir:\n          medium: Memory\n          sizeLimit: 10Mi\n        name: sbom-comm\n      - emptyDir: {}\n        name: sbom-scanner-tmp\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: sbom-scanner\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-f6b497b3\"\n        imagePullPolicy: IfNotPresent\n        command: \n          - /usr/bin/sbom-scanner\n        securityContext:\n          runAsUser: 0\n          readOnlyRootFilesystem: true\n          capabilities:\n            drop: [\"ALL\"]\n        resources:\n          limits:\n            cpu: 1000m\n            memory: 4Gi\n          requests:\n            cpu: 50m\n            memory: 256Mi\n        env:\n          - name: GOMEMLIMIT\n            value: \"3276MiB\"\n          - name: SOCKET_PATH\n            value: \"/sbom-comm/scanner.sock\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: CLUSTER_NAME\n            value: \"kind-kind\"\n        volumeMounts:\n          - mountPath: /sbom-comm\n            name: sbom-comm\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /tmp\n            name: sbom-scanner-tmp\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-f6b497b3@sha256:4d85b6d24fd870b7291f2ece4ad847fcdf575ad9b4a3e00daffd4133aa627fe2\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: SBOM_SCANNER_SOCKET\n            value: \"/sbom-comm/scanner.sock\"\n          - name: SCANNER_MEMORY_LIMIT\n            value: \"4Gi\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-f6b497b3\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: sbom-comm\n            mountPath: /sbom-comm\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
     kind: ConfigMap
     metadata:
       annotations: null
@@ -5436,7 +5437,7 @@ autoscaler mode with sbom sidecar:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: d9040c6c09e78366e818d764a8cde8867968d86c0e480af35b8f73c4b3237dac
+            checksum/capabilities-config: b5989dd7651b1077f2cdcbe9c41bf2955b3c8f111545b8dcf58a9de3764460d2
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 15eaa3a5bdf7b35f4822cacd0b2d02c069dd8e9615b0964caee3a281f1b2d469
@@ -6557,7 +6558,7 @@ autoscaler mode without sbom sidecar:
           "effectiveCapabilities":{"httpDetection":"enable"},
           "capabilityWarnings":[],
           "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
-          "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
+          "configurations":{"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
     kind: ConfigMap
@@ -7630,7 +7631,7 @@ autoscaler mode without sbom sidecar:
   29: |
     apiVersion: v1
     data:
-      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: honey\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling263\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-m3-f6b497b3\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 4a8e117156221c173f8552bf286e240f7bc526ba2e835067cdce3f8333ce57b6\n        checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465\n        checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103\n        container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-f6b497b3@sha256:4d85b6d24fd870b7291f2ece4ad847fcdf575ad9b4a3e00daffd4133aa627fe2\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-f6b497b3\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
+      daemonset-template.yaml: "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: \"{{ .Name }}\"\n  namespace: honey\n  annotations:\n    \n  labels:\n    helm.sh/chart: bob-daemon-1.41.0-duckling263\n    app.kubernetes.io/name: bob-daemon\n    app.kubernetes.io/instance: RELEASE-NAME\n    app.kubernetes.io/component: bob-daemon\n    app.kubernetes.io/version: \"v0.1.0-m3-f6b497b3\"\n    app.kubernetes.io/managed-by: Helm\n    app.kubernetes.io/part-of: bob\n    app: bob-daemon\n    tier: bob-control-plane\n    sbob/ignore: \"true\"\n    sbob/tier: \"core\"\n    app.kubernetes.io/managed-by: operator-autoscaler\n    sbob/node-group: \"{{ .NodeGroupLabel }}\"\nspec:\n  selector:\n    matchLabels:\n      app.kubernetes.io/name: bob-daemon\n      app.kubernetes.io/instance: RELEASE-NAME\n      app.kubernetes.io/component: bob-daemon\n      sbob/node-group: \"{{ .NodeGroupLabel }}\"\n  template:\n    metadata:\n      annotations:\n        \n        checksum/node-agent-config: 4a8e117156221c173f8552bf286e240f7bc526ba2e835067cdce3f8333ce57b6\n        checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465\n        checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103\n      labels:\n        app.kubernetes.io/name: bob-daemon\n        app.kubernetes.io/instance: RELEASE-NAME\n        app.kubernetes.io/component: bob-daemon\n        app.kubernetes.io/managed-by: Helm\n        app.kubernetes.io/part-of: bob\n        app: bob-daemon\n        tier: bob-control-plane\n        sbob/ignore: \"true\"\n        sbob/tier: \"core\"\n        sbob/node-group: \"{{ .NodeGroupLabel }}\"\n    spec:\n      securityContext:\n        appArmorProfile:\n          type: Unconfined\n      priorityClassName: bob-critical\n      serviceAccountName: bob-daemon\n      automountServiceAccountToken: true\n      hostPID: true\n      volumes:\n      \n      - hostPath:\n          path: /\n        name: host\n      - hostPath:\n          path: /var/lib/kubelet\n        name: kubeletdir\n      - hostPath:\n          path: /run\n        name: run\n      - hostPath:\n          path: /var\n        name: var\n      - hostPath:\n          path: /sys/fs/cgroup\n        name: cgroup\n      - hostPath:\n          path: /lib/modules\n        name: modules\n      - hostPath:\n          path: /sys/fs/bpf\n        name: bpffs\n      - hostPath:\n          path: /sys/kernel/debug\n        name: debugfs\n      - hostPath:\n          path: /boot\n        name: boot\n      - emptyDir: null\n        name: data\n      - emptyDir: null\n        name: profiles\n      - hostPath:\n          path: /\n          type: Directory\n        name: host-filesystem\n      - name: direct-jwt\n        secret:\n          secretName: node-agent-direct-jwt-pub\n      - name: cloud-secret\n        secret:\n          secretName: cloud-secret\n      - name: bob-cloud-config\n        configMap:\n          name: bob-cloud-config\n          items:\n            - key: \"clusterData\"\n              path: \"clusterData.json\"\n      - name: config\n        configMap:\n          name: bob-daemon\n          items:\n            - key: \"config.json\"\n              path: \"config.json\"\n      - name: bundle-policy\n        configMap:\n          name: bob-daemon-bundle-policy\n      containers:\n      \n      - name: bob-daemon\n        image: \"docker.io/entlein/duckling:v0.1.0-m3-f6b497b3@sha256:4d85b6d24fd870b7291f2ece4ad847fcdf575ad9b4a3e00daffd4133aa627fe2\"\n        imagePullPolicy: IfNotPresent\n        ports:\n          - name: direct-alerts\n            containerPort: 50405\n            hostPort: 50405\n            protocol: TCP\n        livenessProbe:\n          tcpSocket:\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        readinessProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          timeoutSeconds: 5\n          failureThreshold: 3\n        startupProbe:\n          httpGet:\n            path: /readyz\n            port: 7888\n          periodSeconds: 10\n          failureThreshold: 30\n          timeoutSeconds: 5\n        resources:\n          \n          requests:\n            cpu: \"{{ .Resources.Requests.CPU }}\"\n            memory: \"{{ .Resources.Requests.Memory }}\"\n          limits:\n            cpu: \"{{ .Resources.Limits.CPU }}\"\n            memory: \"{{ .Resources.Limits.Memory }}\"\n        env:\n          \n          - name: GOMEMLIMIT\n            value: \"{{ .GoMemLimit }}\"\n          - name: HOST_ROOT\n            value: \"/host\"\n          - name: KS_LOGGER_LEVEL\n            value: \"info\"\n          - name: KS_LOGGER_NAME\n            value: \"zap\"\n          - name: NODE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n          - name: POD_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.name\n          - name: NAMESPACE_NAME\n            valueFrom:\n              fieldRef:\n                fieldPath: metadata.namespace\n          - name: KUBELET_ROOT\n            value: \"/var/lib/kubelet\"\n          - name: AGENT_VERSION\n            value: \"v0.1.0-m3-f6b497b3\"\n          - name: NodeName\n            valueFrom:\n              fieldRef:\n                fieldPath: spec.nodeName\n        securityContext:\n          runAsUser: 0\n          privileged: false\n          capabilities:\n            add:\n              - SYS_ADMIN\n              - SYS_PTRACE\n              - NET_ADMIN\n              - SYSLOG\n              - SYS_RESOURCE\n              - IPC_LOCK\n              - NET_RAW\n          seLinuxOptions:\n            type: \"{{ .SELinuxType }}\"\n        volumeMounts:\n          \n          - name: direct-jwt\n            mountPath: /etc/bob-daemon-direct\n            readOnly: true\n          - mountPath: /host\n            name: host\n            readOnly: true\n          - mountPath: /var/lib/kubelet\n            name: kubeletdir\n          - mountPath: /run\n            name: run\n          - mountPath: /var\n            name: var\n            readOnly: true\n          - mountPath: /lib/modules\n            name: modules\n            readOnly: true\n          - mountPath: /sys/kernel/debug\n            name: debugfs\n          - mountPath: /sys/fs/cgroup\n            name: cgroup\n            readOnly: true\n          - mountPath: /sys/fs/bpf\n            name: bpffs\n          - mountPath: /data\n            name: data\n          - mountPath: /profiles\n            name: profiles\n          - mountPath: /boot\n            name: boot\n            readOnly: true\n          - name: cloud-secret\n            mountPath: /etc/credentials\n            readOnly: true\n          - name: bob-cloud-config\n            mountPath: /etc/config/clusterData.json\n            readOnly: true\n            subPath: \"clusterData.json\"\n          - name: config\n            mountPath: /etc/config/config.json\n            readOnly: true\n            subPath: \"config.json\"\n          - name: bundle-policy\n            mountPath: /etc/bundle\n            readOnly: true\n      nodeSelector:\n        kubernetes.io/os: linux\n      {{- if not .IsDefaultGroup }}\n        {{ .NodeGroupLabelKey }}: \"{{ .NodeGroupLabel }}\"\n      {{- end }}\n      affinity:\n      {{- if .IsDefaultGroup }}\n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: {{ .NodeGroupLabelKey }}\n                operator: DoesNotExist\n      {{- else }}\n      \n        nodeAffinity:\n          requiredDuringSchedulingIgnoredDuringExecution:\n            nodeSelectorTerms:\n            - matchExpressions:\n              - key: kubernetes.io/os\n                operator: In\n                values:\n                - linux\n      {{- end }}\n      tolerations:\n"
     kind: ConfigMap
     metadata:
       annotations: null
@@ -8017,7 +8018,7 @@ autoscaler mode without sbom sidecar:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: ddf5cd9c179896a021e4cb5d9910d4d8311fa261ebfa6b678139f65389ba1682
+            checksum/capabilities-config: 73769ca28541e19e9da07304006bdf5b381fb82879ef7bb93aa7b26eb234eba5
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 48f874565856faeac49fdc839859c548867ab5fd10a42d0ee7649525e48eb46b
@@ -9095,7 +9096,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: e24dbcfd8a9b9fc94cda1f7409a1e9bcb5a36b311d7900e3bb418750854ae79c
+            checksum/capabilities-config: 1fd8369b8d9dab51c8b545528c8b1e8ef7238e3320b04aba521c17a6b886d348
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
@@ -9397,7 +9398,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: e24dbcfd8a9b9fc94cda1f7409a1e9bcb5a36b311d7900e3bb418750854ae79c
+            checksum/capabilities-config: 1fd8369b8d9dab51c8b545528c8b1e8ef7238e3320b04aba521c17a6b886d348
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
@@ -10061,7 +10062,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
         metadata:
           annotations:
             checksum/admission-certgen-scripts: 8f8e5cbba6bdd77920822a84626c4f71dc043d7d472405a5c55749b12e8c23ee
-            checksum/capabilities-config: c32f97bf9706147e7db02c756ad9f550324f5089312d836e03cda60ec7d7cdb3
+            checksum/capabilities-config: 8b45db7be1981bfd1954dbd8f835ddc38ea09156a72597897291aad733836948
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
@@ -10626,7 +10627,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
         metadata:
           annotations:
             checksum/admission-certgen-scripts: 8f8e5cbba6bdd77920822a84626c4f71dc043d7d472405a5c55749b12e8c23ee
-            checksum/capabilities-config: c32f97bf9706147e7db02c756ad9f550324f5089312d836e03cda60ec7d7cdb3
+            checksum/capabilities-config: 8b45db7be1981bfd1954dbd8f835ddc38ea09156a72597897291aad733836948
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
@@ -11181,7 +11182,7 @@ cert strategy template, admission disabled, mtls disabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: e24dbcfd8a9b9fc94cda1f7409a1e9bcb5a36b311d7900e3bb418750854ae79c
+            checksum/capabilities-config: 1fd8369b8d9dab51c8b545528c8b1e8ef7238e3320b04aba521c17a6b886d348
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
@@ -11483,7 +11484,7 @@ cert strategy template, admission disabled, mtls enabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: e24dbcfd8a9b9fc94cda1f7409a1e9bcb5a36b311d7900e3bb418750854ae79c
+            checksum/capabilities-config: 1fd8369b8d9dab51c8b545528c8b1e8ef7238e3320b04aba521c17a6b886d348
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
@@ -11967,7 +11968,7 @@ cert strategy template, admission enabled, mtls disabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: c32f97bf9706147e7db02c756ad9f550324f5089312d836e03cda60ec7d7cdb3
+            checksum/capabilities-config: 8b45db7be1981bfd1954dbd8f835ddc38ea09156a72597897291aad733836948
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
@@ -12408,7 +12409,7 @@ cert strategy template, admission enabled, mtls enabled:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: c32f97bf9706147e7db02c756ad9f550324f5089312d836e03cda60ec7d7cdb3
+            checksum/capabilities-config: 8b45db7be1981bfd1954dbd8f835ddc38ea09156a72597897291aad733836948
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
@@ -12814,7 +12815,7 @@ default capabilities:
           "effectiveCapabilities":{"httpDetection":"disable"},
           "capabilityWarnings":[],
           "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
-          "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
+          "configurations":{"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
     kind: ConfigMap
@@ -13607,7 +13608,6 @@ default capabilities:
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/node-agent-config: 1e56f8ba66c58b3a9aba6e91859ba3f97a8b32292e485cfeafe61e85ef63541c
             checksum/proxy-config: f589a9acf8eeca9060cb156c7275dc5b239f4985424494e486bb2762d05a3aa9
-            container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined
           labels:
             app: bob-daemon
             app.kubernetes.io/component: bob-daemon
@@ -13769,7 +13769,9 @@ default capabilities:
           nodeSelector:
             kubernetes.io/os: linux
           priorityClassName: bob-critical
-          securityContext: null
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           serviceAccountName: bob-daemon
           tolerations: null
           volumes:
@@ -15240,7 +15242,7 @@ default capabilities:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: 709bb987d3613250bbce41bbbd5db308b57920fb2947188927e53eda479bdcc8
+            checksum/capabilities-config: 59a512efe408096a5b58052616a6f61a732f056e43943b53a10bc49c01fec399
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 6c24e348d73b9739a2c0044f1df499d84b13bb72189ddfff9f8132130fddff9a
@@ -16479,7 +16481,7 @@ disable otel:
           "effectiveCapabilities":{"httpDetection":"disable"},
           "capabilityWarnings":["capabilities.httpDetection=enable but capabilities.runtimeDetection is not enabled. HTTP detection runs on top of runtime detection, so httpDetectionEnabled renders as FALSE in the node-agent configmap. To use it, set capabilities.runtimeDetection=enable."],
           "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
-          "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
+          "configurations":{"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
     kind: ConfigMap
@@ -17271,7 +17273,6 @@ disable otel:
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/node-agent-config: 31bfb33f64f95ed30961f5ba11a664e419839640d6a9900e0be5ed6bc647987e
-            container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined
           labels:
             app: bob-daemon
             app.kubernetes.io/component: bob-daemon
@@ -17421,7 +17422,9 @@ disable otel:
           nodeSelector:
             kubernetes.io/os: linux
           priorityClassName: bob-critical
-          securityContext: null
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           serviceAccountName: bob-daemon
           tolerations: null
           volumes:
@@ -18159,7 +18162,7 @@ disable otel:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: c32f97bf9706147e7db02c756ad9f550324f5089312d836e03cda60ec7d7cdb3
+            checksum/capabilities-config: 8b45db7be1981bfd1954dbd8f835ddc38ea09156a72597897291aad733836948
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
@@ -19262,7 +19265,7 @@ minimal capabilities:
           "effectiveCapabilities":{"httpDetection":"disable"},
           "capabilityWarnings":["capabilities.httpDetection=enable but capabilities.runtimeDetection is not enabled. HTTP detection runs on top of runtime detection, so httpDetectionEnabled renders as FALSE in the node-agent configmap. To use it, set capabilities.runtimeDetection=enable."],
           "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
-          "configurations":{"excludeJsonPaths":null,"otelUrl":"otelCollector.svc.monitoring:4317","persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
+          "configurations":{"otelUrl":"otelCollector.svc.monitoring:4317","persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
     kind: ConfigMap
@@ -20053,7 +20056,6 @@ minimal capabilities:
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/node-agent-config: bae382e1753b595c532dc41d0ba3ec5a42343a10737b6e344f68217c1984480d
-            container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined
           labels:
             app: bob-daemon
             app.kubernetes.io/component: bob-daemon
@@ -20206,7 +20208,9 @@ minimal capabilities:
           nodeSelector:
             kubernetes.io/os: linux
           priorityClassName: bob-critical
-          securityContext: null
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           serviceAccountName: bob-daemon
           tolerations: null
           volumes:
@@ -20943,7 +20947,7 @@ minimal capabilities:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: c1bb511b932124274798d790edb12e620b6814ea391761be66c4d3b285167f90
+            checksum/capabilities-config: dce2275b5f6264dfaaf326bffa795724376dff381cea5c88b041361fed5ae54f
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 955e75fadf1f87bfed0eb56aa12385ac6cd3f25654bc9eaf2dd5fdde68a2cc7d
@@ -22861,7 +22865,6 @@ multiple node agents:
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/node-agent-config: b5ed7649c927230272488103d18da2bab2ebb469e91e83116d6d46654e08bb09
             checksum/proxy-config: f589a9acf8eeca9060cb156c7275dc5b239f4985424494e486bb2762d05a3aa9
-            container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined
           labels:
             app: bob-daemon
             app.kubernetes.io/component: bob-daemon
@@ -23032,7 +23035,9 @@ multiple node agents:
             doks.digitalocean.com/node-pool: pool-1
             kubernetes.io/os: linux
           priorityClassName: bob-critical
-          securityContext: null
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           serviceAccountName: bob-daemon
           tolerations: null
           volumes:
@@ -23130,7 +23135,6 @@ multiple node agents:
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/node-agent-config: b5ed7649c927230272488103d18da2bab2ebb469e91e83116d6d46654e08bb09
             checksum/proxy-config: f589a9acf8eeca9060cb156c7275dc5b239f4985424494e486bb2762d05a3aa9
-            container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined
           labels:
             app: bob-daemon
             app.kubernetes.io/component: bob-daemon
@@ -23301,7 +23305,9 @@ multiple node agents:
             doks.digitalocean.com/node-pool: pool-2
             kubernetes.io/os: linux
           priorityClassName: bob-critical
-          securityContext: null
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           serviceAccountName: bob-daemon
           tolerations: null
           volumes:
@@ -26215,7 +26221,7 @@ priority class scheduling:
           "effectiveCapabilities":{"httpDetection":"enable"},
           "capabilityWarnings":[],
           "components":{"cloudSecret":{"name":"cloud-secret"},"customCaCertificates":{"name":"custom-ca-certificates"},"nodeAgent":{"enabled":true},"operator":{"enabled":true},"sbomScanner":{"enabled":false},"storage":{"enabled":true}},
-          "configurations":{"excludeJsonPaths":null,"otelUrl":null,"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
+          "configurations":{"persistence":"enable","priorityClass":{"daemonset":100000100,"enabled":true},"prometheusAnnotations":"disable"} ,
           "serviceScanConfig" :{"enabled":false,"interval":"1h"}
         }
     kind: ConfigMap
@@ -27007,7 +27013,6 @@ priority class scheduling:
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/node-agent-config: 4a8e117156221c173f8552bf286e240f7bc526ba2e835067cdce3f8333ce57b6
-            container.apparmor.security.beta.kubernetes.io/bob-daemon: unconfined
           labels:
             app: bob-daemon
             app.kubernetes.io/component: bob-daemon
@@ -27157,7 +27162,9 @@ priority class scheduling:
           nodeSelector:
             kubernetes.io/os: linux
           priorityClassName: node-agent-priority
-          securityContext: null
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           serviceAccountName: bob-daemon
           tolerations: null
           volumes:
@@ -27895,7 +27902,7 @@ priority class scheduling:
       template:
         metadata:
           annotations:
-            checksum/capabilities-config: ddf5cd9c179896a021e4cb5d9910d4d8311fa261ebfa6b678139f65389ba1682
+            checksum/capabilities-config: 73769ca28541e19e9da07304006bdf5b381fb82879ef7bb93aa7b26eb234eba5
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
             checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
