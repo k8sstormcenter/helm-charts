@@ -85,8 +85,12 @@
   bobctl, from https://github.com/k8sstormcenter/bob/releases
     bobctl get <profile> -n <ns>              fetch a profile
     bobctl suggest <pod> -n <ns>              ask the daemon for a proposal
-    bobctl generalize -d <dir> -o sbob.yaml   merge learned profiles
-    bobctl bundle sbob.yaml -d <dir>          split a profile into fragments
+    bobctl generalize -d <dir> --sbob <binding>-<container> -o sbob.yaml
+                                              merge learned profiles to an SBoB
+    bobctl bundle sbob.yaml -d <dir>          split an SBoB into fragments
+{{- if .Values.nodeAgent.bundleTrustPolicy.enabled }}
+                                              sign each one before applying it
+{{- end }}
     bobctl apply -f <file> -n <ns> --bind deployment/<name>
                                               apply a profile and bind it
     bobctl propose --shadow shadow.yaml --bound base.yaml
