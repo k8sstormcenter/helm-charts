@@ -5,19 +5,71 @@ tests:
   - it: open in green on the art, so trimming the notes cannot shift it
     asserts:
       - matchRegexRaw:
-          pattern: '\A\s*\x1b\[32m@{100}\n'
+          pattern: '\A\s*\x1b\[32m[ .:=+*#%@-]+\n'
+  - it: draw the dragon in 40 rows
+    asserts:
+      - matchRegexRaw:
+          pattern: '\A\s*\x1b\[32m(?:[ .:=+*#%@-]+\n){39}[ .:=+*#%@-]+\x1b\[0m\n'
+  - it: draw the dragon at most 66 columns wide
+    asserts:
+      - notMatchRegexRaw:
+          pattern: '(?m)^(?:\x1b\[32m)?[ .:=+*#%@-]{67,}'
+  - it: print no lettering under the dragon
+    asserts:
+      - notMatchRegexRaw:
+          pattern: '[░▒▓█]'
   - it: end the green after the banner
     asserts:
       - matchRegexRaw:
-          pattern: '█\x1b\[0m\n'
+          pattern: '[.:=+*#%@-]\x1b\[0m\n'
+  - it: send everything but the profiles to the upstream documentation
+    asserts:
+      - matchRegexRaw:
+          pattern: 'works as\n  documented there: https://kubescape\.io/docs/\n  This fork differs from upstream in the profiles only\.\n'
+  - it: name the four fragment classes of a container bundle
+    asserts:
+      - matchRegexRaw:
+          pattern: '    base       [^\n]+\n    admission  [^\n]+\n    overlay    [^\n]+\n    runtime    [^\n]+\n'
+  - it: bind with the pod label, never with a bare label line
+    asserts:
+      - matchRegexRaw:
+          pattern: 'sbob/user-defined-profile=<binding>'
+      - notMatchRegexRaw:
+          pattern: 'sbob/user-defined-profile: <binding>'
   - it: show how to propose the residual with bobctl
     asserts:
       - matchRegexRaw:
-          pattern: 'bobctl propose --shadow shadow\.yaml --bound <base>\.yaml'
+          pattern: 'bobctl propose --shadow shadow\.yaml --bound base\.yaml\n'
   - it: show how to bind a host and that its fragments live in the agent's namespace
     set:
       capabilities.hostProfileService: enable
       namespace: honey
     asserts:
       - matchRegexRaw:
-          pattern: '# bind a host: label its node; its fragments must be in honey\n  kubectl label node <node> sbob/user-defined-profile=<binding>\n'
+          pattern: 'custom\), kept in honey\. Bind a node by labelling it:\n    kubectl label node <node> sbob/user-defined-profile=<binding>\n'
+  - it: say that no alerts are raised while runtime detection is off
+    asserts:
+      - matchRegexRaw:
+          pattern: 'Runtime detection is off, so no alerts are raised\.'
+      - matchRegexRaw:
+          pattern: '--set capabilities\.runtimeDetection=enable\n'
+  - it: drop the runtime detection hint once it is on
+    set:
+      capabilities.runtimeDetection: enable
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'Runtime detection is off'
+  - it: show where the alerts are when they go to stdout
+    set:
+      capabilities.runtimeDetection: enable
+      namespace: honey
+    asserts:
+      - matchRegexRaw:
+          pattern: 'alerts          kubectl -n honey logs ds/bob-daemon -c bob-daemon\n'
+  - it: fit every line in 80 columns
+    set:
+      capabilities.runtimeDetection: enable
+      capabilities.hostProfileService: enable
+    asserts:
+      - notMatchRegexRaw:
+          pattern: '(?m)^[^\n]{81,}$'

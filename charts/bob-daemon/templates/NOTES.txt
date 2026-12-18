@@ -1,100 +1,99 @@
 {{ $gates := fromYaml (include "capabilities.gates" .) }}
-{{ "\x1b[32m" }}@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@*=+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@-..:-+%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%  .=#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@+    .-+%@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@    .-*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@+     .-+#@#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@    .:=*@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@#      .:=*%#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@      :=+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@.      .-=*##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#      :-+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@       .-==*#@@@@. :#@@@@  +@@@@@@ :#@@@@@@      .-=+*@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@%       .:=*#@@@@%   -#@@@#  *@@@@@   :+@@@@+      :=++*@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@%        :-=*%@@@=   :+%.++- -%@# *%   :=%@@-      :==++*@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@         .:-+*%@.   .   +*+  +@@  *%=---+#*-.    .:=++=+%@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@:         .:-=+=:::---=+++=   +*%#%@%@%##*++==-:::-====-#@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@          :-++**++====- +:.  :%+**%@@@@@%%####**++++=--%@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@*         .:==+*#*++===---.  =*++=+*#%%###%@@@@@@@%+-:-@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@=               .-+*+=--:.   =-----::..:-=+++#@@@@#:.=@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@+                  ::-:..  .+-:.    :=*##*+-:::#@#::@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@+                   ....  .=:::: :+*=          :+:%@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@#  =@@+                        .::-====.  .-=+-  .   ==@@%%@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@:     %        :-=             ..:-==:     *@@@@- -..:=+==+@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@#             -=*-              .:-=:       .@@@@ -:.:::::%@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@-            :-%:              .:-:  .      %@@@ -:.--  -@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@%           .:+@              .--: .*:     @@@@:=.:%-  @@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@%        :+**::+:        .--. .:@@. #@@@-*-:++-*@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@:.=@@@@@@@@-                        .==:.:=-:    .:==-    -@@%##@@%@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@     :@@@@@@*                            :====-:.     :  -@@@+      -*@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@=        +@@@@@@@@%                              :.      %@@@#          :+@@@@@@@@@@@@@@@
-@@@@@@@@@@+           #@@@@@@@@@@@                            %@@@@@@@#              -*@@@@@@@@@@@@@
-@@@@@@@@@#              =@@@@@@@@@                           :%@@@@@+                  :@@@@@@@@@@@@
-@@@@@@@@@                 :@@@@@@=                           :#%%@-                      @@@@@@@@@@@
-@@@@@@@@%                    #@@@                            .-%.                         #@@@@@@@@@
-@@@@@@@@*                       :                             ..:                          @@@@@@@@@
-@@@@@@@@+                                                    ....                           @@@@@@@@
-@@@@@@@@=                                              ..   .....                           -@@@@@@@
-@@@@@@@@=                                                  .......                           @@@@@@@
-@@@@@@@@#                                                        ..              -@@@@@@@-   -@@@@@@
-@@@@@@@@@     .                                                   .            =@@@@@@@@@@@: :@@@@@@
-@@@@@@@@@  @@@@@@@.                                              :..    -**-  =@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@+               :                            .=-..-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@%*@@@@@#.      ::                           .+=..@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@+      .=                           .==: #@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@*           .-=                          .=-: =#%@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@-             :+-                         .--. .:+*@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@%              .-+:                        .::. .--.=@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@%               :=-                        ...   .. -@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@%                :-.                                :@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@                .:.                                -@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@                 ..                                *@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@                ..                       .--:.     @@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@                                              ..   #@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@%.                   . =+%@@@@@   =    .      .=@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@=       .=    :+     @@@@@@@@:      .:   ::   %@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@#           :#%@@@@@@@@@@@@@@@@@#=--=+*%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+{{- $ns := .Values.namespace }}
+{{- $na := .Values.nodeAgent.name }}
+{{ "\x1b[32m" }}@@@@@@@@@@@@@@%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@*=-+#@@@@@@@@@@@@@@@@@@@@@@%++#@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@%-. .-*@%@@@@@@@@@@@@@@@@@@@@#  .=*@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@#:   .-*%%@@@@@@@@@@@@@@@@@@@@@=   .=#%@@@@@@@@@@@@@@@@@@
+@@@@@@@@@-    .-+##@@@@@@@@@@@@@@@@@@@@@*.   :=*%@@@@@@@@@@@@@@@@@
+@@@@@@@@@     .-=*#@@%-=%@@#-+@@@@*=%@@@@:    :=*%@@@@@@@@@@@@@@@@
+@@@@@@@@%     .:+*@@@+  =%%%- *@@#+ .-#@@*    .=++%@@@@@@@@@@@@@@@
+@@@@@@@@@      .-=#%@:  :=:++.-%%.+=::-#%=    .-+++@@@@@@@@@@@@@@@
+@@@@@@@@@.      .:=+*:.:::-++. =#+*%##***+-::.:====%@@@@@@@@@@@@@@
+@@@@@@@@@#.      .-++*+===-:-. .*+*#%@@%%####***+--%@@@@@@@@@@@@@@
+@@@@@@@@@@+       .:-===++=--. .====+++++*##%@@@+:-@@@@@@@@@@@@@@@
+@@@@@@@@@@%=           .::--:.  =-:....-+**===*@*:*@@@@@@@@@@@@@@@
+@@@@@@@@@#%@=              ...  -:::.-=-....   :=+@@@@@@@@@@@@@@@@
+@@@@@@@@* .+*-      ..          .:==-.  :**+:.. -*#*%@@@@@@@@@@@@@
+@@@@@@@@*   ..     -+-          .:=-.   .-@@#.:.:--=%@@@@@@@@@@@@@
+@@@@@@@@@-.        :*:          .:-...    %@@.:.-: +@@@@@@@@@@@@@@
+@@@@@@@@@@*==-.    .-*:...      .-: :+= .-@%%---*==@@@@@@@@@@@@@@@
+@@@@@*=#@@@@@#.     .::...      .=-.:=+ .-===:.::#@%%@@@@@@@@@@@@@
+@@@%=  .:%@@@%:..                  .---:.    :.-%%*....:+%@@@@@@@@
+@@%:     .=%@@@@@+--.                   .:---+@%+:       :+%@@@@@@
+@%-        :=#@@@@@@:                   .*@@@%+-          .:*@@@@@
+@+           .:%%@@#.                   .+%%+.               +@@@@
+@=              :+*-                     :=.                  -@@@
+%-                                       ...                   +@@
+%:                                  .   ....                   .*@
+%-                                     ......          .-----:  -%
+@=                                          .         -*%@@@@%*..#
+@+.##%##-                                  ... ..=+:.-%@@@@@@@@%%@
+@@@@@@@@@+:----:     :                     -=.-%@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@%@@@@#:    ::                    -=.=@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@+:::     .-.                   :-.:*%@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@=          -=                   :-. :=*@@@@@@@@@@@@@@@@
+@@@@@@@@@@%:          .=:                  ..  :::%@@@@@@@@@@@@@@@
+@@@@@@@@@@@:           ::                        .#@@@@@@@@@@@@@@@
+@@@@@@@@@@@:           .:                        :%@@@@@@@@@@@@@@@
+@@@@@@@@@@@:            .                 .:.    =@@@@@@@@@@@@@@@@
+@@@@@@@@@@*.                               ...  .#@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@#:      .   ..   =#@@@@- ..  .     :@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@%+=:   :   :==++%@@@@@*+++=--::=+++@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@%########%@@@@@@@@@@@@@@%%%%%@@@@@@@@@@@@@@@@@@@@@{{ "\x1b[0m" }}
 
-░       ░░░      ░░       ░░░░░░░       ░░░      ░░        ░  ░░░░  ░░      ░░   ░░░  ░░░░░░
-▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒   ▒▒   ▒  ▒▒▒▒  ▒    ▒▒  ▒▒▒▒▒▒
-▓       ▓▓  ▓▓▓▓  ▓       ▓▓▓▓▓▓▓  ▓▓▓▓  ▓  ▓▓▓▓  ▓      ▓▓▓        ▓  ▓▓▓▓  ▓  ▓  ▓  ▓▓▓▓▓▓
-█  ████  █  ████  █  ████  ██████  ████  █        █  ███████  █  █  █  ████  █  ██    ██████
-█       ███      ██       ███████       ██  ████  █        █  ████  ██      ██  ███   ██████
-░  ░░░░  ░░      ░░        ░░      ░░  ░░░░  ░        ░░      ░░░░░░░       ░░░      ░░       ░░░      ░░░░░░░       ░░        ░  ░░░░  ░░      ░░  ░░░░  ░        ░
-▒  ▒  ▒  ▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒  ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒  ▒  ▒▒▒▒▒▒▒
-▓        ▓  ▓▓▓▓  ▓▓▓▓  ▓▓▓▓  ▓▓▓▓▓▓▓        ▓      ▓▓▓▓      ▓▓▓▓▓▓▓       ▓▓  ▓▓▓▓  ▓  ▓▓▓▓  ▓▓      ▓▓▓▓▓▓▓       ▓▓      ▓▓▓        ▓  ▓▓▓▓  ▓▓  ▓▓  ▓▓      ▓▓▓
-█   ██   █        ████  ████  ████  █  ████  █  █████████████  ██████  ███████  ████  █  ████  ███████  ██████  ████  █  ███████  ████  █        ███    ███  ███████
-█  ████  █  ████  ████  █████      ██  ████  █        ██      ███████  ████████      ██       ███      ███████       ██        █  ████  █  ████  ████  ████        █{{ "\x1b[0m" }}
+  Bob Daemon {{ .Chart.Version }} runs in namespace {{ $ns }}:
+  {{ $na }} on every node, bob-keeper (profile storage) and bob-operator.
 
-  # learned profile of every container (its shadow)
-  kubectl get runtimeprofiles.profiles.sbob -n <namespace>
+  Everything except the runtime profiles is upstream Kubescape and works as
+  documented there: https://kubescape.io/docs/
+  This fork differs from upstream in the profiles only.
 
-  # runtime fragment, learned while the runtime starts each container
-  kubectl get runtimeprofiles.profiles.sbob -n <namespace> -l sbob/fragment-class=runtime
-
-  # bind a workload: label its pod template
-  sbob/user-defined-profile: <binding>
-
-  # fragments of one bound container: base, admission, overlays, runtime
-  kubectl get runtimeprofiles.profiles.sbob -n <namespace> -l sbob/bundle=<binding>-<container> -L sbob/fragment-class
-{{- if $gates.effective.hostProfileServiceEnabled }}
-
-  # host fragments of each node: kernel, packages, runtime, session, custom
-  kubectl get runtimeprofiles.profiles.sbob -n {{ .Values.namespace }} -l sbob/subject-type=host -L sbob/workload-container-name
-
-  # bind a host: label its node; its fragments must be in {{ .Values.namespace }}
-  kubectl label node <node> sbob/user-defined-profile=<binding>
-{{- end }}
+  PROFILES
+  Every container gets a learned profile, its shadow, recorded from the
+  container's start. A shadow is evidence; it never governs. A workload is
+  governed by the profile you bind to it with the pod label
+  sbob/user-defined-profile=<binding>. That profile can be a bundle of
+  fragments, one bundle per container, named <binding>-<container>:
+    base       what the application itself does, without network peers
+    admission  its ingress and egress peers
+    overlay    the execs and opens that in-container operations add
+    runtime    what the container runtime does to start the container
 {{- if .Values.nodeAgent.bundleTrustPolicy.enabled }}
-
-  # who may sign which fragment class
-  kubectl -n {{ .Values.namespace }} get cm {{ .Values.nodeAgent.name }}-bundle-policy
+  A fragment counts only when a key that the trust policy lists for its
+  class has signed it:
+    kubectl -n {{ $ns }} get cm {{ $na }}-bundle-policy
+{{- end }}
+{{- if $gates.effective.hostProfileServiceEnabled }}
+  Nodes get host fragments too (kernel, packages, runtime, session,
+  custom), kept in {{ $ns }}. Bind a node by labelling it:
+    kubectl label node <node> sbob/user-defined-profile=<binding>
 {{- end }}
 
-  # residual: what a bound container did that its fragments do not cover
-  kubectl get runtimeprofiles.profiles.sbob <learned profile> -n <namespace> -o yaml > shadow.yaml
-  kubectl get runtimeprofiles.profiles.sbob <fragment> -n <namespace> -o yaml > <fragment>.yaml
-  bobctl propose --shadow shadow.yaml --bound <base>.yaml --bound <overlay>.yaml --out residual.yaml
+  COMMANDS
+    is it running   kubectl -n {{ $ns }} get pods
+    all profiles    kubectl get runtimeprofiles.profiles.sbob -A
+{{- if .Values.nodeAgent.config.stdoutExporter }}
+    alerts          kubectl -n {{ $ns }} logs ds/{{ $na }} -c {{ $na }}
+{{- end }}
+{{- if ne .Values.capabilities.runtimeDetection "enable" }}
+  Runtime detection is off, so no alerts are raised. To turn it on:
+    helm upgrade {{ .Release.Name }} <chart> -n {{ .Release.Namespace }} --reuse-values \
+      --set capabilities.runtimeDetection=enable
+{{- end }}
 
-  bobctl: https://github.com/k8sstormcenter/bob/releases
+  bobctl, from https://github.com/k8sstormcenter/bob/releases
+    bobctl get <profile> -n <ns>              fetch a profile
+    bobctl suggest <pod> -n <ns>              ask the daemon for a proposal
+    bobctl generalize -d <dir> -o sbob.yaml   merge learned profiles
+    bobctl bundle sbob.yaml -d <dir>          split a profile into fragments
+    bobctl apply -f <file> -n <ns> --bind deployment/<name>
+                                              apply a profile and bind it
+    bobctl propose --shadow shadow.yaml --bound base.yaml
+                                              what a shadow did that the
+                                              bound fragments do not cover
+    bobctl unbind deployment/<name> -n <ns>   remove the binding
+  Every command explains itself with --help.
 {{- range $gates.warnings }}
 
 WARNING: {{ . }}
