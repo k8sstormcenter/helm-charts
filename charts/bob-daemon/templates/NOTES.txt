@@ -73,6 +73,9 @@
   COMMANDS
     is it running   kubectl -n {{ $ns }} get pods
     all profiles    kubectl get runtimeprofiles.profiles.sbob -A
+{{- if and (eq .Values.configurations.persistence "enable") .Values.persistence.keepOnUninstall }}
+    after uninstall kubectl -n {{ $ns }} delete pvc {{ .Values.storage.name }}
+{{- end }}
 {{- if .Values.nodeAgent.config.stdoutExporter }}
     alerts          kubectl -n {{ $ns }} logs ds/{{ $na }} -c {{ $na }}
 {{- end }}

@@ -162,6 +162,8 @@ persistence:
   size:
     backingStorage: 5Gi
 
+  keepOnUninstall: true
+
 global:
   httpsProxy: ""
   noProxy: ""

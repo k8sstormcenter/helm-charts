@@ -1,0 +1,49 @@
+suite: the keeper PVC survives helm uninstall
+templates:
+  - templates/storage/pvc.yaml
+  - templates/NOTES.txt
+tests:
+  - it: keeps the keeper PVC on uninstall by default
+    template: templates/storage/pvc.yaml
+    asserts:
+      - equal:
+          path: metadata.annotations["helm.sh/resource-policy"]
+          value: keep
+  - it: lets the PVC go with the release when keepOnUninstall is false
+    template: templates/storage/pvc.yaml
+    set:
+      persistence.keepOnUninstall: false
+    asserts:
+      - notExists:
+          path: metadata.annotations["helm.sh/resource-policy"]
+  - it: keeps additional annotations next to the policy
+    template: templates/storage/pvc.yaml
+    set:
+      additionalAnnotations:
+        team: soc
+    asserts:
+      - equal:
+          path: metadata.annotations.team
+          value: soc
+      - equal:
+          path: metadata.annotations["helm.sh/resource-policy"]
+          value: keep
+  - it: renders no PVC without persistence
+    template: templates/storage/pvc.yaml
+    set:
+      configurations.persistence: disable
+    asserts:
+      - hasDocuments:
+          count: 0
+  - it: tells the user how to delete the kept profile store
+    template: templates/NOTES.txt
+    asserts:
+      - matchRegexRaw:
+          pattern: "after uninstall kubectl -n honey delete pvc bob-keeper"
+  - it: says nothing about a kept store when the PVC goes with the release
+    template: templates/NOTES.txt
+    set:
+      persistence.keepOnUninstall: false
+    asserts:
+      - notMatchRegexRaw:
+          pattern: "delete pvc"
