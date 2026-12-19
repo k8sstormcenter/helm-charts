@@ -1,0 +1,13 @@
+{{- if .Values.configurations.priorityClass.enabled }}
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: bob-critical
+  annotations:
+    {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
+  labels:
+    {{- include "bob-daemon.labels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" "bob-critical" "tier" .Values.global.namespaceTier) | nindent 4 }}
+value: {{ .Values.configurations.priorityClass.daemonset }}
+globalDefault: false
+description: "This priority class is for bob-daemon daemonset pods"
+{{- end }}
