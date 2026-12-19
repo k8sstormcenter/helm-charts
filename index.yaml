@@ -2,6 +2,34 @@ apiVersion: v1
 entries:
   bob-daemon:
   - apiVersion: v2
+    appVersion: v0.1.0-m3-e3dea5e2-lts
+    created: "2026-12-19T10:30:22.130533141Z"
+    dependencies:
+    - condition: alertCRD.scopeClustered
+      name: bob-daemon-alert-crd
+      repository: file://../dependency_chart/clustered-crds
+      version: 0.0.2
+    - condition: alertCRD.scopeNamespaced
+      name: bob-daemon-alert-crd-ns
+      repository: file://../dependency_chart/namespaced-crds
+      version: 0.0.2
+    description: bob-daemon learns behaviour documents (SBoB) of containers and hosts
+      and detects deviations at runtime; a fork of the Kubescape operator chart
+    digest: cec4fcd568dee17e3276c6bc7c21932269ebefa4664d99c72d9d7849880475eb
+    home: https://github.com/k8sstormcenter/bob-daemon
+    kubeVersion: '>=1.28.0-0'
+    maintainers:
+    - name: k8sstormcenter
+      url: https://github.com/k8sstormcenter
+    name: bob-daemon
+    sources:
+    - https://github.com/k8sstormcenter/helm-charts
+    - https://github.com/kubescape/helm-charts
+    type: application
+    urls:
+    - https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-1.41.0-duckling274/bob-daemon-1.41.0-duckling274.tgz
+    version: 1.41.0-duckling274
+  - apiVersion: v2
     appVersion: v0.1.0-m3-3ada18d9
     created: "2026-12-19T09:28:29.991581656Z"
     dependencies:
@@ -16336,4 +16364,4 @@ entries:
     urls:
     - https://github.com/kubescape/helm-charts/releases/download/kubescape-relevancy-1.12.0/kubescape-relevancy-1.12.0.tgz
     version: 1.12.0
-generated: "2026-12-19T09:28:29.992380248Z"
+generated: "2026-12-19T10:30:22.131790836Z"
