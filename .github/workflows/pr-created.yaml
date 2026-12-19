@@ -21,4 +21,4 @@ jobs:
           fetch-depth: 0
 
       - name: Run Helm Unittests
-        run: docker run --rm --name unittest --volume "$(pwd)":/apps helmunittest/helm-unittest charts/kubescape-operator/
+        run: docker run --rm --name unittest --volume "$(pwd)":/apps helmunittest/helm-unittest charts/bob-daemon/

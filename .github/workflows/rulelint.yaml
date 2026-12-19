@@ -2,14 +2,14 @@ name: rulelint
 on:
   pull_request:
     paths:
-      - 'charts/kubescape-operator/templates/node-agent/default-rules.yaml'
+      - 'charts/bob-daemon/templates/node-agent/default-rules.yaml'
       - 'hack/rulelint/**'
   push:
     branches:
       - 'pin/**'
       - main
     paths:
-      - 'charts/kubescape-operator/templates/node-agent/default-rules.yaml'
+      - 'charts/bob-daemon/templates/node-agent/default-rules.yaml'
       - 'hack/rulelint/**'
 
 permissions:
@@ -34,4 +34,4 @@ jobs:
         run: go -C hack/rulelint test ./...
 
       - name: Lint the default rules
-        run: go -C hack/rulelint run . ../../charts/kubescape-operator/templates/node-agent/default-rules.yaml
+        run: go -C hack/rulelint run . ../../charts/bob-daemon/templates/node-agent/default-rules.yaml
