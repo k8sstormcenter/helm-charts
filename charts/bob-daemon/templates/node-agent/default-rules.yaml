@@ -75,7 +75,7 @@ spec:
       name: "Files Access Anomalies in container"
       profileDependency: 0
       severity: 1
-      severityGoverned: 5
+      severityGoverned: 3
       supportPolicy: true
       tags:
         - anomaly

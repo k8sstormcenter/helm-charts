@@ -1272,7 +1272,7 @@ all capabilities:
           name: Files Access Anomalies in container
           profileDependency: 0
           severity: 1
-          severityGoverned: 5
+          severityGoverned: 3
           supportPolicy: true
           tags:
             - anomaly
@@ -14000,7 +14000,7 @@ default capabilities:
           name: Files Access Anomalies in container
           profileDependency: 0
           severity: 1
-          severityGoverned: 5
+          severityGoverned: 3
           supportPolicy: true
           tags:
             - anomaly
@@ -23544,7 +23544,7 @@ multiple node agents:
           name: Files Access Anomalies in container
           profileDependency: 0
           severity: 1
-          severityGoverned: 5
+          severityGoverned: 3
           supportPolicy: true
           tags:
             - anomaly
