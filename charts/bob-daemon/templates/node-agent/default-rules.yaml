@@ -25,6 +25,7 @@ spec:
       name: "Unexpected process launched"
       profileDependency: 0
       severity: 1
+      severityGoverned: 9
       supportPolicy: false
       tags:
         - anomaly
@@ -49,6 +50,7 @@ spec:
       name: "Unexpected process arguments"
       profileDependency: 0
       severity: 3
+      severityGoverned: 6
       supportPolicy: false
       tags:
         - anomaly
@@ -73,6 +75,7 @@ spec:
       name: "Files Access Anomalies in container"
       profileDependency: 0
       severity: 1
+      severityGoverned: 5
       supportPolicy: true
       tags:
         - anomaly
@@ -97,6 +100,7 @@ spec:
       name: "Syscalls Anomalies in container"
       profileDependency: 0
       severity: 1
+      severityGoverned: 6
       supportPolicy: false
       tags:
         - anomaly
@@ -120,6 +124,7 @@ spec:
       name: "Linux Capabilities Anomalies in container"
       profileDependency: 0
       severity: 1
+      severityGoverned: 7
       supportPolicy: false
       tags:
         - anomaly
@@ -143,6 +148,7 @@ spec:
       name: "DNS Anomalies in container"
       profileDependency: 0
       severity: 5
+      severityGoverned: 7
       supportPolicy: false
       tags:
         - dns
@@ -164,6 +170,7 @@ spec:
       name: "DNS answer outside the profiled addresses"
       profileDependency: 0
       severity: 8
+      severityGoverned: 8
       supportPolicy: false
       tags:
         - "context:kubernetes"
@@ -208,6 +215,7 @@ spec:
       name: "Unexpected service account token access"
       profileDependency: 0
       severity: 5
+      severityGoverned: 8
       supportPolicy: true
       tags:
         - anomaly
@@ -298,6 +306,7 @@ spec:
       name: "Unexpected Sensitive File Access"
       profileDependency: 1
       severity: 5
+      severityGoverned: 8
       supportPolicy: false
       tags:
         - files
@@ -319,6 +328,7 @@ spec:
       name: "Unexpected Egress Network Traffic"
       profileDependency: 0
       severity: 8
+      severityGoverned: 9
       supportPolicy: false
       tags:
         - whitelisted
@@ -341,6 +351,7 @@ spec:
       name: "Unexpected Ingress Network Traffic"
       profileDependency: 0
       severity: 8
+      severityGoverned: 8
       supportPolicy: false
       tags:
         - whitelisted

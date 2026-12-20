@@ -1222,6 +1222,7 @@ all capabilities:
           name: Unexpected process launched
           profileDependency: 0
           severity: 1
+          severityGoverned: 9
           supportPolicy: false
           tags:
             - anomaly
@@ -1246,6 +1247,7 @@ all capabilities:
           name: Unexpected process arguments
           profileDependency: 0
           severity: 3
+          severityGoverned: 6
           supportPolicy: false
           tags:
             - anomaly
@@ -1270,6 +1272,7 @@ all capabilities:
           name: Files Access Anomalies in container
           profileDependency: 0
           severity: 1
+          severityGoverned: 5
           supportPolicy: true
           tags:
             - anomaly
@@ -1294,6 +1297,7 @@ all capabilities:
           name: Syscalls Anomalies in container
           profileDependency: 0
           severity: 1
+          severityGoverned: 6
           supportPolicy: false
           tags:
             - anomaly
@@ -1317,6 +1321,7 @@ all capabilities:
           name: Linux Capabilities Anomalies in container
           profileDependency: 0
           severity: 1
+          severityGoverned: 7
           supportPolicy: false
           tags:
             - anomaly
@@ -1340,6 +1345,7 @@ all capabilities:
           name: DNS Anomalies in container
           profileDependency: 0
           severity: 5
+          severityGoverned: 7
           supportPolicy: false
           tags:
             - dns
@@ -1361,6 +1367,7 @@ all capabilities:
           name: DNS answer outside the profiled addresses
           profileDependency: 0
           severity: 8
+          severityGoverned: 8
           supportPolicy: false
           tags:
             - context:kubernetes
@@ -1405,6 +1412,7 @@ all capabilities:
           name: Unexpected service account token access
           profileDependency: 0
           severity: 5
+          severityGoverned: 8
           supportPolicy: true
           tags:
             - anomaly
@@ -1494,6 +1502,7 @@ all capabilities:
           name: Unexpected Sensitive File Access
           profileDependency: 1
           severity: 5
+          severityGoverned: 8
           supportPolicy: false
           tags:
             - files
@@ -1515,6 +1524,7 @@ all capabilities:
           name: Unexpected Egress Network Traffic
           profileDependency: 0
           severity: 8
+          severityGoverned: 9
           supportPolicy: false
           tags:
             - whitelisted
@@ -1537,6 +1547,7 @@ all capabilities:
           name: Unexpected Ingress Network Traffic
           profileDependency: 0
           severity: 8
+          severityGoverned: 8
           supportPolicy: false
           tags:
             - whitelisted
@@ -13939,6 +13950,7 @@ default capabilities:
           name: Unexpected process launched
           profileDependency: 0
           severity: 1
+          severityGoverned: 9
           supportPolicy: false
           tags:
             - anomaly
@@ -13963,6 +13975,7 @@ default capabilities:
           name: Unexpected process arguments
           profileDependency: 0
           severity: 3
+          severityGoverned: 6
           supportPolicy: false
           tags:
             - anomaly
@@ -13987,6 +14000,7 @@ default capabilities:
           name: Files Access Anomalies in container
           profileDependency: 0
           severity: 1
+          severityGoverned: 5
           supportPolicy: true
           tags:
             - anomaly
@@ -14011,6 +14025,7 @@ default capabilities:
           name: Syscalls Anomalies in container
           profileDependency: 0
           severity: 1
+          severityGoverned: 6
           supportPolicy: false
           tags:
             - anomaly
@@ -14034,6 +14049,7 @@ default capabilities:
           name: Linux Capabilities Anomalies in container
           profileDependency: 0
           severity: 1
+          severityGoverned: 7
           supportPolicy: false
           tags:
             - anomaly
@@ -14057,6 +14073,7 @@ default capabilities:
           name: DNS Anomalies in container
           profileDependency: 0
           severity: 5
+          severityGoverned: 7
           supportPolicy: false
           tags:
             - dns
@@ -14078,6 +14095,7 @@ default capabilities:
           name: DNS answer outside the profiled addresses
           profileDependency: 0
           severity: 8
+          severityGoverned: 8
           supportPolicy: false
           tags:
             - context:kubernetes
@@ -14122,6 +14140,7 @@ default capabilities:
           name: Unexpected service account token access
           profileDependency: 0
           severity: 5
+          severityGoverned: 8
           supportPolicy: true
           tags:
             - anomaly
@@ -14211,6 +14230,7 @@ default capabilities:
           name: Unexpected Sensitive File Access
           profileDependency: 1
           severity: 5
+          severityGoverned: 8
           supportPolicy: false
           tags:
             - files
@@ -14232,6 +14252,7 @@ default capabilities:
           name: Unexpected Egress Network Traffic
           profileDependency: 0
           severity: 8
+          severityGoverned: 9
           supportPolicy: false
           tags:
             - whitelisted
@@ -14254,6 +14275,7 @@ default capabilities:
           name: Unexpected Ingress Network Traffic
           profileDependency: 0
           severity: 8
+          severityGoverned: 8
           supportPolicy: false
           tags:
             - whitelisted
@@ -23472,6 +23494,7 @@ multiple node agents:
           name: Unexpected process launched
           profileDependency: 0
           severity: 1
+          severityGoverned: 9
           supportPolicy: false
           tags:
             - anomaly
@@ -23496,6 +23519,7 @@ multiple node agents:
           name: Unexpected process arguments
           profileDependency: 0
           severity: 3
+          severityGoverned: 6
           supportPolicy: false
           tags:
             - anomaly
@@ -23520,6 +23544,7 @@ multiple node agents:
           name: Files Access Anomalies in container
           profileDependency: 0
           severity: 1
+          severityGoverned: 5
           supportPolicy: true
           tags:
             - anomaly
@@ -23544,6 +23569,7 @@ multiple node agents:
           name: Syscalls Anomalies in container
           profileDependency: 0
           severity: 1
+          severityGoverned: 6
           supportPolicy: false
           tags:
             - anomaly
@@ -23567,6 +23593,7 @@ multiple node agents:
           name: Linux Capabilities Anomalies in container
           profileDependency: 0
           severity: 1
+          severityGoverned: 7
           supportPolicy: false
           tags:
             - anomaly
@@ -23590,6 +23617,7 @@ multiple node agents:
           name: DNS Anomalies in container
           profileDependency: 0
           severity: 5
+          severityGoverned: 7
           supportPolicy: false
           tags:
             - dns
@@ -23611,6 +23639,7 @@ multiple node agents:
           name: DNS answer outside the profiled addresses
           profileDependency: 0
           severity: 8
+          severityGoverned: 8
           supportPolicy: false
           tags:
             - context:kubernetes
@@ -23655,6 +23684,7 @@ multiple node agents:
           name: Unexpected service account token access
           profileDependency: 0
           severity: 5
+          severityGoverned: 8
           supportPolicy: true
           tags:
             - anomaly
@@ -23744,6 +23774,7 @@ multiple node agents:
           name: Unexpected Sensitive File Access
           profileDependency: 1
           severity: 5
+          severityGoverned: 8
           supportPolicy: false
           tags:
             - files
@@ -23765,6 +23796,7 @@ multiple node agents:
           name: Unexpected Egress Network Traffic
           profileDependency: 0
           severity: 8
+          severityGoverned: 9
           supportPolicy: false
           tags:
             - whitelisted
@@ -23787,6 +23819,7 @@ multiple node agents:
           name: Unexpected Ingress Network Traffic
           profileDependency: 0
           severity: 8
+          severityGoverned: 8
           supportPolicy: false
           tags:
             - whitelisted

@@ -82,6 +82,11 @@ spec:
                       severity:
                         type: integer
                         description: "Severity level of the rule"
+                      severityGoverned:
+                        type: integer
+                        minimum: 0
+                        maximum: 10
+                        description: "Severity used instead of severity when an authored profile bound to the container governs it (0 keeps severity)"
                       supportPolicy:
                         type: boolean
                         description: "Whether the rule supports rule policy enforcement"
