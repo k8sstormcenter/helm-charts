@@ -339,8 +339,8 @@ nodeAgent:
   gomemlimitPercentage: 0.8
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-h10i-156f42e8
-    digest: sha256:e9182b27580aadca9b0430caf9b98767ee01fd167188506821d5b7efe304cd12
+    tag: v0.1.0-h10i-f693f1f8
+    digest: sha256:0e79372819a063d32de46fbe9a1046b7a3eb857ca4f8399aec70920f7f1fa966
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
