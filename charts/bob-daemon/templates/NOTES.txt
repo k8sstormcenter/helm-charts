@@ -101,6 +101,13 @@
                                               bound fragments do not cover
     bobctl unbind deployment/<name> -n <ns>   remove the binding
   Every command explains itself with --help.
+{{- if .Values.bobAutoSBoB.enabled }}
+
+  AUTO-SBOB (conservative fragmented auto-bind)
+    enabled with interval={{ .Values.bobAutoSBoB.interval }} maxDuration={{ .Values.bobAutoSBoB.maxDuration }} (rounded down to whole intervals)
+    schedule={{ .Values.bobAutoSBoB.schedule }} bindPrefix={{ .Values.bobAutoSBoB.bindPrefix }}
+    suspicious learned entries are exempted into spec.subtract and reported as SBoBSuspiciousSubtracted Warning Events
+{{- end }}
 {{- range $gates.warnings }}
 
 WARNING: {{ . }}

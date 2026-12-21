@@ -331,6 +331,27 @@ storage:
 
 # +++++++++++++++++++++++++++++ Node-agent ++++++++++++++++++++++++++++++++++++++++++++++++
 
+bobAutoSBoB:
+  enabled: false
+  interval: 3h
+  maxDuration: 24h
+  schedule: "*/15 * * * *"
+  bindPrefix: auto
+  bobctlPath: /usr/bin/bobctl
+  excludeNamespaces:
+    - kube-system
+    - local-path-storage
+    - honey
+    - clickhouse
+    - pl
+    - px-operator
+  includeNamespaces: []
+  image:
+    repository: ""
+    tag: ""
+    digest: ""
+    pullPolicy: IfNotPresent
+
 nodeAgent:
   name: bob-daemon
   # GOMEMLIMIT as a fraction of resources.limits.memory. 0.8 = 80%.
@@ -409,6 +430,7 @@ nodeAgent:
         enabled: false
         crossNamespace: false
       scope: network
+      conservative: false
     # Host sensor configuration
     hostSensor:
       enabled: true

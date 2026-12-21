@@ -1,0 +1,121 @@
+{{- if .Values.bobAutoSBoB.enabled }}
+{{- $bobNs := .Values.namespace | default "honey" }}
+{{- $repo := .Values.bobAutoSBoB.image.repository | default .Values.nodeAgent.image.repository }}
+{{- $tag := .Values.bobAutoSBoB.image.tag | default .Values.nodeAgent.image.tag }}
+{{- $digest := .Values.bobAutoSBoB.image.digest | default "" }}
+{{- if and (not .Values.bobAutoSBoB.image.repository) (not .Values.bobAutoSBoB.image.tag) }}
+{{- $digest = .Values.nodeAgent.image.digest | default "" }}
+{{- end }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: bob-auto-sbob
+  namespace: {{ $bobNs }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: bob-auto-sbob-reader
+rules:
+  - apiGroups: ["profiles.sbob"]
+    resources: ["runtimeprofiles"]
+    verbs: ["get", "list", "create", "update", "patch"]
+  - apiGroups: ["profiles.sbob"]
+    resources: ["collapseconfigurations"]
+    verbs: ["get", "list"]
+  - apiGroups: ["spdx.softwarecomposition.kubescape.io"]
+    resources: ["containerprofiles"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods", "namespaces", "services", "nodes"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  - apiGroups: ["events.k8s.io"]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets", "daemonsets"]
+    verbs: ["get", "list", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["get", "list"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["networkpolicies"]
+    verbs: ["list"]
+  - apiGroups: ["authorization.k8s.io"]
+    resources: ["subjectaccessreviews"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: bob-auto-sbob-reader
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: bob-auto-sbob-reader
+subjects:
+  - kind: ServiceAccount
+    name: bob-auto-sbob
+    namespace: {{ $bobNs }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: bob-auto-sbob
+  namespace: {{ $bobNs }}
+spec:
+  schedule: {{ .Values.bobAutoSBoB.schedule | quote }}
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: bob-auto-sbob
+          restartPolicy: OnFailure
+          {{- if .Values.imagePullSecrets }}
+          imagePullSecrets:
+          {{- if kindIs "string" .Values.imagePullSecrets }}
+            - name: {{ .Values.imagePullSecrets }}
+          {{- else }}
+            {{- toYaml .Values.imagePullSecrets | nindent 12 }}
+          {{- end }}
+          {{- end }}
+          containers:
+            - name: bob-auto-sbob
+              image: {{ if $digest }}{{ $repo }}:{{ $tag }}@{{ $digest }}{{ else }}{{ $repo }}:{{ $tag }}{{ end }}
+              imagePullPolicy: {{ .Values.bobAutoSBoB.image.pullPolicy | default .Values.nodeAgent.image.pullPolicy | default "IfNotPresent" }}
+              command: ["/usr/bin/bob-auto-sbob"]
+              env:
+                - name: INTERVAL
+                  value: {{ .Values.bobAutoSBoB.interval | default "3h" | quote }}
+                - name: MAX_DURATION
+                  value: {{ .Values.bobAutoSBoB.maxDuration | default "24h" | quote }}
+                - name: EXCLUDE_NAMESPACES
+                  value: {{ join "," .Values.bobAutoSBoB.excludeNamespaces | quote }}
+                - name: INCLUDE_NAMESPACES
+                  value: {{ join "," .Values.bobAutoSBoB.includeNamespaces | quote }}
+                - name: BOBCTL_PATH
+                  value: {{ .Values.bobAutoSBoB.bobctlPath | default "/usr/bin/bobctl" | quote }}
+                - name: BIND_PREFIX
+                  value: {{ .Values.bobAutoSBoB.bindPrefix | default "auto" | quote }}
+                - name: RUN_ONCE
+                  value: "true"
+                - name: HOME
+                  value: "/tmp"
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                runAsNonRoot: true
+                runAsUser: 65532
+                capabilities:
+                  drop: ["ALL"]
+              volumeMounts:
+                - name: tmp
+                  mountPath: /tmp
+          volumes:
+            - name: tmp
+              emptyDir: {}
+{{- end }}
