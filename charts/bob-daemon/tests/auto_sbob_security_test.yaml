@@ -59,3 +59,42 @@ tests:
             apiGroups: [""]
             resources: ["pods", "namespaces", "services", "nodes"]
             verbs: ["get", "list"]
+
+  - it: scopes write and patch RBAC to per-namespace Roles when includeNamespaces is set
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      bobAutoSBoB:
+        enabled: true
+        includeNamespaces:
+          - demo
+    documentIndex: 1
+    asserts:
+      - isKind:
+          of: ClusterRole
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["apps"]
+            resources: ["deployments", "statefulsets", "daemonsets"]
+            verbs: ["get", "list"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["profiles.sbob"]
+            resources: ["runtimeprofiles"]
+            verbs: ["get", "list"]
+
+  - it: creates Role and RoleBinding for each included namespace
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      bobAutoSBoB:
+        enabled: true
+        includeNamespaces:
+          - demo
+    documentSelector:
+      path: kind
+      value: Role
+    asserts:
+      - equal:
+          path: metadata.namespace
+          value: demo

@@ -17,9 +17,15 @@ kind: ClusterRole
 metadata:
   name: bob-auto-sbob-reader
 rules:
+  {{- if not .Values.bobAutoSBoB.includeNamespaces }}
   - apiGroups: ["profiles.sbob"]
     resources: ["runtimeprofiles"]
     verbs: ["get", "list", "create", "update", "patch"]
+  {{- else }}
+  - apiGroups: ["profiles.sbob"]
+    resources: ["runtimeprofiles"]
+    verbs: ["get", "list"]
+  {{- end }}
   - apiGroups: ["profiles.sbob"]
     resources: ["collapseconfigurations"]
     verbs: ["get", "list"]
@@ -35,9 +41,15 @@ rules:
   - apiGroups: ["events.k8s.io"]
     resources: ["events"]
     verbs: ["create", "patch"]
+  {{- if not .Values.bobAutoSBoB.includeNamespaces }}
   - apiGroups: ["apps"]
     resources: ["deployments", "statefulsets", "daemonsets"]
     verbs: ["get", "list", "patch"]
+  {{- else }}
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets", "daemonsets"]
+    verbs: ["get", "list"]
+  {{- end }}
   - apiGroups: ["apps"]
     resources: ["replicasets"]
     verbs: ["get", "list"]
@@ -48,6 +60,35 @@ rules:
     resources: ["subjectaccessreviews"]
     verbs: ["create"]
 ---
+{{- range .Values.bobAutoSBoB.includeNamespaces }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: bob-auto-sbob-writer
+  namespace: {{ . }}
+rules:
+  - apiGroups: ["profiles.sbob"]
+    resources: ["runtimeprofiles"]
+    verbs: ["get", "list", "create", "update", "patch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "statefulsets", "daemonsets"]
+    verbs: ["get", "list", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: bob-auto-sbob-writer
+  namespace: {{ . }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: bob-auto-sbob-writer
+subjects:
+  - kind: ServiceAccount
+    name: bob-auto-sbob
+    namespace: {{ $bobNs }}
+---
+{{- end }}
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
