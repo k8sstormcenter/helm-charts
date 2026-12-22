@@ -150,7 +150,7 @@ spec:
                 - name: BOBCTL_PATH
                   value: {{ .Values.bobAutoSBoB.bobctlPath | default "/usr/bin/bobctl" | quote }}
                 - name: BIND_PREFIX
-                  value: {{ .Values.bobAutoSBoB.bindPrefix | default "auto" | quote }}
+                  value: {{ .Values.bobAutoSBoB.bindPrefix | quote }}
                 - name: RUN_ONCE
                   value: "true"
                 - name: HOME

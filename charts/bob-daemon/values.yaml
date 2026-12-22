@@ -336,7 +336,7 @@ bobAutoSBoB:
   interval: 3h
   maxDuration: 24h
   schedule: "*/15 * * * *"
-  bindPrefix: auto
+  bindPrefix: ""
   bobctlPath: /usr/bin/bobctl
   excludeNamespaces:
     - kube-system
