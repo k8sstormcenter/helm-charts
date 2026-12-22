@@ -1,0 +1,61 @@
+suite: bob-auto-sbob secure-by-default tests
+templates:
+  - templates/node-agent/auto-sbob.yaml
+  - templates/node-agent/configmap.yaml
+tests:
+  - it: renders no auto-sbob objects when disabled by default
+    template: templates/node-agent/auto-sbob.yaml
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: defaults suggester.conservative to false
+    template: templates/node-agent/configmap.yaml
+    asserts:
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"conservative":false'
+
+  - it: enforces hardened container securityContext and Forbid concurrency when enabled
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      bobAutoSBoB:
+        enabled: true
+    documentIndex: 3
+    asserts:
+      - isKind:
+          of: CronJob
+      - equal:
+          path: spec.concurrencyPolicy
+          value: Forbid
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].securityContext.runAsNonRoot
+          value: true
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].securityContext.runAsUser
+          value: 65532
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem
+          value: true
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].securityContext.allowPrivilegeEscalation
+          value: false
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].securityContext.capabilities.drop
+          content: ALL
+
+  - it: grants read-only verbs on core pods, namespaces, services, and nodes
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      bobAutoSBoB:
+        enabled: true
+    documentIndex: 1
+    asserts:
+      - isKind:
+          of: ClusterRole
+      - contains:
+          path: rules
+          content:
+            apiGroups: [""]
+            resources: ["pods", "namespaces", "services", "nodes"]
+            verbs: ["get", "list"]
