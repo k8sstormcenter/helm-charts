@@ -337,6 +337,9 @@ bobAutoSBoB:
   maxDuration: 24h
   schedule: "*/15 * * * *"
   bindPrefix: ""
+  hostProfiles: false
+  hostClass: ""
+  maxOverlays: 3
   bobctlPath: /usr/bin/bobctl
   excludeNamespaces:
     - kube-system

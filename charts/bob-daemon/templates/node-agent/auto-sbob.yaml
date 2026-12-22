@@ -20,7 +20,7 @@ rules:
   {{- if not .Values.bobAutoSBoB.includeNamespaces }}
   - apiGroups: ["profiles.sbob"]
     resources: ["runtimeprofiles"]
-    verbs: ["get", "list", "create", "update", "patch"]
+    verbs: ["get", "list", "create", "update", "patch", "delete"]
   {{- else }}
   - apiGroups: ["profiles.sbob"]
     resources: ["runtimeprofiles"]
@@ -33,8 +33,17 @@ rules:
     resources: ["containerprofiles"]
     verbs: ["get", "list"]
   - apiGroups: [""]
-    resources: ["pods", "namespaces", "services", "nodes"]
+    resources: ["pods", "namespaces", "services"]
     verbs: ["get", "list"]
+  {{- if .Values.bobAutoSBoB.hostProfiles }}
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list", "patch"]
+  {{- else }}
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list"]
+  {{- end }}
   - apiGroups: [""]
     resources: ["events"]
     verbs: ["create", "patch"]
@@ -69,7 +78,7 @@ metadata:
 rules:
   - apiGroups: ["profiles.sbob"]
     resources: ["runtimeprofiles"]
-    verbs: ["get", "list", "create", "update", "patch"]
+    verbs: ["get", "list", "create", "update", "patch", "delete"]
   - apiGroups: ["apps"]
     resources: ["deployments", "statefulsets", "daemonsets"]
     verbs: ["get", "list", "patch"]
@@ -83,6 +92,32 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
   name: bob-auto-sbob-writer
+subjects:
+  - kind: ServiceAccount
+    name: bob-auto-sbob
+    namespace: {{ $bobNs }}
+---
+{{- end }}
+{{- if and .Values.bobAutoSBoB.hostProfiles .Values.bobAutoSBoB.includeNamespaces (not (has $bobNs .Values.bobAutoSBoB.includeNamespaces)) }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: bob-auto-sbob-host-writer
+  namespace: {{ $bobNs | quote }}
+rules:
+  - apiGroups: ["profiles.sbob"]
+    resources: ["runtimeprofiles"]
+    verbs: ["get", "list", "create", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: bob-auto-sbob-host-writer
+  namespace: {{ $bobNs | quote }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: bob-auto-sbob-host-writer
 subjects:
   - kind: ServiceAccount
     name: bob-auto-sbob
@@ -151,6 +186,14 @@ spec:
                   value: {{ .Values.bobAutoSBoB.bobctlPath | default "/usr/bin/bobctl" | quote }}
                 - name: BIND_PREFIX
                   value: {{ .Values.bobAutoSBoB.bindPrefix | quote }}
+                - name: AUTO_SBOB_HOST_PROFILES
+                  value: {{ .Values.bobAutoSBoB.hostProfiles | default false | quote }}
+                - name: AUTO_SBOB_AGENT_NAMESPACE
+                  value: {{ $bobNs | quote }}
+                - name: AUTO_SBOB_HOST_CLASS
+                  value: {{ .Values.bobAutoSBoB.hostClass | default "" | quote }}
+                - name: AUTO_SBOB_MAX_OVERLAYS
+                  value: {{ .Values.bobAutoSBoB.maxOverlays | default 3 | quote }}
                 - name: RUN_ONCE
                   value: "true"
                 - name: HOME

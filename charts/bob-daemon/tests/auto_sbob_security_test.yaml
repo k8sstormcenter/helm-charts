@@ -57,7 +57,13 @@ tests:
           path: rules
           content:
             apiGroups: [""]
-            resources: ["pods", "namespaces", "services", "nodes"]
+            resources: ["pods", "namespaces", "services"]
+            verbs: ["get", "list"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: [""]
+            resources: ["nodes"]
             verbs: ["get", "list"]
 
   - it: scopes write and patch RBAC to per-namespace Roles when includeNamespaces is set
@@ -142,3 +148,28 @@ tests:
           pattern: 'custom-bob'
       - isNotNull:
           path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.memory
+
+  - it: grants nodes patch and agent-namespace writer Role only when hostProfiles is enabled
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      namespace: honey
+      bobAutoSBoB:
+        enabled: true
+        hostProfiles: true
+        includeNamespaces:
+          - demo
+    asserts:
+      - contains:
+          path: rules
+          content:
+            apiGroups: [""]
+            resources: ["nodes"]
+            verbs: ["get", "list", "patch"]
+        documentIndex: 1
+      - isKind:
+          of: Role
+        documentIndex: 4
+      - equal:
+          path: metadata.namespace
+          value: honey
+        documentIndex: 4
