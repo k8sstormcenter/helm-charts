@@ -92,7 +92,7 @@ capabilities:
   runtimeDetection: disable
   admissionController: enable
   httpDetection: enable
-  hostProfileService: disable
+  hostProfileService: enable
   seccompProfileService: enable
   # Storage backend for SeccompProfile resources: "crd" (Kubernetes CRD) or "storage" (aggregated API)
   seccompProfileBackend: crd
@@ -332,12 +332,12 @@ storage:
 # +++++++++++++++++++++++++++++ Node-agent ++++++++++++++++++++++++++++++++++++++++++++++++
 
 bobAutoSBoB:
-  enabled: false
+  enabled: true
   interval: 3h
   maxDuration: 24h
   schedule: "*/15 * * * *"
   bindPrefix: ""
-  hostProfiles: false
+  hostProfiles: true
   hostClass: ""
   maxOverlays: 3
   bobctlPath: /usr/bin/bobctl
@@ -350,9 +350,9 @@ bobAutoSBoB:
     - px-operator
   includeNamespaces: []
   image:
-    repository: ""
-    tag: ""
-    digest: ""
+    repository: docker.io/entlein/duckling
+    tag: v0.1.0-lts288-auto-rc6
+    digest: sha256:4b4f14b85e6ea781c41629e1df3cf710c98063dd7dea942d16efc5a411043acd
     pullPolicy: IfNotPresent
 
 nodeAgent:
@@ -363,8 +363,8 @@ nodeAgent:
   gomemlimitPercentage: 0.8
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-lts287-be4a5cbe
-    digest: sha256:d6ccf5b9c9452441f29844b702f391a674e8bfd9540a50b4dd9dc698734cbe10
+    tag: v0.1.0-lts288-auto-rc6
+    digest: sha256:4b4f14b85e6ea781c41629e1df3cf710c98063dd7dea942d16efc5a411043acd
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
