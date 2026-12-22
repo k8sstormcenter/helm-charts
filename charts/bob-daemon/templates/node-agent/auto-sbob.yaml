@@ -65,7 +65,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   name: bob-auto-sbob-writer
-  namespace: {{ . }}
+  namespace: {{ . | quote }}
 rules:
   - apiGroups: ["profiles.sbob"]
     resources: ["runtimeprofiles"]
@@ -78,7 +78,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
   name: bob-auto-sbob-writer
-  namespace: {{ . }}
+  namespace: {{ . | quote }}
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
@@ -112,6 +112,7 @@ spec:
   concurrencyPolicy: Forbid
   jobTemplate:
     spec:
+      activeDeadlineSeconds: {{ .Values.bobAutoSBoB.activeDeadlineSeconds | default 600 }}
       template:
         spec:
           serviceAccountName: bob-auto-sbob
@@ -119,14 +120,20 @@ spec:
           {{- if .Values.imagePullSecrets }}
           imagePullSecrets:
           {{- if kindIs "string" .Values.imagePullSecrets }}
-            - name: {{ .Values.imagePullSecrets }}
+            - name: {{ .Values.imagePullSecrets | quote }}
           {{- else }}
-            {{- toYaml .Values.imagePullSecrets | nindent 12 }}
+          {{- range .Values.imagePullSecrets }}
+          {{- if kindIs "map" . }}
+            - name: {{ .name | quote }}
+          {{- else }}
+            - name: {{ . | quote }}
+          {{- end }}
+          {{- end }}
           {{- end }}
           {{- end }}
           containers:
             - name: bob-auto-sbob
-              image: {{ if $digest }}{{ $repo }}:{{ $tag }}@{{ $digest }}{{ else }}{{ $repo }}:{{ $tag }}{{ end }}
+              image: {{ if and $digest $tag }}{{ $repo }}:{{ $tag }}@{{ $digest }}{{ else if $digest }}{{ $repo }}@{{ $digest }}{{ else }}{{ $repo }}:{{ $tag }}{{ end }}
               imagePullPolicy: {{ .Values.bobAutoSBoB.image.pullPolicy | default .Values.nodeAgent.image.pullPolicy | default "IfNotPresent" }}
               command: ["/usr/bin/bob-auto-sbob"]
               env:
@@ -135,9 +142,11 @@ spec:
                 - name: MAX_DURATION
                   value: {{ .Values.bobAutoSBoB.maxDuration | default "24h" | quote }}
                 - name: EXCLUDE_NAMESPACES
-                  value: {{ join "," .Values.bobAutoSBoB.excludeNamespaces | quote }}
+                  value: {{ join "," (uniq (append (default (list) .Values.bobAutoSBoB.excludeNamespaces) $bobNs)) | quote }}
                 - name: INCLUDE_NAMESPACES
                   value: {{ join "," .Values.bobAutoSBoB.includeNamespaces | quote }}
+                - name: POD_NAMESPACE
+                  value: {{ $bobNs | quote }}
                 - name: BOBCTL_PATH
                   value: {{ .Values.bobAutoSBoB.bobctlPath | default "/usr/bin/bobctl" | quote }}
                 - name: BIND_PREFIX
@@ -146,11 +155,15 @@ spec:
                   value: "true"
                 - name: HOME
                   value: "/tmp"
+              resources:
+                {{- toYaml (.Values.bobAutoSBoB.resources | default (dict "requests" (dict "cpu" "50m" "memory" "64Mi") "limits" (dict "cpu" "500m" "memory" "256Mi"))) | nindent 16 }}
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
                 runAsNonRoot: true
                 runAsUser: 65532
+                seccompProfile:
+                  type: RuntimeDefault
                 capabilities:
                   drop: ["ALL"]
               volumeMounts:

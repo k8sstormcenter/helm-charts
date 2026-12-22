@@ -98,3 +98,47 @@ tests:
       - equal:
           path: metadata.namespace
           value: demo
+
+  - it: hardens CronJob with activeDeadlineSeconds, seccomp, resources, pullSecrets objects, and excludes bob namespace
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      namespace: custom-bob
+      imagePullSecrets:
+        - my-reg-secret
+      nodeAgent:
+        image:
+          tag: ""
+      bobAutoSBoB:
+        enabled: true
+        includeNamespaces:
+          - demo
+        image:
+          repository: docker.io/entlein/duckling
+          tag: ""
+          digest: sha256:abcdef
+    documentSelector:
+      path: kind
+      value: CronJob
+    asserts:
+      - equal:
+          path: spec.jobTemplate.spec.activeDeadlineSeconds
+          value: 600
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.imagePullSecrets[0].name
+          value: my-reg-secret
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].image
+          value: docker.io/entlein/duckling@sha256:abcdef
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].securityContext.seccompProfile.type
+          value: RuntimeDefault
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: POD_NAMESPACE
+            value: custom-bob
+      - matchRegex:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[2].value
+          pattern: 'custom-bob'
+      - isNotNull:
+          path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.memory
