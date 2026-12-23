@@ -286,8 +286,8 @@ storage:
 
   image:
     repository: docker.io/entlein/duckling
-    tag: m3-c4521b35-lts287
-    digest: sha256:6db0b48345e52055186c59a6ae7a73f96d9b5e0e13d090798462e5556c64b3e1
+    tag: m3-fa151f35-lts291
+    digest: sha256:7ebbd465b4d3c2fe923ad0db8da2c4780944589e2ab284f858b018123854c226
     pullPolicy: IfNotPresent
 
   nodeSelector:
