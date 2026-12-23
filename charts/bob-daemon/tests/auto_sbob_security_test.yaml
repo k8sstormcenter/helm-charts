@@ -57,7 +57,19 @@ tests:
           path: rules
           content:
             apiGroups: [""]
-            resources: ["pods", "namespaces", "services"]
+            resources: ["namespaces", "services"]
+            verbs: ["get", "list"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: [""]
+            resources: ["pods"]
+            verbs: ["get", "list", "patch"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["apps"]
+            resources: ["deployments", "statefulsets", "daemonsets"]
             verbs: ["get", "list"]
       - contains:
           path: rules
@@ -86,6 +98,12 @@ tests:
       - contains:
           path: rules
           content:
+            apiGroups: [""]
+            resources: ["pods"]
+            verbs: ["get", "list"]
+      - contains:
+          path: rules
+          content:
             apiGroups: ["profiles.sbob"]
             resources: ["runtimeprofiles"]
             verbs: ["get", "list"]
@@ -104,6 +122,18 @@ tests:
       - equal:
           path: metadata.namespace
           value: demo
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["apps"]
+            resources: ["deployments", "statefulsets", "daemonsets"]
+            verbs: ["get", "list"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: [""]
+            resources: ["pods"]
+            verbs: ["get", "list", "patch"]
 
   - it: hardens CronJob with activeDeadlineSeconds, seccomp, resources, pullSecrets objects, and excludes bob namespace
     template: templates/node-agent/auto-sbob.yaml
