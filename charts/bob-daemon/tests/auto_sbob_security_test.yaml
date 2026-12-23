@@ -178,13 +178,13 @@ tests:
           pattern: 'custom-bob'
       - equal:
           path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.memory
-          value: 1Gi
+          value: 512Mi
       - equal:
           path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.cpu
-          value: 1000m
+          value: 500m
       - equal:
           path: spec.jobTemplate.spec.template.spec.containers[0].resources.requests.memory
-          value: 128Mi
+          value: 64Mi
 
   - it: grants nodes patch and agent-namespace writer Role only when hostProfiles is enabled
     template: templates/node-agent/auto-sbob.yaml
