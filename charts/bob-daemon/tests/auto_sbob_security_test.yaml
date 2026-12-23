@@ -176,8 +176,15 @@ tests:
       - matchRegex:
           path: spec.jobTemplate.spec.template.spec.containers[0].env[2].value
           pattern: 'custom-bob'
-      - isNotNull:
+      - equal:
           path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.memory
+          value: 1Gi
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.cpu
+          value: 1000m
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].resources.requests.memory
+          value: 128Mi
 
   - it: grants nodes patch and agent-namespace writer Role only when hostProfiles is enabled
     template: templates/node-agent/auto-sbob.yaml

@@ -349,6 +349,13 @@ bobAutoSBoB:
     - pl
     - px-operator
   includeNamespaces: []
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
   image:
     repository: ""
     tag: ""
