@@ -358,8 +358,8 @@ bobAutoSBoB:
       memory: 512Mi
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-lts291-440ef9db
-    digest: sha256:719a202dab90fb0856b6294d8d862fe871a0cd96cd6dc9fe7abe8404e1e52718
+    tag: v0.1.0-lts291-277e31d9
+    digest: sha256:7fb76be71b4cba05d55d9d5cd16d1639076d3d4c9bd4e062c268780b8d8d00ce
     pullPolicy: IfNotPresent
 
 nodeAgent:
@@ -370,8 +370,8 @@ nodeAgent:
   gomemlimitPercentage: 0.8
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-lts291-440ef9db
-    digest: sha256:719a202dab90fb0856b6294d8d862fe871a0cd96cd6dc9fe7abe8404e1e52718
+    tag: v0.1.0-lts291-277e31d9
+    digest: sha256:7fb76be71b4cba05d55d9d5cd16d1639076d3d4c9bd4e062c268780b8d8d00ce
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
