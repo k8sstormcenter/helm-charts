@@ -12,7 +12,7 @@ data:
   config.json: |
     {
       "cleanupInterval": "{{ .Values.storage.cleanupInterval }}",
-      "maxSniffingTimePerContainer": "{{ .Values.nodeAgent.config.maxLearningPeriod }}",
+      "maxSniffingTimePerContainer": "{{ default .Values.nodeAgent.config.maxLearningPeriod .Values.storage.maxSniffingTimePerContainer }}",
       {{- if .Values.storage.disableVirtualCRDs }}
       "disableVirtualCRDs": true,
       {{- else }}

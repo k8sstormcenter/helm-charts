@@ -5,11 +5,16 @@ kind: PersistentVolumeClaim
 metadata:
   name: {{ .Values.storage.name }}
   namespace: {{ .Values.namespace }}
+  {{- if or .Values.additionalAnnotations .Values.persistence.keepOnUninstall .Values.persistence.annotations }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
     {{- if .Values.persistence.keepOnUninstall }}
     helm.sh/resource-policy: keep
     {{- end }}
+    {{- range $k, $v := .Values.persistence.annotations }}
+    {{ $k }}: {{ $v | toString | quote }}
+    {{- end }}
+  {{- end }}
   labels:
     {{- include "bob-daemon.labels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" .Values.storage.name "tier" .Values.global.namespaceTier) | nindent 4 }}
 spec:
