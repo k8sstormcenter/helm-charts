@@ -1761,6 +1761,8 @@ all capabilities:
             - signature
             - malicious
             - portability:degraded
+            - context:kubernetes
+            - context:host
         - description: Detecting exec calls of binaries that are not included in the base image
           enabled: true
           expressions:
@@ -1809,6 +1811,8 @@ all capabilities:
             - module
             - load
             - portability:native
+            - context:kubernetes
+            - context:host
         - description: Detecting ssh connection to disallowed port
           enabled: false
           expressions:
@@ -1874,6 +1878,8 @@ all capabilities:
             - execution
             - malicious
             - portability:degraded
+            - context:kubernetes
+            - context:host
         - description: Detecting Unshare System Call usage, which can be used to escape container.
           enabled: true
           expressions:
@@ -1897,6 +1903,8 @@ all capabilities:
             - anomaly
             - applicationprofile
             - portability:generated
+            - context:kubernetes
+            - context:host
         - description: Detecting XMR Crypto Miners by randomx algorithm usage.
           enabled: true
           expressions:
@@ -1918,6 +1926,8 @@ all capabilities:
             - miners
             - malicious
             - portability:not-applicable
+            - context:kubernetes
+            - context:host
         - description: Detecting Crypto miners communication by domain
           enabled: true
           expressions:
@@ -1941,6 +1951,8 @@ all capabilities:
             - malicious
             - dns
             - portability:native
+            - context:kubernetes
+            - context:host
         - description: Detecting Crypto Miners by suspicious port usage.
           enabled: true
           expressions:
@@ -2049,6 +2061,8 @@ all capabilities:
             - process
             - malicious
             - portability:not-applicable
+            - context:kubernetes
+            - context:host
         - description: Detects io_uring operations that were not recorded during the initial observation period, indicating potential unauthorized activity.
           enabled: true
           expressions:
@@ -15046,6 +15060,8 @@ default capabilities:
             - signature
             - malicious
             - portability:degraded
+            - context:kubernetes
+            - context:host
         - description: Detecting exec calls of binaries that are not included in the base image
           enabled: true
           expressions:
@@ -15094,6 +15110,8 @@ default capabilities:
             - module
             - load
             - portability:native
+            - context:kubernetes
+            - context:host
         - description: Detecting ssh connection to disallowed port
           enabled: false
           expressions:
@@ -15159,6 +15177,8 @@ default capabilities:
             - execution
             - malicious
             - portability:degraded
+            - context:kubernetes
+            - context:host
         - description: Detecting Unshare System Call usage, which can be used to escape container.
           enabled: true
           expressions:
@@ -15182,6 +15202,8 @@ default capabilities:
             - anomaly
             - applicationprofile
             - portability:generated
+            - context:kubernetes
+            - context:host
         - description: Detecting XMR Crypto Miners by randomx algorithm usage.
           enabled: true
           expressions:
@@ -15203,6 +15225,8 @@ default capabilities:
             - miners
             - malicious
             - portability:not-applicable
+            - context:kubernetes
+            - context:host
         - description: Detecting Crypto miners communication by domain
           enabled: true
           expressions:
@@ -15226,6 +15250,8 @@ default capabilities:
             - malicious
             - dns
             - portability:native
+            - context:kubernetes
+            - context:host
         - description: Detecting Crypto Miners by suspicious port usage.
           enabled: true
           expressions:
@@ -15334,6 +15360,8 @@ default capabilities:
             - process
             - malicious
             - portability:not-applicable
+            - context:kubernetes
+            - context:host
         - description: Detects io_uring operations that were not recorded during the initial observation period, indicating potential unauthorized activity.
           enabled: true
           expressions:
@@ -25162,6 +25190,8 @@ multiple node agents:
             - signature
             - malicious
             - portability:degraded
+            - context:kubernetes
+            - context:host
         - description: Detecting exec calls of binaries that are not included in the base image
           enabled: true
           expressions:
@@ -25210,6 +25240,8 @@ multiple node agents:
             - module
             - load
             - portability:native
+            - context:kubernetes
+            - context:host
         - description: Detecting ssh connection to disallowed port
           enabled: false
           expressions:
@@ -25275,6 +25307,8 @@ multiple node agents:
             - execution
             - malicious
             - portability:degraded
+            - context:kubernetes
+            - context:host
         - description: Detecting Unshare System Call usage, which can be used to escape container.
           enabled: true
           expressions:
@@ -25298,6 +25332,8 @@ multiple node agents:
             - anomaly
             - applicationprofile
             - portability:generated
+            - context:kubernetes
+            - context:host
         - description: Detecting XMR Crypto Miners by randomx algorithm usage.
           enabled: true
           expressions:
@@ -25319,6 +25355,8 @@ multiple node agents:
             - miners
             - malicious
             - portability:not-applicable
+            - context:kubernetes
+            - context:host
         - description: Detecting Crypto miners communication by domain
           enabled: true
           expressions:
@@ -25342,6 +25380,8 @@ multiple node agents:
             - malicious
             - dns
             - portability:native
+            - context:kubernetes
+            - context:host
         - description: Detecting Crypto Miners by suspicious port usage.
           enabled: true
           expressions:
@@ -25450,6 +25490,8 @@ multiple node agents:
             - process
             - malicious
             - portability:not-applicable
+            - context:kubernetes
+            - context:host
         - description: Detects io_uring operations that were not recorded during the initial observation period, indicating potential unauthorized activity.
           enabled: true
           expressions:
