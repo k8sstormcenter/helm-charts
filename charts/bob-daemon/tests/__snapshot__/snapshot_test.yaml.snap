@@ -1180,7 +1180,6 @@ all capabilities:
         - ruleName: Unexpected Sensitive File Access
         - ruleName: Hard link created over sensitive file
         - ruleName: Exec to pod
-        - ruleName: Port forward
         - ruleName: Unexpected Egress Network Traffic
         - ruleName: Unexpected Ingress Network Traffic
         - ruleName: Malicious Ptrace Usage
@@ -13897,7 +13896,6 @@ default capabilities:
         - ruleName: Unexpected Sensitive File Access
         - ruleName: Hard link created over sensitive file
         - ruleName: Exec to pod
-        - ruleName: Port forward
         - ruleName: Unexpected Egress Network Traffic
         - ruleName: Unexpected Ingress Network Traffic
         - ruleName: Malicious Ptrace Usage
@@ -23430,7 +23428,6 @@ multiple node agents:
         - ruleName: Unexpected Sensitive File Access
         - ruleName: Hard link created over sensitive file
         - ruleName: Exec to pod
-        - ruleName: Port forward
         - ruleName: Unexpected Egress Network Traffic
         - ruleName: Unexpected Ingress Network Traffic
         - ruleName: Malicious Ptrace Usage
