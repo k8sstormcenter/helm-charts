@@ -198,6 +198,9 @@ spec:
                   value: "true"
                 - name: HOME
                   value: "/tmp"
+                {{- with .Values.bobAutoSBoB.extraEnv }}
+                {{- toYaml . | nindent 16 }}
+                {{- end }}
               resources:
                 {{- toYaml (.Values.bobAutoSBoB.resources | default (dict "requests" (dict "cpu" "50m" "memory" "64Mi") "limits" (dict "cpu" "500m" "memory" "256Mi"))) | nindent 16 }}
               securityContext:
@@ -212,7 +215,13 @@ spec:
               volumeMounts:
                 - name: tmp
                   mountPath: /tmp
+                {{- with .Values.bobAutoSBoB.extraVolumeMounts }}
+                {{- toYaml . | nindent 16 }}
+                {{- end }}
           volumes:
             - name: tmp
               emptyDir: {}
+            {{- with .Values.bobAutoSBoB.extraVolumes }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
 {{- end }}

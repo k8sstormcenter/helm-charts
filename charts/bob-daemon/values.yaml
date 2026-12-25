@@ -354,6 +354,9 @@ bobAutoSBoB:
     tag: ""
     digest: ""
     pullPolicy: IfNotPresent
+  extraEnv: []
+  extraVolumeMounts: []
+  extraVolumes: []
 
 nodeAgent:
   name: bob-daemon
@@ -472,14 +475,18 @@ nodeAgent:
 
   volumeMounts:
     - mountPath: /host
+      mountPropagation: HostToContainer
       name: host
       readOnly: true
     - mountPath: /var/lib/kubelet
+      mountPropagation: HostToContainer
       name: kubeletdir
     - mountPath: /run
+      mountPropagation: HostToContainer
       name: run
       # readOnly: false # Must be writable for the node-agent to open container runtime socket for writing
     - mountPath: /var
+      mountPropagation: HostToContainer
       name: var
       readOnly: true
     - mountPath: /lib/modules
@@ -627,6 +634,7 @@ nodeAgent:
       - mountPath: /sbom-comm
         name: sbom-comm
       - mountPath: /host
+        mountPropagation: HostToContainer
         name: host
         readOnly: true
       # Syft's Java cataloger needs writable temp space to process JAR archives
