@@ -286,8 +286,8 @@ storage:
 
   image:
     repository: docker.io/entlein/duckling
-    tag: m3-bcef8eb9-lts291
-    digest: sha256:359cc0a59e027cc6332778f2cbd293dac6574dde9255af88e306d108339e52b6
+    tag: m3-d8d78e16-lts292-garble
+    digest: sha256:03d759c8eae86378b7716db2fcc1f9b4344ca8778bbc4d5d6b1894b07703a174
     pullPolicy: IfNotPresent
 
   nodeSelector:
@@ -358,8 +358,8 @@ bobAutoSBoB:
       memory: 512Mi
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-lts291-eeb5004a
-    digest: sha256:96abf293d2824fb4b051ed18eb042b8605c85b264a81a22838f30071f3a1d0fe
+    tag: v0.1.0-lts292-dff88fb8-garble
+    digest: sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
     pullPolicy: IfNotPresent
   extraEnv: []
   extraVolumeMounts: []
@@ -373,8 +373,8 @@ nodeAgent:
   gomemlimitPercentage: 0.8
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-lts291-eeb5004a
-    digest: sha256:96abf293d2824fb4b051ed18eb042b8605c85b264a81a22838f30071f3a1d0fe
+    tag: v0.1.0-lts292-dff88fb8-garble
+    digest: sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
