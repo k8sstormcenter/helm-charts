@@ -160,3 +160,14 @@ Usage:
 {{- $bytes := include "bob-daemon.convertMemToBytes" .memory | mulf $percentage -}}
 {{- printf "%dMiB" (divf $bytes 0x1p20 | floor | int64) -}}
 {{- end }}
+
+{{- define "bob-daemon.hostRuleTags" -}}
+{{- if has .id .hostRules -}}
+{{- if not .hasK8s -}}
+{{- printf "\n        - \"context:kubernetes\"" -}}
+{{- end -}}
+{{- if not .hasHost -}}
+{{- printf "\n        - \"context:host\"" -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}

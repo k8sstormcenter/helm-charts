@@ -1,0 +1,99 @@
+suite: alertCRD hostRules
+templates:
+  - node-agent/default-rules.yaml
+tests:
+  - it: keeps default rules unchanged when hostRules is empty
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules: []
+    asserts:
+      - hasDocuments:
+          count: 1
+      - notContains:
+          path: spec.rules[15].tags
+          content: "context:host"
+      - notContains:
+          path: spec.rules[15].tags
+          content: "context:kubernetes"
+      - notContains:
+          path: spec.rules[17].tags
+          content: "context:host"
+      - notContains:
+          path: spec.rules[17].tags
+          content: "context:kubernetes"
+
+  - it: adds both context:kubernetes and context:host for each listed rule ID
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R1000
+          - R1002
+          - R1005
+    asserts:
+      - contains:
+          path: spec.rules[15].tags
+          content: "context:kubernetes"
+      - contains:
+          path: spec.rules[15].tags
+          content: "context:host"
+      - contains:
+          path: spec.rules[17].tags
+          content: "context:kubernetes"
+      - contains:
+          path: spec.rules[17].tags
+          content: "context:host"
+      - contains:
+          path: spec.rules[20].tags
+          content: "context:kubernetes"
+      - contains:
+          path: spec.rules[20].tags
+          content: "context:host"
+      - notContains:
+          path: spec.rules[21].tags
+          content: "context:host"
+
+  - it: adds only context:host to R2000 without duplicating context:kubernetes
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R2000
+    asserts:
+      - equal:
+          path: spec.rules[32].id
+          value: R2000
+      - equal:
+          path: spec.rules[32].tags
+          value:
+            - "context:kubernetes"
+            - admission
+            - exec
+            - "portability:native"
+            - "context:host"
+
+  - it: accepts rules that already carry both context tags without duplicating them
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R0001
+    asserts:
+      - equal:
+          path: spec.rules[0].id
+          value: R0001
+      - lengthEqual:
+          path: spec.rules[0].tags
+          count: 7
+
+  - it: fails rendering when hostRules contains an unknown rule ID
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R1000
+          - R9999
+    asserts:
+      - failedTemplate:
+          errorMessage: "alertCRD.hostRules contains unknown rule ID(s): [R9999]"
