@@ -1,0 +1,4 @@
+exceptions:
+  - rule: "R1011"
+    name: "ld_preload hooks technique detected"
+    reason: "T1574.006; ships disabled (enabled:false) and left out of the default bindings pending the split into a cheap /etc/ld.so.preload-write leg (candidate for on-by-default) and an environment-read leg (stays off until measured). Remove or update this entry when the split lands and the enabled leg is bound."
