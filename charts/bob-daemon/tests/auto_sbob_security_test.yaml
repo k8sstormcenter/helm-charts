@@ -210,3 +210,48 @@ tests:
           path: metadata.namespace
           value: honey
         documentIndex: 4
+
+  - it: renders optional extraEnv, extraVolumeMounts, and extraVolumes when provided
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      bobAutoSBoB:
+        enabled: true
+        extraEnv:
+          - name: EXTRA_CONFIG_URL
+            value: "https://example.internal:8443"
+          - name: EXTRA_TLS_CERT
+            value: "/etc/custom-tls/tls.crt"
+        extraVolumeMounts:
+          - name: custom-tls
+            mountPath: /etc/custom-tls
+            readOnly: true
+        extraVolumes:
+          - name: custom-tls
+            secret:
+              secretName: custom-client-tls
+    documentSelector:
+      path: kind
+      value: CronJob
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: EXTRA_CONFIG_URL
+            value: "https://example.internal:8443"
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: EXTRA_TLS_CERT
+            value: "/etc/custom-tls/tls.crt"
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].volumeMounts
+          content:
+            name: custom-tls
+            mountPath: /etc/custom-tls
+            readOnly: true
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: custom-tls
+            secret:
+              secretName: custom-client-tls
