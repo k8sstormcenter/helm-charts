@@ -2,6 +2,8 @@
 nameOverride: ""
 # -- Overrides the full name of the helm chart
 fullnameOverride: "bob-daemon"
+# -- Overrides the app.kubernetes.io/instance selector label (defaults to .Release.Name)
+instanceOverride: ""
 
 # -----------------------------------------------------------------------------------------
 # ------------------------------- Basic ---------------------------------------------------
@@ -163,6 +165,8 @@ persistence:
     backingStorage: 5Gi
 
   keepOnUninstall: true
+  # -- Extra annotations added to the storage PVC
+  annotations: {}
 
 global:
   httpsProxy: ""
@@ -283,6 +287,8 @@ storage:
   service:
     type: ClusterIP
     annotations: {}
+  apiService:
+    annotations: {}
 
   image:
     repository: docker.io/entlein/duckling
@@ -296,6 +302,8 @@ storage:
 
   # cleanup interval is a duration string
   cleanupInterval: "6h"
+  # overrides nodeAgent.config.maxLearningPeriod for storage's maxSniffingTimePerContainer when non-empty
+  maxSniffingTimePerContainer: ""
 
   podAnnotations: {}
   podLabels: {}
@@ -383,6 +391,10 @@ nodeAgent:
     keygen:
       enabled: true
       ttlSecondsAfterFinished: 300
+      # -- Emit Helm pre-install/pre-upgrade hook annotations on keygen resources
+      helmHooks: true
+      # -- Extra annotations added to the keygen Job
+      annotations: {}
 
   config:
     maxLearningPeriod: 24h # duration string

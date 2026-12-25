@@ -93,7 +93,7 @@ Selector labels
 */}}
 {{- define "bob-daemon.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "bob-daemon.name" . }}
-app.kubernetes.io/instance: {{ .Release.Name }}
+app.kubernetes.io/instance: {{ default .Release.Name .Values.instanceOverride }}
 app.kubernetes.io/component: {{ .app }}
 {{- end }}
 
