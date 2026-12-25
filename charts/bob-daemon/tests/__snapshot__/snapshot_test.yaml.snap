@@ -1790,16 +1790,14 @@ all capabilities:
             - symlink
             - applicationprofile
             - portability:generated
-        - description: Detecting ld_preload hook techniques.
+        - description: Detecting an unexpected write to the dynamic linker preload file /etc/ld.so.preload.
           enabled: false
           expressions:
-            message: 'eventType == ''exec'' ? ''Process ('' + event.comm + '') is using a dynamic linker hook: '' + process.get_ld_hook_var(event.pid) : ''The dynamic linker configuration file ('' + event.path + '') was modified by process ('' + event.comm + '')'''
+            message: '''The dynamic linker configuration file ('' + event.path + '') was modified by process ('' + event.comm + '')'''
             ruleExpression:
-              - eventType: exec
-                expression: event.comm != 'java' && event.containerName != 'matlab' && process.get_ld_hook_var(event.pid) != ''
               - eventType: open
-                expression: event.path == '/etc/ld.so.preload' && has(event.flagsRaw) && event.flagsRaw != 0
-            uniqueId: 'eventType == ''exec'' ? ''exec_'' + (event.exepath != '''' ? event.exepath : event.comm) : ''open_'' + event.path'
+                expression: event.path == '/etc/ld.so.preload' && event.flags.exists(f, f in ['O_WRONLY', 'O_RDWR', 'O_CREAT', 'O_TRUNC', 'O_APPEND'])
+            uniqueId: '''open_'' + event.path'
           id: R1011
           isTriggerAlert: true
           mitreTactic: TA0005
@@ -1809,7 +1807,7 @@ all capabilities:
           severity: 5
           supportPolicy: true
           tags:
-            - exec
+            - open
             - malicious
             - applicationprofile
             - portability:degraded
@@ -14507,16 +14505,14 @@ default capabilities:
             - symlink
             - applicationprofile
             - portability:generated
-        - description: Detecting ld_preload hook techniques.
+        - description: Detecting an unexpected write to the dynamic linker preload file /etc/ld.so.preload.
           enabled: false
           expressions:
-            message: 'eventType == ''exec'' ? ''Process ('' + event.comm + '') is using a dynamic linker hook: '' + process.get_ld_hook_var(event.pid) : ''The dynamic linker configuration file ('' + event.path + '') was modified by process ('' + event.comm + '')'''
+            message: '''The dynamic linker configuration file ('' + event.path + '') was modified by process ('' + event.comm + '')'''
             ruleExpression:
-              - eventType: exec
-                expression: event.comm != 'java' && event.containerName != 'matlab' && process.get_ld_hook_var(event.pid) != ''
               - eventType: open
-                expression: event.path == '/etc/ld.so.preload' && has(event.flagsRaw) && event.flagsRaw != 0
-            uniqueId: 'eventType == ''exec'' ? ''exec_'' + (event.exepath != '''' ? event.exepath : event.comm) : ''open_'' + event.path'
+                expression: event.path == '/etc/ld.so.preload' && event.flags.exists(f, f in ['O_WRONLY', 'O_RDWR', 'O_CREAT', 'O_TRUNC', 'O_APPEND'])
+            uniqueId: '''open_'' + event.path'
           id: R1011
           isTriggerAlert: true
           mitreTactic: TA0005
@@ -14526,7 +14522,7 @@ default capabilities:
           severity: 5
           supportPolicy: true
           tags:
-            - exec
+            - open
             - malicious
             - applicationprofile
             - portability:degraded
@@ -24040,16 +24036,14 @@ multiple node agents:
             - symlink
             - applicationprofile
             - portability:generated
-        - description: Detecting ld_preload hook techniques.
+        - description: Detecting an unexpected write to the dynamic linker preload file /etc/ld.so.preload.
           enabled: false
           expressions:
-            message: 'eventType == ''exec'' ? ''Process ('' + event.comm + '') is using a dynamic linker hook: '' + process.get_ld_hook_var(event.pid) : ''The dynamic linker configuration file ('' + event.path + '') was modified by process ('' + event.comm + '')'''
+            message: '''The dynamic linker configuration file ('' + event.path + '') was modified by process ('' + event.comm + '')'''
             ruleExpression:
-              - eventType: exec
-                expression: event.comm != 'java' && event.containerName != 'matlab' && process.get_ld_hook_var(event.pid) != ''
               - eventType: open
-                expression: event.path == '/etc/ld.so.preload' && has(event.flagsRaw) && event.flagsRaw != 0
-            uniqueId: 'eventType == ''exec'' ? ''exec_'' + (event.exepath != '''' ? event.exepath : event.comm) : ''open_'' + event.path'
+                expression: event.path == '/etc/ld.so.preload' && event.flags.exists(f, f in ['O_WRONLY', 'O_RDWR', 'O_CREAT', 'O_TRUNC', 'O_APPEND'])
+            uniqueId: '''open_'' + event.path'
           id: R1011
           isTriggerAlert: true
           mitreTactic: TA0005
@@ -24059,7 +24053,7 @@ multiple node agents:
           severity: 5
           supportPolicy: true
           tags:
-            - exec
+            - open
             - malicious
             - applicationprofile
             - portability:degraded
