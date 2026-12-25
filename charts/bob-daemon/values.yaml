@@ -331,6 +331,9 @@ storage:
 
 # +++++++++++++++++++++++++++++ Node-agent ++++++++++++++++++++++++++++++++++++++++++++++++
 
+# EVERY SBOB IS LEARNED IN A CLEAN RUN. HOST PROFILES TOO.
+# IT IS OUR JOB TO GUARANTEE THAT EVERY SBOB WE USE IS CLEAN.
+# NO CLEAN RUN, NO SBOB.
 bobAutoSBoB:
   enabled: false
   interval: 3h

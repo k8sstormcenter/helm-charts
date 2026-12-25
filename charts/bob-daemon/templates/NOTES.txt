@@ -104,6 +104,9 @@
 {{- if .Values.bobAutoSBoB.enabled }}
 
   AUTO-SBOB (conservative fragmented auto-bind)
+    EVERY SBOB IS LEARNED IN A CLEAN RUN. HOST PROFILES TOO.
+    IT IS OUR JOB TO GUARANTEE THAT EVERY SBOB WE USE IS CLEAN.
+    NO CLEAN RUN, NO SBOB.
     enabled with interval={{ .Values.bobAutoSBoB.interval }} maxDuration={{ .Values.bobAutoSBoB.maxDuration }} (rounded down to whole intervals)
     schedule={{ .Values.bobAutoSBoB.schedule }} bindPrefix={{ .Values.bobAutoSBoB.bindPrefix }}
     suspicious learned entries are exempted into spec.subtract and reported as SBoBSuspiciousSubtracted Warning Events
