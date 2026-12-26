@@ -129,6 +129,23 @@ alertCRD:
   installDefault: false # install the default CRD
   scopeClustered: true # it is better to have the CRDs in the cluster scope
   scopeNamespaced: false # enable scopeNamespaced when there are no permissions for creating cluster scoped CRDs
+  # Rule IDs to tag with both context:kubernetes and context:host so they also evaluate on hosts
+  # without dropping pod evaluation. Empty by default. Unknown IDs fail rendering.
+  # Example:
+  # hostRules:
+  #   - R1000
+  #   - R1002
+  #   - R1005
+  #   - R1007
+  #   - R1008
+  #   - R1015
+  hostRules:
+    - R1000
+    - R1002
+    - R1005
+    - R1007
+    - R1008
+    - R1015
 
 # -----------------------------------------------------------------------------------------
 # ------------------------ Cloud Providers ------------------------------------------------

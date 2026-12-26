@@ -1,4 +1,15 @@
 {{- if and .Values.alertCRD.installDefault }}
+{{- $hostRules := .Values.alertCRD.hostRules | default (list) }}
+{{- $knownRuleIDs := list "R0001" "R0040" "R0002" "R0003" "R0004" "R0005" "R0013" "R1032" "R0006" "R0007" "R0008" "R0009" "R0010" "R0011" "R0012" "R1000" "R1001" "R1002" "R1003" "R1004" "R1005" "R1006" "R1007" "R1008" "R1009" "R1010" "R1011" "R1012" "R1015" "R1030" "R1031" "R1016" "R2000" }}
+{{- $unknownHostRules := list }}
+{{- range $id := $hostRules }}
+{{- if not (has $id $knownRuleIDs) }}
+{{- $unknownHostRules = append $unknownHostRules $id }}
+{{- end }}
+{{- end }}
+{{- if $unknownHostRules }}
+{{- fail (printf "alertCRD.hostRules contains unknown rule ID(s): %v" $unknownHostRules) }}
+{{- end }}
 apiVersion: rules.sbob/v1
 kind: Rules
 metadata:
@@ -148,7 +159,7 @@ spec:
         - dns
         - anomaly
         - networkprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R0005" "hostRules" $hostRules) }}
     - description: "Detecting a DNS answer for an allowlisted domain that carries an address outside the addresses the profile lists for that domain."
       enabled: true
       expressions:
@@ -192,7 +203,7 @@ spec:
         - dns
         - exfiltration
         - networkprofile
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1032" "hostRules" $hostRules) }}
     - description: "Detecting unexpected access to service account token."
       enabled: true
       expressions:
@@ -213,7 +224,7 @@ spec:
         - anomaly
         - serviceaccount
         - applicationprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R0006" "hostRules" $hostRules) }}
     - description: "Detecting execution of kubernetes client"
       enabled: true
       expressions:
@@ -237,7 +248,7 @@ spec:
         - network
         - anomaly
         - applicationprofile
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R0007" "hostRules" $hostRules) }}
     - description: "Detecting reading environment variables from procfs."
       enabled: true
       expressions:
@@ -261,7 +272,7 @@ spec:
         - procfs
         - environment
         - applicationprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R0008" "hostRules" $hostRules) }}
     - description: "Detecting eBPF program load."
       enabled: true
       expressions:
@@ -282,7 +293,7 @@ spec:
         - bpf
         - ebpf
         - applicationprofile
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R0009" "hostRules" $hostRules) }}
     - description: "Detecting access to sensitive files."
       enabled: true
       expressions:
@@ -303,7 +314,7 @@ spec:
         - files
         - anomaly
         - applicationprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R0010" "hostRules" $hostRules) }}
     - description: "Detecting unexpected egress network traffic that is not whitelisted by application profile."
       enabled: true
       expressions:
@@ -325,7 +336,7 @@ spec:
         - network
         - anomaly
         - networkprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R0011" "hostRules" $hostRules) }}
     - description: "Detecting unexpected ingress network traffic — an inbound connection whose peer is not whitelisted by the application profile ingress."
       enabled: true
       expressions:
@@ -347,7 +358,7 @@ spec:
         - network
         - anomaly
         - networkprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R0012" "hostRules" $hostRules) }}
     - description: "Detecting exec calls that are from malicious source like: /dev/shm"
       enabled: true
       expressions:
@@ -370,7 +381,7 @@ spec:
         - exec
         - signature
         - malicious
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1000" "hostRules" $hostRules) }}
     - description: "Detecting exec calls of binaries that are not included in the base image"
       enabled: true
       expressions:
@@ -393,7 +404,7 @@ spec:
         - binary
         - "base image"
         - applicationprofile
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1001" "hostRules" $hostRules) }}
     - description: "Detecting Kernel Module Load."
       enabled: true
       expressions:
@@ -415,7 +426,7 @@ spec:
         - kernel
         - module
         - load
-        - "portability:native"
+        - "portability:native"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1002" "hostRules" $hostRules) }}
     - description: "Detecting ssh connection to disallowed port"
       enabled: false
       expressions:
@@ -438,7 +449,7 @@ spec:
         - port
         - malicious
         - networkprofile
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1003" "hostRules" $hostRules) }}
     - description: "Detecting exec calls from mounted paths."
       enabled: true
       expressions:
@@ -459,7 +470,7 @@ spec:
         - exec
         - mount
         - applicationprofile
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1004" "hostRules" $hostRules) }}
     - description: "Detecting Fileless Execution"
       enabled: true
       expressions:
@@ -480,7 +491,7 @@ spec:
         - fileless
         - execution
         - malicious
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1005" "hostRules" $hostRules) }}
     - description: "Detecting Unshare System Call usage, which can be used to escape container."
       enabled: true
       expressions:
@@ -503,7 +514,7 @@ spec:
         - unshare
         - anomaly
         - applicationprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1006" "hostRules" $hostRules) }}
     - description: "Detecting XMR Crypto Miners by randomx algorithm usage."
       enabled: true
       expressions:
@@ -524,7 +535,7 @@ spec:
         - crypto
         - miners
         - malicious
-        - "portability:not-applicable"
+        - "portability:not-applicable"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1007" "hostRules" $hostRules) }}
     - description: "Detecting Crypto miners communication by domain"
       enabled: true
       expressions:
@@ -547,7 +558,7 @@ spec:
         - miners
         - malicious
         - dns
-        - "portability:native"
+        - "portability:native"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1008" "hostRules" $hostRules) }}
     - description: "Detecting Crypto Miners by suspicious port usage."
       enabled: true
       expressions:
@@ -570,7 +581,7 @@ spec:
         - miners
         - malicious
         - networkprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1009" "hostRules" $hostRules) }}
     - description: "Detects symlink creation over sensitive files"
       enabled: true
       expressions:
@@ -591,7 +602,7 @@ spec:
         - anomaly
         - symlink
         - applicationprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1010" "hostRules" $hostRules) }}
     - description: "Detecting ld_preload hook techniques."
       enabled: false
       expressions:
@@ -614,7 +625,7 @@ spec:
         - exec
         - malicious
         - applicationprofile
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1011" "hostRules" $hostRules) }}
     - description: "Detecting hardlink creation over sensitive files."
       enabled: true
       expressions:
@@ -635,7 +646,7 @@ spec:
         - files
         - malicious
         - applicationprofile
-        - "portability:generated"
+        - "portability:generated"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1012" "hostRules" $hostRules) }}
     - description: "Detecting potentially malicious ptrace usage."
       enabled: true
       expressions:
@@ -655,7 +666,7 @@ spec:
       tags:
         - process
         - malicious
-        - "portability:not-applicable"
+        - "portability:not-applicable"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1015" "hostRules" $hostRules) }}
     - description: "Detects io_uring operations that were not recorded during the initial observation period, indicating potential unauthorized activity."
       enabled: true
       expressions:
@@ -676,7 +687,7 @@ spec:
         - syscalls
         - "io_uring"
         - applicationprofile
-        - "portability:degraded"
+        - "portability:degraded"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1030" "hostRules" $hostRules) }}
     - description: "Detects plaintext exec API calls intercepted from kubelet TLS connections, indicating potential unauthorized command execution via the kubelet API."
       enabled: true
       expressions:
@@ -698,7 +709,7 @@ spec:
         - tls
         - exec
         - "container_administration_command"
-        - "portability:not-applicable"
+        - "portability:not-applicable"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1031" "hostRules" $hostRules) }}
     - description: "Detects when a previously signed ApplicationProfile or NetworkNeighborhood has been tampered with (signature no longer valid)."
       enabled: true
       expressions:
@@ -717,7 +728,7 @@ spec:
         - integrity
         - signature
         - tamper
-        - "portability:not-applicable"
+        - "portability:not-applicable"{{- include "bob-daemon.hostRuleTags" (dict "id" "R1016" "hostRules" $hostRules) }}
     - description: "Detects exec operations on pods via the Kubernetes admission webhook (PodExecOptions CONNECT)."
       enabled: true
       expressions:
@@ -738,5 +749,5 @@ spec:
         - "context:kubernetes"
         - admission
         - exec
-        - "portability:native"
+        - "portability:native"{{- include "bob-daemon.hostRuleTags" (dict "id" "R2000" "hasK8s" true "hostRules" $hostRules) }}
 {{- end }}

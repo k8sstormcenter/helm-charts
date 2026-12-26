@@ -1,0 +1,167 @@
+suite: alertCRD hostRules
+templates:
+  - node-agent/default-rules.yaml
+  - node-agent/configmap.yaml
+tests:
+  - it: keeps default rules unchanged when hostRules is empty
+    template: node-agent/default-rules.yaml
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules: []
+    asserts:
+      - hasDocuments:
+          count: 1
+      - notContains:
+          path: spec.rules[15].tags
+          content: "context:host"
+      - notContains:
+          path: spec.rules[15].tags
+          content: "context:kubernetes"
+      - notContains:
+          path: spec.rules[17].tags
+          content: "context:host"
+      - notContains:
+          path: spec.rules[17].tags
+          content: "context:kubernetes"
+
+  - it: adds both context:kubernetes and context:host for each listed rule ID
+    template: node-agent/default-rules.yaml
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R1000
+          - R1002
+          - R1005
+    asserts:
+      - contains:
+          path: spec.rules[15].tags
+          content: "context:kubernetes"
+      - contains:
+          path: spec.rules[15].tags
+          content: "context:host"
+      - contains:
+          path: spec.rules[17].tags
+          content: "context:kubernetes"
+      - contains:
+          path: spec.rules[17].tags
+          content: "context:host"
+      - contains:
+          path: spec.rules[20].tags
+          content: "context:kubernetes"
+      - contains:
+          path: spec.rules[20].tags
+          content: "context:host"
+      - notContains:
+          path: spec.rules[21].tags
+          content: "context:host"
+
+  - it: adds only context:host to R2000 without duplicating context:kubernetes
+    template: node-agent/default-rules.yaml
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R2000
+    asserts:
+      - equal:
+          path: spec.rules[32].id
+          value: R2000
+      - equal:
+          path: spec.rules[32].tags
+          value:
+            - "context:kubernetes"
+            - admission
+            - exec
+            - "portability:native"
+            - "context:host"
+
+  - it: accepts rules that already carry both context tags without duplicating them
+    template: node-agent/default-rules.yaml
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R0001
+    asserts:
+      - equal:
+          path: spec.rules[0].id
+          value: R0001
+      - lengthEqual:
+          path: spec.rules[0].tags
+          count: 7
+
+  - it: fails rendering when hostRules contains an unknown rule ID
+    template: node-agent/default-rules.yaml
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R1000
+          - R9999
+    asserts:
+      - failedTemplate:
+          errorMessage: "alertCRD.hostRules contains unknown rule ID(s): [R9999]"
+
+  - it: enables hostNetworkSensorEnabled automatically when R1008 is in hostRules
+    templates:
+      - node-agent/configmap.yaml
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R1008
+    asserts:
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"hostNetworkSensorEnabled":\s*true'
+
+  - it: enables hostMonitoringEnabled when hostRules is non-empty even if hostProfileService is disabled
+    templates:
+      - node-agent/configmap.yaml
+    set:
+      capabilities:
+        hostProfileService: disable
+      bobAutoSBoB:
+        hostProfiles: false
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R1000
+    asserts:
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"hostProfileServiceEnabled":\s*false'
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"hostMonitoringEnabled":\s*true'
+
+  - it: sets hostMonitoringEnabled false when hostProfileService is disabled and hostRules is empty
+    templates:
+      - node-agent/configmap.yaml
+    set:
+      capabilities:
+        hostProfileService: disable
+      bobAutoSBoB:
+        hostProfiles: false
+      alertCRD:
+        installDefault: true
+        hostRules: []
+    asserts:
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"hostMonitoringEnabled":\s*false'
+
+  - it: enables the 6 default host signature rules and keeps R1006 container-only
+    template: node-agent/default-rules.yaml
+    set:
+      alertCRD:
+        installDefault: true
+    asserts:
+      - contains:
+          path: spec.rules[15].tags
+          content: "context:host"
+      - notContains:
+          path: spec.rules[21].tags
+          content: "context:host"
