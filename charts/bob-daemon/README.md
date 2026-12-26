@@ -44,6 +44,12 @@ View the suggested network policies:
 kubectl get generatednetworkpolicies.profiles.sbob -A
 ```
 
+This list covers the whole cluster and shows names only. Its entries carry the annotation `sbob/metadata-only: "true"` and contain no rules, so do not apply them. To get the rules, ask for one namespace or one policy:
+
+```
+kubectl get generatednetworkpolicies.profiles.sbob -n <namespace> -o yaml
+```
+
 ## Uninstall
 
 You can uninstall this helm chart by running the following command:
