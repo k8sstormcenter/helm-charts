@@ -26,6 +26,7 @@ data:
         "runtimeDetectionEnabled": {{ eq .Values.capabilities.runtimeDetection "enable" }},
         "httpDetectionEnabled": {{ $gates.httpDetectionEnabled }},
         "hostProfileServiceEnabled": {{ $gates.hostProfileServiceEnabled }},
+        "hostMonitoringEnabled": {{ or $gates.hostProfileServiceEnabled (not (empty (.Values.alertCRD.hostRules | default list))) }},
         "directAlerts": {"enabled": {{ .Values.nodeAgent.directAlerts.enabled }}, "port": {{ .Values.nodeAgent.directAlerts.port }}, "jwtPublicKeyPath": "/etc/bob-daemon-direct/public.pem", "windowBytes": {{ .Values.nodeAgent.directAlerts.windowBytes | int64 }}},
         "networkServiceEnabled": {{ eq .Values.capabilities.networkPolicyService "enable" }},
         "hostNetworkSensorEnabled": {{ or (eq .Values.nodeAgent.config.hostNetworkSensor "enable") (has "R1008" (.Values.alertCRD.hostRules | default list)) }},
@@ -59,15 +60,6 @@ data:
           "syslogExporterURL": "{{- .Values.nodeAgent.config.syslogExporterURL }}"
         },
         "excludeJsonPaths": {{- .Values.configurations.excludeJsonPaths | toJson }},
-        "ruleCooldown": {
-            "ruleCooldownDuration": "{{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownDuration }}",
-            "ruleCooldownAfterCount": {{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownAfterCount }},
-            "ruleCooldownOnProfileFailure": {{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownOnProfileFailure }},
-            "ruleCooldownMaxSize": {{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownMaxSize }}
-        },
-        "alertDeduplication": {
-            "bypass": {{ .Values.nodeAgent.config.alertDeduplication.bypass }}
-        },
         "eventDedup": {
             "enabled": {{ .Values.nodeAgent.config.eventDedup.enabled }}
         },
