@@ -152,6 +152,7 @@ spec:
           {{- if $storageMem }}
           - name: GOMEMLIMIT
             value: {{ include "bob-daemon.gomemlimit" (dict "memory" $storageMem "percentage" (.Values.storage.gomemlimitPercentage | default 0.8)) | quote }}
+            valueFrom: null
           {{- end }}
           - name: KS_LOGGER_LEVEL
             value: "{{ .Values.logger.level }}"
