@@ -116,3 +116,16 @@ tests:
       - matchRegex:
           path: data["config.json"]
           pattern: '"hostNetworkSensorEnabled":\s*true'
+
+  - it: defaults hostRules to the 6 host signature rules excluding R1006
+    template: node-agent/default-rules.yaml
+    set:
+      alertCRD:
+        installDefault: true
+    asserts:
+      - contains:
+          path: spec.rules[15].tags
+          content: "context:host"
+      - notContains:
+          path: spec.rules[21].tags
+          content: "context:host"

@@ -1903,8 +1903,6 @@ all capabilities:
             - anomaly
             - applicationprofile
             - portability:generated
-            - context:kubernetes
-            - context:host
         - description: Detecting XMR Crypto Miners by randomx algorithm usage.
           enabled: true
           expressions:
@@ -15202,8 +15200,6 @@ default capabilities:
             - anomaly
             - applicationprofile
             - portability:generated
-            - context:kubernetes
-            - context:host
         - description: Detecting XMR Crypto Miners by randomx algorithm usage.
           enabled: true
           expressions:
@@ -25332,8 +25328,6 @@ multiple node agents:
             - anomaly
             - applicationprofile
             - portability:generated
-            - context:kubernetes
-            - context:host
         - description: Detecting XMR Crypto Miners by randomx algorithm usage.
           enabled: true
           expressions:
