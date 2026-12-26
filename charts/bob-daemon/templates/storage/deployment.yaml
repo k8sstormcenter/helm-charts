@@ -145,11 +145,14 @@ spec:
             port: {{ .Values.storage.serverPort }}
             scheme: HTTPS
         env:
+          {{- $storageMem := "" }}
+          {{- if and .Values.storage.resources .Values.storage.resources.limits .Values.storage.resources.limits.memory }}
+          {{- $storageMem = .Values.storage.resources.limits.memory }}
+          {{- end }}
+          {{- if $storageMem }}
           - name: GOMEMLIMIT
-            valueFrom:
-              resourceFieldRef:
-                resource: limits.memory
-                divisor: '1'
+            value: {{ include "bob-daemon.gomemlimit" (dict "memory" $storageMem "percentage" (.Values.storage.gomemlimitPercentage | default 0.8)) | quote }}
+          {{- end }}
           - name: KS_LOGGER_LEVEL
             value: "{{ .Values.logger.level }}"
           - name: KS_LOGGER_NAME
