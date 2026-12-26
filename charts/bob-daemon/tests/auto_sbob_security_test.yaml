@@ -3,8 +3,11 @@ templates:
   - templates/node-agent/auto-sbob.yaml
   - templates/node-agent/configmap.yaml
 tests:
-  - it: renders no auto-sbob objects when disabled by default
+  - it: renders no auto-sbob objects when disabled
     template: templates/node-agent/auto-sbob.yaml
+    set:
+      bobAutoSBoB:
+        enabled: false
     asserts:
       - hasDocuments:
           count: 0
@@ -44,11 +47,12 @@ tests:
           path: spec.jobTemplate.spec.template.spec.containers[0].securityContext.capabilities.drop
           content: ALL
 
-  - it: grants read-only verbs on core pods, namespaces, services, and nodes
+  - it: grants read-only verbs on nodes when hostProfiles is disabled
     template: templates/node-agent/auto-sbob.yaml
     set:
       bobAutoSBoB:
         enabled: true
+        hostProfiles: false
     documentIndex: 1
     asserts:
       - isKind:
@@ -57,7 +61,19 @@ tests:
           path: rules
           content:
             apiGroups: [""]
-            resources: ["pods", "namespaces", "services"]
+            resources: ["namespaces", "services"]
+            verbs: ["get", "list"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: [""]
+            resources: ["pods"]
+            verbs: ["get", "list", "patch"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["apps"]
+            resources: ["deployments", "statefulsets", "daemonsets"]
             verbs: ["get", "list"]
       - contains:
           path: rules
@@ -86,6 +102,12 @@ tests:
       - contains:
           path: rules
           content:
+            apiGroups: [""]
+            resources: ["pods"]
+            verbs: ["get", "list"]
+      - contains:
+          path: rules
+          content:
             apiGroups: ["profiles.sbob"]
             resources: ["runtimeprofiles"]
             verbs: ["get", "list"]
@@ -95,6 +117,7 @@ tests:
     set:
       bobAutoSBoB:
         enabled: true
+        hostProfiles: false
         includeNamespaces:
           - demo
     documentSelector:
@@ -104,6 +127,18 @@ tests:
       - equal:
           path: metadata.namespace
           value: demo
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["apps"]
+            resources: ["deployments", "statefulsets", "daemonsets"]
+            verbs: ["get", "list"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: [""]
+            resources: ["pods"]
+            verbs: ["get", "list", "patch"]
 
   - it: hardens CronJob with activeDeadlineSeconds, seccomp, resources, pullSecrets objects, and excludes bob namespace
     template: templates/node-agent/auto-sbob.yaml
@@ -146,8 +181,15 @@ tests:
       - matchRegex:
           path: spec.jobTemplate.spec.template.spec.containers[0].env[2].value
           pattern: 'custom-bob'
-      - isNotNull:
+      - equal:
           path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.memory
+          value: 512Mi
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.cpu
+          value: 500m
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].resources.requests.memory
+          value: 64Mi
 
   - it: grants nodes patch and agent-namespace writer Role only when hostProfiles is enabled
     template: templates/node-agent/auto-sbob.yaml

@@ -92,7 +92,7 @@ capabilities:
   runtimeDetection: disable
   admissionController: enable
   httpDetection: enable
-  hostProfileService: disable
+  hostProfileService: enable
   seccompProfileService: enable
   # Storage backend for SeccompProfile resources: "crd" (Kubernetes CRD) or "storage" (aggregated API)
   seccompProfileBackend: crd
@@ -286,8 +286,8 @@ storage:
 
   image:
     repository: docker.io/entlein/duckling
-    tag: m3-c4521b35-lts287
-    digest: sha256:6db0b48345e52055186c59a6ae7a73f96d9b5e0e13d090798462e5556c64b3e1
+    tag: m3-d8d78e16-lts292-garble
+    digest: sha256:03d759c8eae86378b7716db2fcc1f9b4344ca8778bbc4d5d6b1894b07703a174
     pullPolicy: IfNotPresent
 
   nodeSelector:
@@ -332,12 +332,12 @@ storage:
 # +++++++++++++++++++++++++++++ Node-agent ++++++++++++++++++++++++++++++++++++++++++++++++
 
 bobAutoSBoB:
-  enabled: false
+  enabled: true
   interval: 3h
   maxDuration: 24h
   schedule: "*/15 * * * *"
   bindPrefix: ""
-  hostProfiles: false
+  hostProfiles: true
   hostClass: ""
   maxOverlays: 3
   bobctlPath: /usr/bin/bobctl
@@ -349,10 +349,17 @@ bobAutoSBoB:
     - pl
     - px-operator
   includeNamespaces: []
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
   image:
-    repository: ""
-    tag: ""
-    digest: ""
+    repository: docker.io/entlein/duckling
+    tag: v0.1.0-lts292-dff88fb8-garble
+    digest: sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
     pullPolicy: IfNotPresent
   extraEnv: []
   extraVolumeMounts: []
@@ -366,8 +373,8 @@ nodeAgent:
   gomemlimitPercentage: 0.8
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-lts287-be4a5cbe
-    digest: sha256:d6ccf5b9c9452441f29844b702f391a674e8bfd9540a50b4dd9dc698734cbe10
+    tag: v0.1.0-lts292-dff88fb8-garble
+    digest: sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
