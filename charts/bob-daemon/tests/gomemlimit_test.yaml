@@ -14,6 +14,7 @@ tests:
           content:
             name: GOMEMLIMIT
             value: 1200MiB
+            valueFrom: null
 
   - it: sets storage GOMEMLIMIT to 80 percent of 4Gi limit
     template: storage/deployment.yaml
@@ -30,6 +31,7 @@ tests:
           content:
             name: GOMEMLIMIT
             value: 3276MiB
+            valueFrom: null
 
   - it: respects custom storage gomemlimitPercentage
     template: storage/deployment.yaml
@@ -47,6 +49,7 @@ tests:
           content:
             name: GOMEMLIMIT
             value: 3481MiB
+            valueFrom: null
 
   - it: omits storage GOMEMLIMIT when memory limit is empty
     template: storage/deployment.yaml
