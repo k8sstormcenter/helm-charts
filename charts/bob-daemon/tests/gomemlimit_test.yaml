@@ -1,0 +1,96 @@
+suite: storage and bobAutoSBoB GOMEMLIMIT headroom
+tests:
+  - it: sets storage GOMEMLIMIT to 80 percent of default 1500Mi limit
+    template: storage/deployment.yaml
+    capabilities:
+      apiVersions:
+        - batch/v1
+    set:
+      unittest: true
+      clusterName: kind-kind
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: GOMEMLIMIT
+            value: 1200MiB
+
+  - it: sets storage GOMEMLIMIT to 80 percent of 4Gi limit
+    template: storage/deployment.yaml
+    capabilities:
+      apiVersions:
+        - batch/v1
+    set:
+      unittest: true
+      clusterName: kind-kind
+      storage.resources.limits.memory: 4Gi
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: GOMEMLIMIT
+            value: 3276MiB
+
+  - it: respects custom storage gomemlimitPercentage
+    template: storage/deployment.yaml
+    capabilities:
+      apiVersions:
+        - batch/v1
+    set:
+      unittest: true
+      clusterName: kind-kind
+      storage.resources.limits.memory: 4Gi
+      storage.gomemlimitPercentage: 0.85
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: GOMEMLIMIT
+            value: 3481MiB
+
+  - it: omits storage GOMEMLIMIT when memory limit is empty
+    template: storage/deployment.yaml
+    capabilities:
+      apiVersions:
+        - batch/v1
+    set:
+      unittest: true
+      clusterName: kind-kind
+      storage.resources.limits.memory: ""
+    asserts:
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: GOMEMLIMIT
+          any: true
+
+  - it: sets bobAutoSBoB GOMEMLIMIT to 80 percent of default 512Mi limit
+    template: node-agent/auto-sbob.yaml
+    documentSelector:
+      path: kind
+      value: CronJob
+    set:
+      unittest: true
+      clusterName: kind-kind
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: GOMEMLIMIT
+            value: 409MiB
+
+  - it: sets bobAutoSBoB GOMEMLIMIT to 80 percent of 1Gi limit
+    template: node-agent/auto-sbob.yaml
+    documentSelector:
+      path: kind
+      value: CronJob
+    set:
+      unittest: true
+      clusterName: kind-kind
+      bobAutoSBoB.resources.limits.memory: 1Gi
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: GOMEMLIMIT
+            value: 819MiB

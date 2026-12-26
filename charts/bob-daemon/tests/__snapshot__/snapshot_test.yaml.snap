@@ -667,6 +667,8 @@ all capabilities:
                       value: "true"
                     - name: HOME
                       value: /tmp
+                    - name: GOMEMLIMIT
+                      value: 409MiB
                   image: docker.io/entlein/duckling:v0.1.0-lts292-dff88fb8-garble@sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
@@ -3514,10 +3516,7 @@ all capabilities:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -4741,6 +4740,8 @@ autoscaler mode with sbom sidecar:
                       value: "true"
                     - name: HOME
                       value: /tmp
+                    - name: GOMEMLIMIT
+                      value: 409MiB
                   image: docker.io/entlein/duckling:v0.1.0-lts292-dff88fb8-garble@sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
@@ -6366,10 +6367,7 @@ autoscaler mode with sbom sidecar:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -7511,6 +7509,8 @@ autoscaler mode without sbom sidecar:
                       value: "true"
                     - name: HOME
                       value: /tmp
+                    - name: GOMEMLIMIT
+                      value: 409MiB
                   image: docker.io/entlein/duckling:v0.1.0-lts292-dff88fb8-garble@sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
@@ -9136,10 +9136,7 @@ autoscaler mode without sbom sidecar:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -9866,10 +9863,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -10270,10 +10264,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -10909,10 +10900,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -11576,10 +11564,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -11952,10 +11937,7 @@ cert strategy template, admission disabled, mtls disabled:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -12300,10 +12282,7 @@ cert strategy template, admission disabled, mtls enabled:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -12747,10 +12726,7 @@ cert strategy template, admission enabled, mtls disabled:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -13234,10 +13210,7 @@ cert strategy template, admission enabled, mtls enabled:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -13957,6 +13930,8 @@ default capabilities:
                       value: "true"
                     - name: HOME
                       value: /tmp
+                    - name: GOMEMLIMIT
+                      value: 409MiB
                   image: docker.io/entlein/duckling:v0.1.0-lts292-dff88fb8-garble@sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
@@ -16620,10 +16595,7 @@ default capabilities:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -17816,6 +17788,8 @@ disable otel:
                       value: "true"
                     - name: HOME
                       value: /tmp
+                    - name: GOMEMLIMIT
+                      value: 409MiB
                   image: docker.io/entlein/duckling:v0.1.0-lts292-dff88fb8-garble@sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
@@ -19648,10 +19622,7 @@ disable otel:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -20793,6 +20764,8 @@ minimal capabilities:
                       value: "true"
                     - name: HOME
                       value: /tmp
+                    - name: GOMEMLIMIT
+                      value: 409MiB
                   image: docker.io/entlein/duckling:v0.1.0-lts292-dff88fb8-garble@sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
@@ -22626,10 +22599,7 @@ minimal capabilities:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -23793,6 +23763,8 @@ multiple node agents:
                       value: "true"
                     - name: HOME
                       value: /tmp
+                    - name: GOMEMLIMIT
+                      value: 409MiB
                   image: docker.io/entlein/duckling:v0.1.0-lts292-dff88fb8-garble@sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
@@ -26915,10 +26887,7 @@ multiple node agents:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME
@@ -28142,6 +28111,8 @@ priority class scheduling:
                       value: "true"
                     - name: HOME
                       value: /tmp
+                    - name: GOMEMLIMIT
+                      value: 409MiB
                   image: docker.io/entlein/duckling:v0.1.0-lts292-dff88fb8-garble@sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
@@ -29975,10 +29946,7 @@ priority class scheduling:
           containers:
             - env:
                 - name: GOMEMLIMIT
-                  valueFrom:
-                    resourceFieldRef:
-                      divisor: "1"
-                      resource: limits.memory
+                  value: 1200MiB
                 - name: KS_LOGGER_LEVEL
                   value: info
                 - name: KS_LOGGER_NAME

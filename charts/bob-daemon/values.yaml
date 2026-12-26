@@ -299,6 +299,8 @@ storage:
 
   podAnnotations: {}
   podLabels: {}
+  # GOMEMLIMIT as a fraction of resources.limits.memory. 0.8 = 80%.
+  gomemlimitPercentage: 0.8
   resources:
     requests:
       cpu: 100m
@@ -349,6 +351,8 @@ bobAutoSBoB:
     - pl
     - px-operator
   includeNamespaces: []
+  # GOMEMLIMIT as a fraction of resources.limits.memory. 0.8 = 80%.
+  gomemlimitPercentage: 0.8
   resources:
     requests:
       cpu: 50m
