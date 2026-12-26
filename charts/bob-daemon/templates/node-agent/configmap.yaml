@@ -59,15 +59,6 @@ data:
           "syslogExporterURL": "{{- .Values.nodeAgent.config.syslogExporterURL }}"
         },
         "excludeJsonPaths": {{- .Values.configurations.excludeJsonPaths | toJson }},
-        "ruleCooldown": {
-            "ruleCooldownDuration": "{{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownDuration }}",
-            "ruleCooldownAfterCount": {{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownAfterCount }},
-            "ruleCooldownOnProfileFailure": {{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownOnProfileFailure }},
-            "ruleCooldownMaxSize": {{ .Values.nodeAgent.config.ruleCooldown.ruleCooldownMaxSize }}
-        },
-        "alertDeduplication": {
-            "bypass": {{ .Values.nodeAgent.config.alertDeduplication.bypass }}
-        },
         "eventDedup": {
             "enabled": {{ .Values.nodeAgent.config.eventDedup.enabled }}
         },
