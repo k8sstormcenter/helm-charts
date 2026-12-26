@@ -30,6 +30,34 @@ entries:
     - https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-1.41.0-duckling295-deodorant-rc1/bob-daemon-1.41.0-duckling295-deodorant-rc1.tgz
     version: 1.41.0-duckling295-deodorant-rc1
   - apiVersion: v2
+    appVersion: v0.1.0-deodorant-rc2-f7427a9c-garble
+    created: "2026-12-26T10:11:31.606360456Z"
+    dependencies:
+    - condition: alertCRD.scopeClustered
+      name: bob-daemon-alert-crd
+      repository: file://../dependency_chart/clustered-crds
+      version: 0.0.2
+    - condition: alertCRD.scopeNamespaced
+      name: bob-daemon-alert-crd-ns
+      repository: file://../dependency_chart/namespaced-crds
+      version: 0.0.2
+    description: bob-daemon learns behaviour documents (SBoB) of containers and hosts
+      and detects deviations at runtime; a fork of the Kubescape operator chart
+    digest: 440faa42dee3cfbbdba00f87cd6c493fdf685b9a37b6ad31756c38e1bf5e137c
+    home: https://github.com/k8sstormcenter/bob-daemon
+    kubeVersion: '>=1.28.0-0'
+    maintainers:
+    - name: k8sstormcenter
+      url: https://github.com/k8sstormcenter
+    name: bob-daemon
+    sources:
+    - https://github.com/k8sstormcenter/helm-charts
+    - https://github.com/kubescape/helm-charts
+    type: application
+    urls:
+    - https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-1.41.0-duckling295-deodorant-rc1/bob-daemon-1.41.0-duckling295-deodorant-rc1.tgz
+    version: 1.41.0-duckling295-deodorant-rc1
+  - apiVersion: v2
     appVersion: v0.1.0-lts293-e193a89c-garble
     created: "2026-12-26T01:51:48.107387442Z"
     dependencies:
@@ -17176,4 +17204,4 @@ entries:
     urls:
     - https://github.com/kubescape/helm-charts/releases/download/kubescape-relevancy-1.12.0/kubescape-relevancy-1.12.0.tgz
     version: 1.12.0
-generated: "2026-12-26T10:09:46.205210155Z"
+generated: "2026-12-26T10:11:31.608836519Z"
