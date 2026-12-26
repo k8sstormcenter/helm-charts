@@ -92,7 +92,7 @@ spec:
         - applicationprofile
         - "context:kubernetes"
         - "context:host"
-        - "portability:generated"
+        - "portability:degraded"
     - description: "Detects unexpected system calls that are not whitelisted by application profile"
       enabled: false
       expressions:
