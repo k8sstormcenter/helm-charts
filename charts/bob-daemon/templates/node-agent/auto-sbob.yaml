@@ -204,6 +204,15 @@ spec:
                   value: "true"
                 - name: HOME
                   value: "/tmp"
+                {{- $autoRes := .Values.bobAutoSBoB.resources | default (dict "requests" (dict "cpu" "50m" "memory" "64Mi") "limits" (dict "cpu" "500m" "memory" "512Mi")) }}
+                {{- $autoMem := "" }}
+                {{- if and $autoRes.limits $autoRes.limits.memory }}
+                {{- $autoMem = $autoRes.limits.memory }}
+                {{- end }}
+                {{- if $autoMem }}
+                - name: GOMEMLIMIT
+                  value: {{ include "bob-daemon.gomemlimit" (dict "memory" $autoMem "percentage" (.Values.bobAutoSBoB.gomemlimitPercentage | default 0.8)) | quote }}
+                {{- end }}
                 {{- with .Values.bobAutoSBoB.extraEnv }}
                 {{- toYaml . | nindent 16 }}
                 {{- end }}
