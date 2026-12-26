@@ -28,7 +28,7 @@ data:
         "hostProfileServiceEnabled": {{ $gates.hostProfileServiceEnabled }},
         "directAlerts": {"enabled": {{ .Values.nodeAgent.directAlerts.enabled }}, "port": {{ .Values.nodeAgent.directAlerts.port }}, "jwtPublicKeyPath": "/etc/bob-daemon-direct/public.pem", "windowBytes": {{ .Values.nodeAgent.directAlerts.windowBytes | int64 }}},
         "networkServiceEnabled": {{ eq .Values.capabilities.networkPolicyService "enable" }},
-        "hostNetworkSensorEnabled": {{ eq .Values.nodeAgent.config.hostNetworkSensor "enable" }},
+        "hostNetworkSensorEnabled": {{ or (eq .Values.nodeAgent.config.hostNetworkSensor "enable") (has "R1008" (.Values.alertCRD.hostRules | default list)) }},
         "dnsReportFailures": {{ .Values.nodeAgent.config.dnsReportFailures }},
         "nestedContainersEnabled": {{ .Values.nodeAgent.config.nestedContainers.enabled }},
         "nestedContainerRules": {{ .Values.nodeAgent.config.nestedContainers.rules | toJson }},

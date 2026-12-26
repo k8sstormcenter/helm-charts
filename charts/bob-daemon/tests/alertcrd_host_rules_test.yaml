@@ -1,8 +1,10 @@
 suite: alertCRD hostRules
 templates:
   - node-agent/default-rules.yaml
+  - node-agent/configmap.yaml
 tests:
   - it: keeps default rules unchanged when hostRules is empty
+    template: node-agent/default-rules.yaml
     set:
       alertCRD:
         installDefault: true
@@ -24,6 +26,7 @@ tests:
           content: "context:kubernetes"
 
   - it: adds both context:kubernetes and context:host for each listed rule ID
+    template: node-agent/default-rules.yaml
     set:
       alertCRD:
         installDefault: true
@@ -55,6 +58,7 @@ tests:
           content: "context:host"
 
   - it: adds only context:host to R2000 without duplicating context:kubernetes
+    template: node-agent/default-rules.yaml
     set:
       alertCRD:
         installDefault: true
@@ -74,6 +78,7 @@ tests:
             - "context:host"
 
   - it: accepts rules that already carry both context tags without duplicating them
+    template: node-agent/default-rules.yaml
     set:
       alertCRD:
         installDefault: true
@@ -88,6 +93,7 @@ tests:
           count: 7
 
   - it: fails rendering when hostRules contains an unknown rule ID
+    template: node-agent/default-rules.yaml
     set:
       alertCRD:
         installDefault: true
@@ -97,3 +103,16 @@ tests:
     asserts:
       - failedTemplate:
           errorMessage: "alertCRD.hostRules contains unknown rule ID(s): [R9999]"
+
+  - it: enables hostNetworkSensorEnabled automatically when R1008 is in hostRules
+    templates:
+      - node-agent/configmap.yaml
+    set:
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R1008
+    asserts:
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"hostNetworkSensorEnabled":\s*true'
