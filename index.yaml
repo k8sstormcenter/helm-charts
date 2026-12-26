@@ -3,7 +3,7 @@ entries:
   bob-daemon:
   - apiVersion: v2
     appVersion: v0.1.0-echo-rc1-6df38177-garble
-    created: "2026-12-26T10:40:25.675942772Z"
+    created: '2026-12-26T10:40:25.675942772Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -30,36 +30,8 @@ entries:
     - https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-1.41.0-duckling296-echo-rc1/bob-daemon-1.41.0-duckling296-echo-rc1.tgz
     version: 1.41.0-duckling296-echo-rc1
   - apiVersion: v2
-    appVersion: v0.1.0-echo-rc1-6df38177-garble
-    created: "2026-12-26T10:46:14.153569452Z"
-    dependencies:
-    - condition: alertCRD.scopeClustered
-      name: bob-daemon-alert-crd
-      repository: file://../dependency_chart/clustered-crds
-      version: 0.0.2
-    - condition: alertCRD.scopeNamespaced
-      name: bob-daemon-alert-crd-ns
-      repository: file://../dependency_chart/namespaced-crds
-      version: 0.0.2
-    description: bob-daemon learns behaviour documents (SBoB) of containers and hosts
-      and detects deviations at runtime; a fork of the Kubescape operator chart
-    digest: 28680ba103e13b0f17699d047b9809b83f16d4208dfb30e6237a6db69f790224
-    home: https://github.com/k8sstormcenter/bob-daemon
-    kubeVersion: '>=1.28.0-0'
-    maintainers:
-    - name: k8sstormcenter
-      url: https://github.com/k8sstormcenter
-    name: bob-daemon
-    sources:
-    - https://github.com/k8sstormcenter/helm-charts
-    - https://github.com/kubescape/helm-charts
-    type: application
-    urls:
-    - https://github.com/k8sstormcenter/helm-charts/releases/download/bob-daemon-1.41.0-duckling296-echo-rc1/bob-daemon-1.41.0-duckling296-echo-rc1.tgz
-    version: 1.41.0-duckling296-echo-rc1
-  - apiVersion: v2
     appVersion: v0.1.0-deodorant-rc2-f7427a9c-garble
-    created: "2026-12-26T10:09:46.204003184Z"
+    created: '2026-12-26T10:09:46.204003184Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -87,7 +59,7 @@ entries:
     version: 1.41.0-duckling295-deodorant-rc1
   - apiVersion: v2
     appVersion: v0.1.0-deodorant-rc2-f7427a9c-garble
-    created: "2026-12-26T10:11:31.606360456Z"
+    created: '2026-12-26T10:11:31.606360456Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -115,7 +87,7 @@ entries:
     version: 1.41.0-duckling295-deodorant-rc1
   - apiVersion: v2
     appVersion: v0.1.0-lts293-e193a89c-garble
-    created: "2026-12-26T01:51:48.107387442Z"
+    created: '2026-12-26T01:51:48.107387442Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -143,7 +115,7 @@ entries:
     version: 1.41.0-duckling293-bastion-rc1
   - apiVersion: v2
     appVersion: v0.1.0-test-no64cap-09ed9aa7-garble
-    created: "2026-12-26T09:10:12.725384455Z"
+    created: '2026-12-26T09:10:12.725384455Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -171,7 +143,7 @@ entries:
     version: 1.41.0-duckling293-bastion-dev1
   - apiVersion: v2
     appVersion: v0.1.0-lts292-dff88fb8-garble
-    created: "2026-12-25T23:17:32.321570109Z"
+    created: '2026-12-25T23:17:32.321570109Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -199,7 +171,7 @@ entries:
     version: 1.41.0-duckling292-rc1
   - apiVersion: v2
     appVersion: v0.1.0-lts291-eeb5004a
-    created: "2026-12-25T18:35:59.878030254Z"
+    created: '2026-12-25T18:35:59.878030254Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -227,7 +199,7 @@ entries:
     version: 1.41.0-duckling291-rc6
   - apiVersion: v2
     appVersion: v0.1.0-lts291-daba55b5
-    created: "2026-12-25T00:46:25.219903161Z"
+    created: '2026-12-25T00:46:25.219903161Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -255,7 +227,7 @@ entries:
     version: 1.41.0-duckling291-rc5
   - apiVersion: v2
     appVersion: v0.1.0-lts291-277e31d9
-    created: "2026-12-24T22:39:03.171758956Z"
+    created: '2026-12-24T22:39:03.171758956Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -283,7 +255,7 @@ entries:
     version: 1.41.0-duckling291-rc4
   - apiVersion: v2
     appVersion: v0.1.0-lts291-440ef9db
-    created: "2026-12-24T20:06:27.257868144Z"
+    created: '2026-12-24T20:06:27.257868144Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -311,7 +283,7 @@ entries:
     version: 1.41.0-duckling291-rc3
   - apiVersion: v2
     appVersion: v0.1.0-lts291-6bdf8793
-    created: "2026-12-23T19:24:48.878223526Z"
+    created: '2026-12-23T19:24:48.878223526Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -339,7 +311,7 @@ entries:
     version: 1.41.0-duckling291-rc2
   - apiVersion: v2
     appVersion: v0.1.0-lts291-6bdf8793
-    created: "2026-12-23T18:56:10.818619556Z"
+    created: '2026-12-23T18:56:10.818619556Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -367,7 +339,7 @@ entries:
     version: 1.41.0-duckling291
   - apiVersion: v2
     appVersion: v0.1.0-lts290-d9622423
-    created: "2026-12-23T11:00:36.029607509Z"
+    created: '2026-12-23T11:00:36.029607509Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -395,7 +367,7 @@ entries:
     version: 1.41.0-duckling290
   - apiVersion: v2
     appVersion: v0.1.0-lts289-d0ca70e0
-    created: "2026-12-23T08:16:38.234190045Z"
+    created: '2026-12-23T08:16:38.234190045Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -423,7 +395,7 @@ entries:
     version: 1.41.0-duckling289
   - apiVersion: v2
     appVersion: v0.1.0-lts288-auto-rc6
-    created: "2026-12-22T23:44:55.577378085Z"
+    created: '2026-12-22T23:44:55.577378085Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -451,7 +423,7 @@ entries:
     version: 1.41.0-duckling288-rc2
   - apiVersion: v2
     appVersion: v0.1.0-lts288-auto-rc5
-    created: "2026-12-22T21:09:55.798471205Z"
+    created: '2026-12-22T21:09:55.798471205Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -479,7 +451,7 @@ entries:
     version: 1.41.0-duckling288-rc
   - apiVersion: v2
     appVersion: v0.1.0-lts288-auto-rc6
-    created: "2026-12-23T00:40:07.89213313Z"
+    created: '2026-12-23T00:40:07.89213313Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -507,7 +479,7 @@ entries:
     version: 1.41.0-duckling288
   - apiVersion: v2
     appVersion: v0.1.0-lts287-be4a5cbe
-    created: "2026-12-22T04:33:50.054647625Z"
+    created: '2026-12-22T04:33:50.054647625Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -535,7 +507,7 @@ entries:
     version: 1.41.0-duckling287
   - apiVersion: v2
     appVersion: v0.1.0-lts286-0e49ac2c
-    created: "2026-12-21T15:11:35.757954502Z"
+    created: '2026-12-21T15:11:35.757954502Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -563,7 +535,7 @@ entries:
     version: 1.41.0-duckling286
   - apiVersion: v2
     appVersion: v0.1.0-h10i-05370416
-    created: "2026-12-21T11:36:08.338068958Z"
+    created: '2026-12-21T11:36:08.338068958Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -591,7 +563,7 @@ entries:
     version: 1.41.0-duckling285
   - apiVersion: v2
     appVersion: v0.1.0-h10i-f693f1f8
-    created: "2026-12-20T19:39:10.716119256Z"
+    created: '2026-12-20T19:39:10.716119256Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -619,7 +591,7 @@ entries:
     version: 1.41.0-duckling284
   - apiVersion: v2
     appVersion: v0.1.0-h10i-156f42e8
-    created: "2026-12-20T16:51:33.534700442Z"
+    created: '2026-12-20T16:51:33.534700442Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -647,7 +619,7 @@ entries:
     version: 1.41.0-duckling283
   - apiVersion: v2
     appVersion: v0.1.0-sev-0eb4219b
-    created: "2026-12-20T16:53:29.860909188Z"
+    created: '2026-12-20T16:53:29.860909188Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -675,7 +647,7 @@ entries:
     version: 1.41.0-duckling282-gsev1
   - apiVersion: v2
     appVersion: v0.1.0-h10i-e6d3a5c1
-    created: "2026-12-20T14:09:39.09059951Z"
+    created: '2026-12-20T14:09:39.09059951Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -703,7 +675,7 @@ entries:
     version: 1.41.0-duckling282
   - apiVersion: v2
     appVersion: v0.1.0-h10i-f0a5b4d2
-    created: "2026-12-20T08:39:49.430119487Z"
+    created: '2026-12-20T08:39:49.430119487Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -731,7 +703,7 @@ entries:
     version: 1.41.0-duckling281
   - apiVersion: v2
     appVersion: v0.1.0-h10i-be8ea5d6
-    created: "2026-12-19T23:22:04.481007036Z"
+    created: '2026-12-19T23:22:04.481007036Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -759,7 +731,7 @@ entries:
     version: 1.41.0-duckling280
   - apiVersion: v2
     appVersion: v0.1.0-h10i-887c22e1
-    created: "2026-12-19T20:15:50.723357735Z"
+    created: '2026-12-19T20:15:50.723357735Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -787,7 +759,7 @@ entries:
     version: 1.41.0-duckling279
   - apiVersion: v2
     appVersion: v0.1.0-h10i-b0864028
-    created: "2026-12-19T17:27:41.783120131Z"
+    created: '2026-12-19T17:27:41.783120131Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -815,7 +787,7 @@ entries:
     version: 1.41.0-duckling278
   - apiVersion: v2
     appVersion: v0.1.0-h10i-a11a0d10
-    created: "2026-12-19T15:13:21.518449566Z"
+    created: '2026-12-19T15:13:21.518449566Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -843,7 +815,7 @@ entries:
     version: 1.41.0-duckling277
   - apiVersion: v2
     appVersion: v0.1.0-m3-88164ab0
-    created: "2026-12-19T10:40:50.609791951Z"
+    created: '2026-12-19T10:40:50.609791951Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -871,7 +843,7 @@ entries:
     version: 1.41.0-duckling276
   - apiVersion: v2
     appVersion: v0.1.0-m3-e3dea5e2-lts
-    created: "2026-12-19T11:02:22.776851751Z"
+    created: '2026-12-19T11:02:22.776851751Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -899,7 +871,7 @@ entries:
     version: 1.41.0-duckling275
   - apiVersion: v2
     appVersion: v0.1.0-m3-e3dea5e2-lts
-    created: "2026-12-19T10:30:22.130533141Z"
+    created: '2026-12-19T10:30:22.130533141Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -927,7 +899,7 @@ entries:
     version: 1.41.0-duckling274
   - apiVersion: v2
     appVersion: v0.1.0-m3-3ada18d9
-    created: "2026-12-19T09:28:29.991581656Z"
+    created: '2026-12-19T09:28:29.991581656Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -955,7 +927,7 @@ entries:
     version: 1.41.0-duckling273
   - apiVersion: v2
     appVersion: v0.1.0-m3-e3dea5e2
-    created: "2026-12-19T02:50:35.665489488Z"
+    created: '2026-12-19T02:50:35.665489488Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -983,7 +955,7 @@ entries:
     version: 1.41.0-duckling272
   - apiVersion: v2
     appVersion: v0.1.0-m3-16698138
-    created: "2026-12-19T01:43:18.680196146Z"
+    created: '2026-12-19T01:43:18.680196146Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1011,7 +983,7 @@ entries:
     version: 1.41.0-duckling271
   - apiVersion: v2
     appVersion: v0.1.0-m3-3290dc24
-    created: "2026-12-19T01:17:42.244083097Z"
+    created: '2026-12-19T01:17:42.244083097Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1039,7 +1011,7 @@ entries:
     version: 1.41.0-duckling270
   - apiVersion: v2
     appVersion: v0.1.0-ksyscall-3a03cbbe
-    created: "2026-12-18T23:42:02.97505051Z"
+    created: '2026-12-18T23:42:02.97505051Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1067,7 +1039,7 @@ entries:
     version: 1.41.0-duckling269
   - apiVersion: v2
     appVersion: v0.1.0-m3-be5f43eb
-    created: "2026-12-18T23:10:09.773846171Z"
+    created: '2026-12-18T23:10:09.773846171Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1095,7 +1067,7 @@ entries:
     version: 1.41.0-duckling268
   - apiVersion: v2
     appVersion: v0.1.0-m3-6c3d6f45
-    created: "2026-12-18T22:22:30.666267285Z"
+    created: '2026-12-18T22:22:30.666267285Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1123,7 +1095,7 @@ entries:
     version: 1.41.0-duckling267
   - apiVersion: v2
     appVersion: v0.1.0-m3-d486dddb
-    created: "2026-12-18T21:24:19.339759391Z"
+    created: '2026-12-18T21:24:19.339759391Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1151,7 +1123,7 @@ entries:
     version: 1.41.0-duckling266
   - apiVersion: v2
     appVersion: v0.1.0-m3-5c428a83
-    created: "2026-12-17T22:36:03.975908827Z"
+    created: '2026-12-17T22:36:03.975908827Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1179,7 +1151,7 @@ entries:
     version: 1.41.0-duckling265
   - apiVersion: v2
     appVersion: v0.1.0-m3-5c428a83
-    created: "2026-12-17T19:30:49.187309318Z"
+    created: '2026-12-17T19:30:49.187309318Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1207,7 +1179,7 @@ entries:
     version: 1.41.0-duckling264
   - apiVersion: v2
     appVersion: v0.1.0-m3-f6b497b3
-    created: "2026-12-13T15:08:24.715841272Z"
+    created: '2026-12-13T15:08:24.715841272Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1235,7 +1207,7 @@ entries:
     version: 1.41.0-duckling263
   - apiVersion: v2
     appVersion: v0.1.0-m3-f6b497b3
-    created: "2026-12-13T11:36:26.56631205Z"
+    created: '2026-12-13T11:36:26.56631205Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1263,7 +1235,7 @@ entries:
     version: 1.41.0-duckling262
   - apiVersion: v2
     appVersion: v0.1.0-m3-f6b497b3
-    created: "2026-12-13T10:26:04.818330989Z"
+    created: '2026-12-13T10:26:04.818330989Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1291,7 +1263,7 @@ entries:
     version: 1.41.0-duckling261
   - apiVersion: v2
     appVersion: v0.1.0-m3-0656df9b
-    created: "2026-12-13T09:16:26.946656899Z"
+    created: '2026-12-13T09:16:26.946656899Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1319,7 +1291,7 @@ entries:
     version: 1.41.0-duckling260
   - apiVersion: v2
     appVersion: v0.1.0-m3-0656df9b
-    created: "2026-12-13T07:47:30.846358492Z"
+    created: '2026-12-13T07:47:30.846358492Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1347,7 +1319,7 @@ entries:
     version: 1.41.0-duckling259
   - apiVersion: v2
     appVersion: v0.1.0-m3-1969ebfe
-    created: "2026-12-12T20:59:57.603974756Z"
+    created: '2026-12-12T20:59:57.603974756Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1375,7 +1347,7 @@ entries:
     version: 1.41.0-duckling258
   - apiVersion: v2
     appVersion: v0.1.0-m3-1969ebfe
-    created: "2026-12-12T20:38:36.875298381Z"
+    created: '2026-12-12T20:38:36.875298381Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1403,7 +1375,7 @@ entries:
     version: 1.41.0-duckling257
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-12T19:26:10.441688412Z"
+    created: '2026-12-12T19:26:10.441688412Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1431,7 +1403,7 @@ entries:
     version: 1.41.0-duckling256
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-12T15:08:25.151166487Z"
+    created: '2026-12-12T15:08:25.151166487Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1459,7 +1431,7 @@ entries:
     version: 1.41.0-duckling255
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-12T13:54:23.581741858Z"
+    created: '2026-12-12T13:54:23.581741858Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1487,7 +1459,7 @@ entries:
     version: 1.41.0-duckling254
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-12T13:05:13.68240517Z"
+    created: '2026-12-12T13:05:13.68240517Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1515,7 +1487,7 @@ entries:
     version: 1.41.0-duckling253
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-12T02:49:23.328753213Z"
+    created: '2026-12-12T02:49:23.328753213Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1549,7 +1521,7 @@ entries:
     version: 1.41.0-duckling252
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-11T23:58:43.028463908Z"
+    created: '2026-12-11T23:58:43.028463908Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1583,7 +1555,7 @@ entries:
     version: 1.41.0-duckling251
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-11T23:02:49.045109997Z"
+    created: '2026-12-11T23:02:49.045109997Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1617,7 +1589,7 @@ entries:
     version: 1.41.0-duckling250
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-11T21:49:51.525429498Z"
+    created: '2026-12-11T21:49:51.525429498Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: bob-daemon-alert-crd
@@ -1652,7 +1624,7 @@ entries:
   kubescape-cloud-operator:
   - apiVersion: v2
     appVersion: 1.14.5
-    created: "2023-08-15T12:06:08.133441333Z"
+    created: '2023-08-15T12:06:08.133441333Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: bc714da5023e22bd39ef6adca547eb7f30911697a85e307abf656ef245dce456
     home: https://www.armosec.io/
@@ -1676,7 +1648,7 @@ entries:
     version: 1.14.5
   - apiVersion: v2
     appVersion: 1.14.4
-    created: "2023-08-06T18:42:37.398636779Z"
+    created: '2023-08-06T18:42:37.398636779Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 4f79cc9d1577a1a653b2c7b88c2785584e5a5fa28aa2584ed571341ff3eaeadc
     home: https://www.armosec.io/
@@ -1700,7 +1672,7 @@ entries:
     version: 1.14.4
   - apiVersion: v2
     appVersion: 1.14.3
-    created: "2023-07-31T15:55:47.020953825Z"
+    created: '2023-07-31T15:55:47.020953825Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 4f4b40a745a373f654bf8f3cbbf5afb8de9e00441595cf4429d834687f59d316
     home: https://www.armosec.io/
@@ -1724,7 +1696,7 @@ entries:
     version: 1.14.3
   - apiVersion: v2
     appVersion: 1.14.2
-    created: "2023-07-26T06:18:17.186182746Z"
+    created: '2023-07-26T06:18:17.186182746Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 9637307867ffc9f380931bbd54506a91afc4677b02be805085e0ddb5a75437ca
     home: https://www.armosec.io/
@@ -1748,7 +1720,7 @@ entries:
     version: 1.14.2
   - apiVersion: v2
     appVersion: 1.14.1
-    created: "2023-07-13T14:43:37.886147368Z"
+    created: '2023-07-13T14:43:37.886147368Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 0a5fc96e0318581dbb11bfd05af284c3810a6020407844db45f53cdbd760c6bb
     home: https://www.armosec.io/
@@ -1772,7 +1744,7 @@ entries:
     version: 1.14.1
   - apiVersion: v2
     appVersion: 1.14.0
-    created: "2023-07-12T17:07:31.509360399Z"
+    created: '2023-07-12T17:07:31.509360399Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 77febaeb7ea772f1b3ce16c985cfd6d7984db758cbb35b95617492e47eaff743
     home: https://www.armosec.io/
@@ -1796,7 +1768,7 @@ entries:
     version: 1.14.0
   - apiVersion: v2
     appVersion: 1.13.7
-    created: "2023-07-06T13:25:45.281349708Z"
+    created: '2023-07-06T13:25:45.281349708Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 68a1f2317ea07eeeeff0580c62e60d2753140cd10bd04457d778fcd37e206e2c
     home: https://www.armosec.io/
@@ -1820,7 +1792,7 @@ entries:
     version: 1.13.7
   - apiVersion: v2
     appVersion: 1.13.5
-    created: "2023-07-02T06:47:45.300419219Z"
+    created: '2023-07-02T06:47:45.300419219Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: e37712b5de756e83f128bdb6da14e7c1c2ba289dceab42dc9e02386a6891c62c
     home: https://www.armosec.io/
@@ -1844,7 +1816,7 @@ entries:
     version: 1.13.5
   - apiVersion: v2
     appVersion: 1.13.3
-    created: "2023-06-21T11:56:46.763437043Z"
+    created: '2023-06-21T11:56:46.763437043Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: c92dc4b235623a077f4b162d17ec8f9884f6fba048fcebd6fe96455d7176aeaa
     home: https://www.armosec.io/
@@ -1868,7 +1840,7 @@ entries:
     version: 1.13.3
   - apiVersion: v2
     appVersion: 1.13.2
-    created: "2023-06-20T11:37:59.233003234Z"
+    created: '2023-06-20T11:37:59.233003234Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: c0910a9755d7ef44e9d388eb645d45b81f6be91fa72f7e5f59fb81640ae88cdd
     home: https://www.armosec.io/
@@ -1892,7 +1864,7 @@ entries:
     version: 1.13.2
   - apiVersion: v2
     appVersion: 1.13.1
-    created: "2023-06-19T08:54:52.688096472Z"
+    created: '2023-06-19T08:54:52.688096472Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 34f7fdaa68f059b0864b37de945b876b0757d55fe88e473d8b42cfb5b009a4f0
     home: https://www.armosec.io/
@@ -1916,7 +1888,7 @@ entries:
     version: 1.13.1
   - apiVersion: v2
     appVersion: 1.12.5
-    created: "2023-06-15T18:45:35.907149865Z"
+    created: '2023-06-15T18:45:35.907149865Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: cfd89f1078f192b645c6149b896d737c5cb9c964f7b44529bbdea71a8cf00f49
     home: https://www.armosec.io/
@@ -1940,7 +1912,7 @@ entries:
     version: 1.12.5
   - apiVersion: v2
     appVersion: 1.12.1
-    created: "2023-06-08T08:10:47.888730392Z"
+    created: '2023-06-08T08:10:47.888730392Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: cea0fbdafa52794630499258c11896860c77ffb4d5e90a02cb252821ff80506c
     home: https://www.armosec.io/
@@ -1964,7 +1936,7 @@ entries:
     version: 1.12.1
   - apiVersion: v2
     appVersion: 1.12.0
-    created: "2023-06-08T07:28:10.927645794Z"
+    created: '2023-06-08T07:28:10.927645794Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 205aceb25f151110542b5b8667a30933b8535b9f6ba64ed12cc0676c33f78272
     home: https://www.armosec.io/
@@ -1988,7 +1960,7 @@ entries:
     version: 1.12.0
   - apiVersion: v2
     appVersion: 1.11.3
-    created: "2023-06-04T18:47:54.765620608Z"
+    created: '2023-06-04T18:47:54.765620608Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 006b03281486d873907c78f719ac5d2ea413c929fc15e30ad582167a7b003ae0
     home: https://www.armosec.io/
@@ -2012,7 +1984,7 @@ entries:
     version: 1.11.3
   - apiVersion: v2
     appVersion: 1.11.2
-    created: "2023-05-31T07:58:05.873105621Z"
+    created: '2023-05-31T07:58:05.873105621Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 31f97f082415194ca00bcdecfedd69bbc90b8b9b04929fc3d6f041f8bee44f82
     home: https://www.armosec.io/
@@ -2036,7 +2008,7 @@ entries:
     version: 1.11.2
   - apiVersion: v2
     appVersion: 1.11.1
-    created: "2023-05-29T09:00:06.923710688Z"
+    created: '2023-05-29T09:00:06.923710688Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: f7820e73d5c916e43e6f10649cd5b0c37fb2a7a27627bcb7892f9cf69b9b4a8d
     home: https://www.armosec.io/
@@ -2060,7 +2032,7 @@ entries:
     version: 1.11.1
   - apiVersion: v2
     appVersion: 1.11.0
-    created: "2023-05-28T14:24:09.547525373Z"
+    created: '2023-05-28T14:24:09.547525373Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: f4a14d952a3101bf2e62f2d2b3aae726cbdfdd573c907bfc43c39701a4b1a19e
     home: https://www.armosec.io/
@@ -2084,7 +2056,7 @@ entries:
     version: 1.11.0
   - apiVersion: v2
     appVersion: 1.10.17
-    created: "2023-05-16T14:06:25.785430874Z"
+    created: '2023-05-16T14:06:25.785430874Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 84856405615b31f85fe879519fdf22e65de75c6d43e52c51061f7c5af9550f1c
     home: https://www.armosec.io/
@@ -2108,7 +2080,7 @@ entries:
     version: 1.10.17
   - apiVersion: v2
     appVersion: 1.10.15
-    created: "2023-05-03T11:56:12.358369617Z"
+    created: '2023-05-03T11:56:12.358369617Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: a0a4bf9b2c02881a18d9023decf669eacf631a4fc4e1402a17f51373ee59784f
     home: https://www.armosec.io/
@@ -2132,7 +2104,7 @@ entries:
     version: 1.10.15
   - apiVersion: v2
     appVersion: 1.10.14
-    created: "2023-05-03T08:39:37.138456804Z"
+    created: '2023-05-03T08:39:37.138456804Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 33bde86a6d49678903e0f32a06b9e9a214bfbfb05b5c22551766c4a9fa914800
     home: https://www.armosec.io/
@@ -2156,7 +2128,7 @@ entries:
     version: 1.10.14
   - apiVersion: v2
     appVersion: 1.10.13
-    created: "2023-05-02T06:04:07.956679949Z"
+    created: '2023-05-02T06:04:07.956679949Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: af1d38bda6616133b1fb4ad8512511f15c1955215e8b148f75b19ccd24416dae
     home: https://www.armosec.io/
@@ -2180,7 +2152,7 @@ entries:
     version: 1.10.13
   - apiVersion: v2
     appVersion: 1.10.12
-    created: "2023-04-27T08:48:34.536926301Z"
+    created: '2023-04-27T08:48:34.536926301Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: eca8944be9dad736d8fc7c33690d7d79baeb1a9b628f6c14f8035a0be6eeea7b
     home: https://www.armosec.io/
@@ -2204,7 +2176,7 @@ entries:
     version: 1.10.12
   - apiVersion: v2
     appVersion: 1.10.11
-    created: "2023-04-20T19:26:22.174682233Z"
+    created: '2023-04-20T19:26:22.174682233Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 3938d2a9c262d00f5752684e74f3df1e3e91fae635a9dfeae7910e62a596df92
     home: https://www.armosec.io/
@@ -2228,7 +2200,7 @@ entries:
     version: 1.10.11
   - apiVersion: v2
     appVersion: 1.10.10
-    created: "2023-04-17T08:16:52.829929582Z"
+    created: '2023-04-17T08:16:52.829929582Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 5695fd8298726dea2f1bdf58026f2678a3686bcd480dea01b2a34bc969f30c38
     home: https://www.armosec.io/
@@ -2252,7 +2224,7 @@ entries:
     version: 1.10.10
   - apiVersion: v2
     appVersion: 1.10.9
-    created: "2023-04-17T05:42:47.561380646Z"
+    created: '2023-04-17T05:42:47.561380646Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 1d9dc0754102b7ca541d30e0cc9312e65a5ecac7832a86dfe835159ea500cbe6
     home: https://www.armosec.io/
@@ -2276,7 +2248,7 @@ entries:
     version: 1.10.9
   - apiVersion: v2
     appVersion: 1.10.8
-    created: "2023-03-15T13:16:04.637881886Z"
+    created: '2023-03-15T13:16:04.637881886Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: f3a2b3319cd92851d5b397b3c33cdae270d0f37df2cbb687077ce6cb03e21fd9
     home: https://www.armosec.io/
@@ -2300,7 +2272,7 @@ entries:
     version: 1.10.8
   - apiVersion: v2
     appVersion: 1.10.6
-    created: "2023-03-14T09:54:27.905628593Z"
+    created: '2023-03-14T09:54:27.905628593Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 66cfdb4b694b23e7c271dae50ccc3bb4d238c8df2764450cbcc2207a7e10cc39
     home: https://www.armosec.io/
@@ -2324,7 +2296,7 @@ entries:
     version: 1.10.6
   - apiVersion: v2
     appVersion: 1.10.5
-    created: "2023-03-09T12:25:02.897131717Z"
+    created: '2023-03-09T12:25:02.897131717Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: ad1025ca32d13f73ca9c06afa47d12ab409b0172377acb4f847d9edcf3692878
     home: https://www.armosec.io/
@@ -2348,7 +2320,7 @@ entries:
     version: 1.10.5
   - apiVersion: v2
     appVersion: 1.10.4
-    created: "2023-03-08T10:18:14.951581879Z"
+    created: '2023-03-08T10:18:14.951581879Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 10ca4e5a178fccad4eb53d182324ce4dad2f7ac7d2ecade8cab2afa896606f58
     home: https://www.armosec.io/
@@ -2372,7 +2344,7 @@ entries:
     version: 1.10.4
   - apiVersion: v2
     appVersion: 1.10.3
-    created: "2023-03-07T10:30:23.69114034Z"
+    created: '2023-03-07T10:30:23.69114034Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: e42c265b9e6e5e5dd9389a18acdb0526ba8db0771e40c08e6565e484aea34b5d
     home: https://www.armosec.io/
@@ -2396,7 +2368,7 @@ entries:
     version: 1.10.3
   - apiVersion: v2
     appVersion: 1.10.0
-    created: "2023-03-01T09:48:49.340990706Z"
+    created: '2023-03-01T09:48:49.340990706Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 28e0225b0921793c7c8489a2c524bb6fe9b3d22df34c8d406efd46d1c07df883
     home: https://www.armosec.io/
@@ -2420,7 +2392,7 @@ entries:
     version: 1.10.0
   - apiVersion: v2
     appVersion: 1.9.23
-    created: "2023-02-28T13:12:03.151767556Z"
+    created: '2023-02-28T13:12:03.151767556Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 93359281b9a04dd8b52255beb0e4cce1896ac4b520b942af1be0681a8b67b1f7
     home: https://www.armosec.io/
@@ -2444,7 +2416,7 @@ entries:
     version: 1.9.23
   - apiVersion: v2
     appVersion: 1.9.21
-    created: "2023-02-28T10:15:47.279922691Z"
+    created: '2023-02-28T10:15:47.279922691Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 095f8e252b2d2b08ba5c4358e67121bd2f153e962c743a4d0592ab74a86d84f6
     home: https://www.armosec.io/
@@ -2468,7 +2440,7 @@ entries:
     version: 1.9.21
   - apiVersion: v2
     appVersion: 1.9.20
-    created: "2023-02-28T09:00:49.477457744Z"
+    created: '2023-02-28T09:00:49.477457744Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: e1ed0cbe1b1e8c8e917cc943cc635509ae20f22d7e8ed6db9b8063f1d08815f8
     home: https://www.armosec.io/
@@ -2492,7 +2464,7 @@ entries:
     version: 1.9.20
   - apiVersion: v2
     appVersion: 1.9.19
-    created: "2023-02-28T07:12:08.251364668Z"
+    created: '2023-02-28T07:12:08.251364668Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 76e50e21c65c654fef2f3fc2d83f7a25301c0968c0c845e64e62bdecb1d8101f
     home: https://www.armosec.io/
@@ -2516,7 +2488,7 @@ entries:
     version: 1.9.19
   - apiVersion: v2
     appVersion: 1.9.18
-    created: "2023-02-27T20:54:24.4768266Z"
+    created: '2023-02-27T20:54:24.4768266Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 719f4c4f26106b4c98ba969c29e65352a9b7c605557e9f3de047c56c0c8079e5
     home: https://www.armosec.io/
@@ -2540,7 +2512,7 @@ entries:
     version: 1.9.18
   - apiVersion: v2
     appVersion: 1.9.17
-    created: "2023-02-27T14:25:26.974182795Z"
+    created: '2023-02-27T14:25:26.974182795Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 3711e0c4cd3a51dc3d24973d7f285f5998a963a28996dd25f8bf65936c1b4074
     home: https://www.armosec.io/
@@ -2564,7 +2536,7 @@ entries:
     version: 1.9.17
   - apiVersion: v2
     appVersion: 1.9.16
-    created: "2023-02-27T10:57:52.803441511Z"
+    created: '2023-02-27T10:57:52.803441511Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: f00b3f412527887638c326935ae2cb5ce1a44a3d90aaded447fd0c6c38fc7000
     home: https://www.armosec.io/
@@ -2588,7 +2560,7 @@ entries:
     version: 1.9.16
   - apiVersion: v2
     appVersion: 1.9.15
-    created: "2023-02-26T17:53:18.888967933Z"
+    created: '2023-02-26T17:53:18.888967933Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 308406f588598be6966676f0fd3773df679d90a926a833707610795d6c977e4d
     home: https://www.armosec.io/
@@ -2612,7 +2584,7 @@ entries:
     version: 1.9.15
   - apiVersion: v2
     appVersion: 1.9.12
-    created: "2023-02-23T16:50:02.758111641Z"
+    created: '2023-02-23T16:50:02.758111641Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 893c7cac8ee49b0e051cb5e204807075062ce5399bd1d84a83be031337e8fa14
     home: https://www.armosec.io/
@@ -2636,7 +2608,7 @@ entries:
     version: 1.9.12
   - apiVersion: v2
     appVersion: 1.9.11
-    created: "2023-02-23T08:24:20.43824068Z"
+    created: '2023-02-23T08:24:20.43824068Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: e32f075848363f36f623f5dceb5c01fcd25adedc6e66505a616a62a074831cf2
     home: https://www.armosec.io/
@@ -2660,7 +2632,7 @@ entries:
     version: 1.9.11
   - apiVersion: v2
     appVersion: 1.9.10
-    created: "2023-02-21T17:32:06.049050614Z"
+    created: '2023-02-21T17:32:06.049050614Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 84adcdd7633e9e0f8770c1b172078b0fc16c34823d7fda22e1d98d7ccd65904d
     home: https://www.armosec.io/
@@ -2684,7 +2656,7 @@ entries:
     version: 1.9.10
   - apiVersion: v2
     appVersion: 1.9.9
-    created: "2023-02-21T06:54:54.366986844Z"
+    created: '2023-02-21T06:54:54.366986844Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 1c95dfd7187ef969aeef98e6c673d0bc52f55a058bd12ddde70b86a72007a13e
     home: https://www.armosec.io/
@@ -2708,7 +2680,7 @@ entries:
     version: 1.9.9
   - apiVersion: v2
     appVersion: 1.9.8
-    created: "2023-02-15T11:05:53.360600679Z"
+    created: '2023-02-15T11:05:53.360600679Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 479d0d8b86578b1b55928ac7f24780bc2ca322b09e004391172334bd0cb8f557
     home: https://www.armosec.io/
@@ -2732,7 +2704,7 @@ entries:
     version: 1.9.8
   - apiVersion: v2
     appVersion: 1.9.6
-    created: "2023-02-09T15:05:13.945379162Z"
+    created: '2023-02-09T15:05:13.945379162Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 09b9ce4976ac77f1c14b55f3320873c5b195f337aee46971935fafbb45c5d95d
     home: https://www.armosec.io/
@@ -2756,7 +2728,7 @@ entries:
     version: 1.9.6
   - apiVersion: v2
     appVersion: 1.9.5
-    created: "2023-02-02T08:33:02.985437008Z"
+    created: '2023-02-02T08:33:02.985437008Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: ca0bbf6e8af13699ef7ae10398dafa63346fd5bc29528becf3fb75c5dfeef9e6
     home: https://www.armosec.io/
@@ -2780,7 +2752,7 @@ entries:
     version: 1.9.5
   - apiVersion: v2
     appVersion: 1.9.4
-    created: "2023-02-02T07:52:45.510447708Z"
+    created: '2023-02-02T07:52:45.510447708Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 79835a29909dc06dd5306ce0dbd2ab034b8223dabc8b59ad83d6403187f64e0e
     home: https://www.armosec.io/
@@ -2804,7 +2776,7 @@ entries:
     version: 1.9.4
   - apiVersion: v2
     appVersion: 1.9.3
-    created: "2023-01-18T16:10:19.501642363Z"
+    created: '2023-01-18T16:10:19.501642363Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 404aa729df890c9b0c763da19c5288b3be128792f1d28e83d5dadbf1ec315c4d
     home: https://www.armosec.io/
@@ -2828,7 +2800,7 @@ entries:
     version: 1.9.3
   - apiVersion: v2
     appVersion: 1.9.2
-    created: "2023-01-18T12:26:45.580711375Z"
+    created: '2023-01-18T12:26:45.580711375Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: e607987af2b6315e230816495ea363d180695506a4d40a77cc37dd974fee65e4
     home: https://www.armosec.io/
@@ -2852,7 +2824,7 @@ entries:
     version: 1.9.2
   - apiVersion: v2
     appVersion: 1.8.12
-    created: "2023-01-08T14:21:53.82380911Z"
+    created: '2023-01-08T14:21:53.82380911Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: a48898ca77b970aee45c525707bdaec8f61c5d13cca4a2e8006197ddf4219fdb
     home: https://www.armosec.io/
@@ -2873,7 +2845,7 @@ entries:
     version: 1.8.18
   - apiVersion: v2
     appVersion: 1.8.10
-    created: "2022-12-22T12:52:35.958661836Z"
+    created: '2022-12-22T12:52:35.958661836Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: e7796ec869732d9a7c9db6ff669aa58dd9b6664460ed1bef377bb02bed9bc387
     home: https://www.armosec.io/
@@ -2894,7 +2866,7 @@ entries:
     version: 1.8.10
   - apiVersion: v2
     appVersion: 1.8.9
-    created: "2022-12-22T12:38:23.942261503Z"
+    created: '2022-12-22T12:38:23.942261503Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 49981e49c09754cd48ad9c9a1547aad173048d25086db3223490144b78921e89
     home: https://www.armosec.io/
@@ -2915,7 +2887,7 @@ entries:
     version: 1.8.9
   - apiVersion: v2
     appVersion: v1.8.7
-    created: "2022-11-17T07:12:34.740757088Z"
+    created: '2022-11-17T07:12:34.740757088Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: c4ede77af4c9db081399399388237bcbc1d8be8fec89319449b5c7e21370ceed
     home: https://www.armosec.io/
@@ -2936,7 +2908,7 @@ entries:
     version: 1.8.7
   - apiVersion: v2
     appVersion: v1.8.6
-    created: "2022-11-06T17:38:48.458398187Z"
+    created: '2022-11-06T17:38:48.458398187Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 1156d9632d0a472a56b9698417643ec9358c280eb045eb284b224f5d9cef8cfe
     home: https://www.armosec.io/
@@ -2957,7 +2929,7 @@ entries:
     version: 1.8.6
   - apiVersion: v2
     appVersion: v1.8.5
-    created: "2022-10-13T11:09:39.822013499Z"
+    created: '2022-10-13T11:09:39.822013499Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: bc4369ecc8abe75e9d71b6c62466bf2a9942bdfd22ef0e4fbb1f5f71ee6f7fcd
     home: https://www.armosec.io/
@@ -2978,7 +2950,7 @@ entries:
     version: 1.8.5
   - apiVersion: v2
     appVersion: v1.8.3
-    created: "2022-09-29T14:42:59.702764156Z"
+    created: '2022-09-29T14:42:59.702764156Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 159f1be1893bbaccf1ac7c500bba7ce3630bac194ee50b104239d095bbe19700
     home: https://www.armosec.io/
@@ -2999,7 +2971,7 @@ entries:
     version: 1.8.3
   - apiVersion: v2
     appVersion: v1.8.1
-    created: "2022-09-15T11:14:40.994556253Z"
+    created: '2022-09-15T11:14:40.994556253Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: fdbf86ade6bf320a1af4061099cc2c09a43a96ad046361491fcc40f18b71227e
     home: https://www.armosec.io/
@@ -3020,7 +2992,7 @@ entries:
     version: 1.8.1
   - apiVersion: v2
     appVersion: v1.8.0
-    created: "2022-09-07T11:42:47.262616829Z"
+    created: '2022-09-07T11:42:47.262616829Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: d99ef02ca0f7c9f9d799b5d2d77a3e5f84defece244127af44742679302228db
     home: https://www.armosec.io/
@@ -3042,7 +3014,7 @@ entries:
   kubescape-labs:
   - apiVersion: v2
     appVersion: 2.0.0-beta0
-    created: "2023-04-20T20:09:25.739624679Z"
+    created: '2023-04-20T20:09:25.739624679Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: d35d4f0957d7b084fd4822069b48e10d7222bf51db942af9d28a0b5e7c98e908
     home: https://www.armosec.io/
@@ -3067,7 +3039,7 @@ entries:
   kubescape-operator:
   - apiVersion: v2
     appVersion: v0.1.0-resolver-2c1e8368
-    created: "2026-10-29T11:38:11.274661675Z"
+    created: '2026-10-29T11:38:11.274661675Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3101,7 +3073,7 @@ entries:
     version: 1.41.0-duckling99
   - apiVersion: v2
     appVersion: v0.1.0-subtract-f8d02709
-    created: "2026-10-29T05:14:47.491091914Z"
+    created: '2026-10-29T05:14:47.491091914Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3135,7 +3107,7 @@ entries:
     version: 1.41.0-duckling98
   - apiVersion: v2
     appVersion: v0.1.0-subtract-f8d02709
-    created: "2026-10-29T04:00:42.22183456Z"
+    created: '2026-10-29T04:00:42.22183456Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3169,7 +3141,7 @@ entries:
     version: 1.41.0-duckling97
   - apiVersion: v2
     appVersion: v0.1.0-subtract-f8d02709
-    created: "2026-10-28T12:47:15.870345976Z"
+    created: '2026-10-28T12:47:15.870345976Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3203,7 +3175,7 @@ entries:
     version: 1.41.0-duckling96
   - apiVersion: v2
     appVersion: v0.1.0-subtract-f8d02709
-    created: "2026-10-28T12:50:32.135644795Z"
+    created: '2026-10-28T12:50:32.135644795Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3237,7 +3209,7 @@ entries:
     version: 1.41.0-duckling96
   - apiVersion: v2
     appVersion: v0.1.0-subtract-2826e7fd
-    created: "2026-10-28T04:12:42.049142779Z"
+    created: '2026-10-28T04:12:42.049142779Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3271,7 +3243,7 @@ entries:
     version: 1.41.0-duckling95
   - apiVersion: v2
     appVersion: v0.1.0-subtract-50cf0f2b
-    created: "2026-10-28T03:10:39.483889026Z"
+    created: '2026-10-28T03:10:39.483889026Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3305,7 +3277,7 @@ entries:
     version: 1.41.0-duckling94
   - apiVersion: v2
     appVersion: v0.1.0-netpeer-emptyargs-f68bd592
-    created: "2026-10-27T03:02:29.179600187Z"
+    created: '2026-10-27T03:02:29.179600187Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3339,7 +3311,7 @@ entries:
     version: 1.41.0-duckling93
   - apiVersion: v2
     appVersion: v0.1.0-netpeer-15e70638
-    created: "2026-10-27T01:09:06.213851519Z"
+    created: '2026-10-27T01:09:06.213851519Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3373,7 +3345,7 @@ entries:
     version: 1.41.0-duckling92
   - apiVersion: v2
     appVersion: v0.1.0-rogue105
-    created: "2026-10-25T02:28:11.08168961Z"
+    created: '2026-10-25T02:28:11.08168961Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3407,7 +3379,7 @@ entries:
     version: 1.41.0-duckling91
   - apiVersion: v2
     appVersion: v0.1.0-rogue105
-    created: "2026-10-24T19:20:15.309575732Z"
+    created: '2026-10-24T19:20:15.309575732Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3441,7 +3413,7 @@ entries:
     version: 1.41.0-duckling90
   - apiVersion: v2
     appVersion: v0.1.0-rogue15
-    created: "2026-09-09T18:49:50.271146074Z"
+    created: '2026-09-09T18:49:50.271146074Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3475,7 +3447,7 @@ entries:
     version: 1.41.0-duckling9
   - apiVersion: v2
     appVersion: v0.1.0-rogue105
-    created: "2026-10-24T18:31:47.084909188Z"
+    created: '2026-10-24T18:31:47.084909188Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3509,7 +3481,7 @@ entries:
     version: 1.41.0-duckling89
   - apiVersion: v2
     appVersion: v0.1.0-rogue105
-    created: "2026-10-24T13:29:34.062516057Z"
+    created: '2026-10-24T13:29:34.062516057Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3543,7 +3515,7 @@ entries:
     version: 1.41.0-duckling88
   - apiVersion: v2
     appVersion: v0.1.0-rogue105
-    created: "2026-10-24T05:01:19.492458549Z"
+    created: '2026-10-24T05:01:19.492458549Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3577,7 +3549,7 @@ entries:
     version: 1.41.0-duckling87
   - apiVersion: v2
     appVersion: v0.1.0-rogue91
-    created: "2026-10-20T13:29:07.595959754Z"
+    created: '2026-10-20T13:29:07.595959754Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3611,7 +3583,7 @@ entries:
     version: 1.41.0-duckling86
   - apiVersion: v2
     appVersion: v0.1.0-rogue91
-    created: "2026-10-20T12:25:26.925537176Z"
+    created: '2026-10-20T12:25:26.925537176Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3645,7 +3617,7 @@ entries:
     version: 1.41.0-duckling85
   - apiVersion: v2
     appVersion: v0.1.0-rogue90
-    created: "2026-10-20T07:02:05.514557943Z"
+    created: '2026-10-20T07:02:05.514557943Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3679,7 +3651,7 @@ entries:
     version: 1.41.0-duckling84
   - apiVersion: v2
     appVersion: v0.1.0-rogue89
-    created: "2026-10-20T07:01:08.402263669Z"
+    created: '2026-10-20T07:01:08.402263669Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3713,7 +3685,7 @@ entries:
     version: 1.41.0-duckling83
   - apiVersion: v2
     appVersion: v0.1.0-rogue90
-    created: "2026-10-20T06:58:46.051371723Z"
+    created: '2026-10-20T06:58:46.051371723Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3747,7 +3719,7 @@ entries:
     version: 1.41.0-duckling82
   - apiVersion: v2
     appVersion: v0.1.0-rogue89
-    created: "2026-10-20T06:57:47.894496797Z"
+    created: '2026-10-20T06:57:47.894496797Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3781,7 +3753,7 @@ entries:
     version: 1.41.0-duckling81
   - apiVersion: v2
     appVersion: v0.1.0-rogue90
-    created: "2026-10-20T06:51:46.475411971Z"
+    created: '2026-10-20T06:51:46.475411971Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3815,7 +3787,7 @@ entries:
     version: 1.41.0-duckling80
   - apiVersion: v2
     appVersion: v0.1.0-rogue9
-    created: "2026-09-09T00:56:10.05980085Z"
+    created: '2026-09-09T00:56:10.05980085Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3849,7 +3821,7 @@ entries:
     version: 1.41.0-duckling8
   - apiVersion: v2
     appVersion: v0.1.0-rogue89
-    created: "2026-10-11T15:21:53.526016944Z"
+    created: '2026-10-11T15:21:53.526016944Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3883,7 +3855,7 @@ entries:
     version: 1.41.0-duckling79
   - apiVersion: v2
     appVersion: v0.1.0-rogue88
-    created: "2026-10-11T03:12:26.682268831Z"
+    created: '2026-10-11T03:12:26.682268831Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3917,7 +3889,7 @@ entries:
     version: 1.41.0-duckling78
   - apiVersion: v2
     appVersion: v0.1.0-rogue85
-    created: "2026-10-11T01:56:41.267730917Z"
+    created: '2026-10-11T01:56:41.267730917Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3951,7 +3923,7 @@ entries:
     version: 1.41.0-duckling77
   - apiVersion: v2
     appVersion: v0.1.0-rogue87
-    created: "2026-10-11T00:21:29.650014939Z"
+    created: '2026-10-11T00:21:29.650014939Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -3985,7 +3957,7 @@ entries:
     version: 1.41.0-duckling76
   - apiVersion: v2
     appVersion: v0.1.0-rogue86
-    created: "2026-10-10T23:21:16.606099626Z"
+    created: '2026-10-10T23:21:16.606099626Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4019,7 +3991,7 @@ entries:
     version: 1.41.0-duckling75
   - apiVersion: v2
     appVersion: v0.1.0-rogue85
-    created: "2026-10-10T21:02:19.816786088Z"
+    created: '2026-10-10T21:02:19.816786088Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4053,7 +4025,7 @@ entries:
     version: 1.41.0-duckling74
   - apiVersion: v2
     appVersion: v0.1.0-rogue85
-    created: "2026-10-10T19:50:41.096925787Z"
+    created: '2026-10-10T19:50:41.096925787Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4087,7 +4059,7 @@ entries:
     version: 1.41.0-duckling73
   - apiVersion: v2
     appVersion: v0.1.0-rogue85
-    created: "2026-10-10T18:43:01.512955434Z"
+    created: '2026-10-10T18:43:01.512955434Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4121,7 +4093,7 @@ entries:
     version: 1.41.0-duckling72
   - apiVersion: v2
     appVersion: v0.1.0-rogue85
-    created: "2026-10-10T18:10:03.350552192Z"
+    created: '2026-10-10T18:10:03.350552192Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4155,7 +4127,7 @@ entries:
     version: 1.41.0-duckling71
   - apiVersion: v2
     appVersion: v0.1.0-rogue84
-    created: "2026-10-08T14:00:31.948794729Z"
+    created: '2026-10-08T14:00:31.948794729Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4189,7 +4161,7 @@ entries:
     version: 1.41.0-duckling70
   - apiVersion: v2
     appVersion: v0.1.0-rogue8
-    created: "2026-09-08T16:54:25.260466457Z"
+    created: '2026-09-08T16:54:25.260466457Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4223,7 +4195,7 @@ entries:
     version: 1.41.0-duckling7
   - apiVersion: v2
     appVersion: v0.1.0-rogue83
-    created: "2026-10-08T12:42:19.978985853Z"
+    created: '2026-10-08T12:42:19.978985853Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4257,7 +4229,7 @@ entries:
     version: 1.41.0-duckling69
   - apiVersion: v2
     appVersion: v0.1.0-rogue83
-    created: "2026-10-08T12:25:47.280021812Z"
+    created: '2026-10-08T12:25:47.280021812Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4291,7 +4263,7 @@ entries:
     version: 1.41.0-duckling68
   - apiVersion: v2
     appVersion: v0.1.0-rogue82
-    created: "2026-10-08T11:35:42.408831229Z"
+    created: '2026-10-08T11:35:42.408831229Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4325,7 +4297,7 @@ entries:
     version: 1.41.0-duckling67
   - apiVersion: v2
     appVersion: v0.1.0-rogue82
-    created: "2026-10-08T11:16:58.508738202Z"
+    created: '2026-10-08T11:16:58.508738202Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4359,7 +4331,7 @@ entries:
     version: 1.41.0-duckling66
   - apiVersion: v2
     appVersion: v0.1.0-rogue81
-    created: "2026-10-08T10:46:37.88792423Z"
+    created: '2026-10-08T10:46:37.88792423Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4393,7 +4365,7 @@ entries:
     version: 1.41.0-duckling65
   - apiVersion: v2
     appVersion: v0.1.0-rogue81
-    created: "2026-10-08T09:13:13.66690411Z"
+    created: '2026-10-08T09:13:13.66690411Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4427,7 +4399,7 @@ entries:
     version: 1.41.0-duckling64
   - apiVersion: v2
     appVersion: v0.1.0-rogue81
-    created: "2026-10-08T08:09:34.143189542Z"
+    created: '2026-10-08T08:09:34.143189542Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4461,7 +4433,7 @@ entries:
     version: 1.41.0-duckling63
   - apiVersion: v2
     appVersion: v0.1.0-rogue81
-    created: "2026-10-08T06:16:34.058327683Z"
+    created: '2026-10-08T06:16:34.058327683Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4495,7 +4467,7 @@ entries:
     version: 1.41.0-duckling62
   - apiVersion: v2
     appVersion: duckling61
-    created: "2026-10-07T22:20:29.852396675Z"
+    created: '2026-10-07T22:20:29.852396675Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4529,7 +4501,7 @@ entries:
     version: 1.41.0-duckling61
   - apiVersion: v2
     appVersion: v0.1.0-rogue80
-    created: "2026-10-07T18:36:00.973268945Z"
+    created: '2026-10-07T18:36:00.973268945Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4563,7 +4535,7 @@ entries:
     version: 1.41.0-duckling60
   - apiVersion: v2
     appVersion: v0.1.0-rogue8
-    created: "2026-09-07T14:22:05.561482062Z"
+    created: '2026-09-07T14:22:05.561482062Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4597,7 +4569,7 @@ entries:
     version: 1.41.0-duckling6
   - apiVersion: v2
     appVersion: v0.1.0-rogue79
-    created: "2026-10-07T18:00:56.380924088Z"
+    created: '2026-10-07T18:00:56.380924088Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4631,7 +4603,7 @@ entries:
     version: 1.41.0-duckling59
   - apiVersion: v2
     appVersion: v0.1.0-rogue78
-    created: "2026-10-07T12:38:06.599812251Z"
+    created: '2026-10-07T12:38:06.599812251Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4665,7 +4637,7 @@ entries:
     version: 1.41.0-duckling58
   - apiVersion: v2
     appVersion: v0.1.0-rogue77
-    created: "2026-10-06T20:48:35.03936835Z"
+    created: '2026-10-06T20:48:35.03936835Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4699,7 +4671,7 @@ entries:
     version: 1.41.0-duckling57
   - apiVersion: v2
     appVersion: v0.1.0-rogue76
-    created: "2026-10-06T18:30:27.023943099Z"
+    created: '2026-10-06T18:30:27.023943099Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4733,7 +4705,7 @@ entries:
     version: 1.41.0-duckling56
   - apiVersion: v2
     appVersion: v0.1.0-rogue67
-    created: "2026-10-04T14:16:41.736875435Z"
+    created: '2026-10-04T14:16:41.736875435Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4767,7 +4739,7 @@ entries:
     version: 1.41.0-duckling55
   - apiVersion: v2
     appVersion: v0.1.0-rogue68
-    created: "2026-10-04T13:31:54.697330326Z"
+    created: '2026-10-04T13:31:54.697330326Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4801,7 +4773,7 @@ entries:
     version: 1.41.0-duckling54
   - apiVersion: v2
     appVersion: v0.1.0-rogue69
-    created: "2026-10-04T12:46:59.833534521Z"
+    created: '2026-10-04T12:46:59.833534521Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4835,7 +4807,7 @@ entries:
     version: 1.41.0-duckling53
   - apiVersion: v2
     appVersion: v0.1.0-rogue75
-    created: "2026-10-04T11:58:06.060971619Z"
+    created: '2026-10-04T11:58:06.060971619Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4869,7 +4841,7 @@ entries:
     version: 1.41.0-duckling52
   - apiVersion: v2
     appVersion: v0.1.0-rogue71
-    created: "2026-10-04T11:14:13.746834611Z"
+    created: '2026-10-04T11:14:13.746834611Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4903,7 +4875,7 @@ entries:
     version: 1.41.0-duckling51
   - apiVersion: v2
     appVersion: v0.1.0-rogue71
-    created: "2026-10-04T11:07:52.943016496Z"
+    created: '2026-10-04T11:07:52.943016496Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4937,7 +4909,7 @@ entries:
     version: 1.41.0-duckling50
   - apiVersion: v2
     appVersion: v0.1.0-rogue8
-    created: "2026-09-07T11:29:35.120843776Z"
+    created: '2026-09-07T11:29:35.120843776Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -4971,7 +4943,7 @@ entries:
     version: 1.41.0-duckling5
   - apiVersion: v2
     appVersion: v0.1.0-rogue74
-    created: "2026-10-04T10:20:53.258287315Z"
+    created: '2026-10-04T10:20:53.258287315Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5005,7 +4977,7 @@ entries:
     version: 1.41.0-duckling49
   - apiVersion: v2
     appVersion: v0.1.0-rogue73
-    created: "2026-10-04T09:01:23.992843258Z"
+    created: '2026-10-04T09:01:23.992843258Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5039,7 +5011,7 @@ entries:
     version: 1.41.0-duckling48
   - apiVersion: v2
     appVersion: v0.1.0-rogue72
-    created: "2026-10-04T07:45:46.962965432Z"
+    created: '2026-10-04T07:45:46.962965432Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5073,7 +5045,7 @@ entries:
     version: 1.41.0-duckling47
   - apiVersion: v2
     appVersion: v0.1.0-rogue66
-    created: "2026-10-03T09:19:10.020434886Z"
+    created: '2026-10-03T09:19:10.020434886Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5107,7 +5079,7 @@ entries:
     version: 1.41.0-duckling46
   - apiVersion: v2
     appVersion: v0.1.0-rogue65
-    created: "2026-10-03T08:05:43.783710151Z"
+    created: '2026-10-03T08:05:43.783710151Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5141,7 +5113,7 @@ entries:
     version: 1.41.0-duckling45
   - apiVersion: v2
     appVersion: v0.1.0-rogue64
-    created: "2026-10-02T22:57:31.174397886Z"
+    created: '2026-10-02T22:57:31.174397886Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5175,7 +5147,7 @@ entries:
     version: 1.41.0-duckling44
   - apiVersion: v2
     appVersion: v0.1.0-rogue63
-    created: "2026-10-02T21:55:58.493902689Z"
+    created: '2026-10-02T21:55:58.493902689Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5209,7 +5181,7 @@ entries:
     version: 1.41.0-duckling43
   - apiVersion: v2
     appVersion: v0.1.0-rogue62
-    created: "2026-10-02T21:08:33.207624664Z"
+    created: '2026-10-02T21:08:33.207624664Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5243,7 +5215,7 @@ entries:
     version: 1.41.0-duckling42
   - apiVersion: v2
     appVersion: v0.1.0-rogue61
-    created: "2026-10-02T20:06:38.086182883Z"
+    created: '2026-10-02T20:06:38.086182883Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5277,7 +5249,7 @@ entries:
     version: 1.41.0-duckling41
   - apiVersion: v2
     appVersion: v0.1.0-rogue60
-    created: "2026-10-02T04:00:20.41301349Z"
+    created: '2026-10-02T04:00:20.41301349Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5311,7 +5283,7 @@ entries:
     version: 1.41.0-duckling40
   - apiVersion: v2
     appVersion: v0.1.0-rogue7
-    created: "2026-09-07T07:41:54.740000438Z"
+    created: '2026-09-07T07:41:54.740000438Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5345,7 +5317,7 @@ entries:
     version: 1.41.0-duckling4
   - apiVersion: v2
     appVersion: v0.1.0-rogue7
-    created: "2026-09-07T09:00:06.561123188Z"
+    created: '2026-09-07T09:00:06.561123188Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5379,7 +5351,7 @@ entries:
     version: 1.41.0-duckling4
   - apiVersion: v2
     appVersion: v0.1.0-rogue59
-    created: "2026-10-02T01:42:12.247480163Z"
+    created: '2026-10-02T01:42:12.247480163Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5413,7 +5385,7 @@ entries:
     version: 1.41.0-duckling39
   - apiVersion: v2
     appVersion: v0.1.0-rogue58
-    created: "2026-10-02T00:40:57.191703746Z"
+    created: '2026-10-02T00:40:57.191703746Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5447,7 +5419,7 @@ entries:
     version: 1.41.0-duckling38
   - apiVersion: v2
     appVersion: v0.1.0-rogue57
-    created: "2026-10-01T23:23:47.573264086Z"
+    created: '2026-10-01T23:23:47.573264086Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5481,7 +5453,7 @@ entries:
     version: 1.41.0-duckling37
   - apiVersion: v2
     appVersion: v0.1.0-rogue56
-    created: "2026-10-01T21:43:43.688573434Z"
+    created: '2026-10-01T21:43:43.688573434Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5515,7 +5487,7 @@ entries:
     version: 1.41.0-duckling36
   - apiVersion: v2
     appVersion: v0.1.0-rogue54
-    created: "2026-09-27T22:34:15.769062298Z"
+    created: '2026-09-27T22:34:15.769062298Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5549,7 +5521,7 @@ entries:
     version: 1.41.0-duckling35
   - apiVersion: v2
     appVersion: v0.1.0-rogue50
-    created: "2026-09-27T19:06:56.20457396Z"
+    created: '2026-09-27T19:06:56.20457396Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5583,7 +5555,7 @@ entries:
     version: 1.41.0-duckling34
   - apiVersion: v2
     appVersion: v0.1.0-rogue49
-    created: "2026-09-27T18:37:59.153048506Z"
+    created: '2026-09-27T18:37:59.153048506Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5617,7 +5589,7 @@ entries:
     version: 1.41.0-duckling33
   - apiVersion: v2
     appVersion: v0.1.0-rogue48
-    created: "2026-09-27T16:03:10.4109178Z"
+    created: '2026-09-27T16:03:10.4109178Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5651,7 +5623,7 @@ entries:
     version: 1.41.0-duckling32
   - apiVersion: v2
     appVersion: v0.1.0-rogue46
-    created: "2026-09-27T14:34:25.875406611Z"
+    created: '2026-09-27T14:34:25.875406611Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5685,7 +5657,7 @@ entries:
     version: 1.41.0-duckling31
   - apiVersion: v2
     appVersion: v0.1.0-rogue45
-    created: "2026-09-27T13:16:59.664678874Z"
+    created: '2026-09-27T13:16:59.664678874Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5719,7 +5691,7 @@ entries:
     version: 1.41.0-duckling30
   - apiVersion: v2
     appVersion: v0.1.0-rogue4
-    created: "2026-09-06T16:04:30.288189495Z"
+    created: '2026-09-06T16:04:30.288189495Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5753,7 +5725,7 @@ entries:
     version: 1.41.0-duckling3
   - apiVersion: v2
     appVersion: v0.1.0-rogue44
-    created: "2026-09-27T12:36:29.941491987Z"
+    created: '2026-09-27T12:36:29.941491987Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5787,7 +5759,7 @@ entries:
     version: 1.41.0-duckling29
   - apiVersion: v2
     appVersion: v0.1.0-rogue43
-    created: "2026-09-27T01:32:40.707722844Z"
+    created: '2026-09-27T01:32:40.707722844Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5821,7 +5793,7 @@ entries:
     version: 1.41.0-duckling28
   - apiVersion: v2
     appVersion: v0.1.0-rogue42
-    created: "2026-09-25T11:34:24.37305296Z"
+    created: '2026-09-25T11:34:24.37305296Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5855,7 +5827,7 @@ entries:
     version: 1.41.0-duckling27
   - apiVersion: v2
     appVersion: v0.1.0-rogue41
-    created: "2026-09-25T09:58:40.561410008Z"
+    created: '2026-09-25T09:58:40.561410008Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5889,7 +5861,7 @@ entries:
     version: 1.41.0-duckling26
   - apiVersion: v2
     appVersion: v0.1.0-rogue40
-    created: "2026-09-25T08:12:46.999090942Z"
+    created: '2026-09-25T08:12:46.999090942Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5923,7 +5895,7 @@ entries:
     version: 1.41.0-duckling25
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-04T10:29:35.303016779Z"
+    created: '2026-12-04T10:29:35.303016779Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5957,7 +5929,7 @@ entries:
     version: 1.41.0-duckling248
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-04T10:12:07.437216196Z"
+    created: '2026-12-04T10:12:07.437216196Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -5991,7 +5963,7 @@ entries:
     version: 1.41.0-duckling247
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-03T20:37:47.436623286Z"
+    created: '2026-12-03T20:37:47.436623286Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6025,7 +5997,7 @@ entries:
     version: 1.41.0-duckling245
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-03T15:46:41.359827496Z"
+    created: '2026-12-03T15:46:41.359827496Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6059,7 +6031,7 @@ entries:
     version: 1.41.0-duckling244
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-03T12:53:35.409968798Z"
+    created: '2026-12-03T12:53:35.409968798Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6093,7 +6065,7 @@ entries:
     version: 1.41.0-duckling243
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-03T15:38:47.063298567Z"
+    created: '2026-12-03T15:38:47.063298567Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6127,7 +6099,7 @@ entries:
     version: 1.41.0-duckling242
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-02T23:26:35.355296971Z"
+    created: '2026-12-02T23:26:35.355296971Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6161,7 +6133,7 @@ entries:
     version: 1.41.0-duckling241
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-02T19:45:35.567921495Z"
+    created: '2026-12-02T19:45:35.567921495Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6195,7 +6167,7 @@ entries:
     version: 1.41.0-duckling240
   - apiVersion: v2
     appVersion: v0.1.0-rogue36
-    created: "2026-09-25T04:55:26.691194082Z"
+    created: '2026-09-25T04:55:26.691194082Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6229,7 +6201,7 @@ entries:
     version: 1.41.0-duckling24
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-02T11:08:47.222063072Z"
+    created: '2026-12-02T11:08:47.222063072Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6263,7 +6235,7 @@ entries:
     version: 1.41.0-duckling239
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-02T10:42:04.308782908Z"
+    created: '2026-12-02T10:42:04.308782908Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6297,7 +6269,7 @@ entries:
     version: 1.41.0-duckling238
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-02T10:04:59.762596694Z"
+    created: '2026-12-02T10:04:59.762596694Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6331,7 +6303,7 @@ entries:
     version: 1.41.0-duckling237
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-02T07:59:27.839715831Z"
+    created: '2026-12-02T07:59:27.839715831Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6365,7 +6337,7 @@ entries:
     version: 1.41.0-duckling236
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-02T04:20:01.284802442Z"
+    created: '2026-12-02T04:20:01.284802442Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6399,7 +6371,7 @@ entries:
     version: 1.41.0-duckling235
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-01T08:10:09.443821295Z"
+    created: '2026-12-01T08:10:09.443821295Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6433,7 +6405,7 @@ entries:
     version: 1.41.0-duckling234
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-12-01T00:38:22.112036584Z"
+    created: '2026-12-01T00:38:22.112036584Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6467,7 +6439,7 @@ entries:
     version: 1.41.0-duckling233
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-30T20:19:16.373843047Z"
+    created: '2026-11-30T20:19:16.373843047Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6501,7 +6473,7 @@ entries:
     version: 1.41.0-duckling232
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-30T18:43:53.705315502Z"
+    created: '2026-11-30T18:43:53.705315502Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6535,7 +6507,7 @@ entries:
     version: 1.41.0-duckling231
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-30T15:07:06.464209667Z"
+    created: '2026-11-30T15:07:06.464209667Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6569,7 +6541,7 @@ entries:
     version: 1.41.0-duckling230
   - apiVersion: v2
     appVersion: v0.1.0-rogue35
-    created: "2026-09-22T13:34:18.112596045Z"
+    created: '2026-09-22T13:34:18.112596045Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6603,7 +6575,7 @@ entries:
     version: 1.41.0-duckling23
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-30T13:43:13.404633582Z"
+    created: '2026-11-30T13:43:13.404633582Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6637,7 +6609,7 @@ entries:
     version: 1.41.0-duckling229
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-30T12:38:14.405508376Z"
+    created: '2026-11-30T12:38:14.405508376Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6671,7 +6643,7 @@ entries:
     version: 1.41.0-duckling228
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-30T09:31:59.703506344Z"
+    created: '2026-11-30T09:31:59.703506344Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6705,7 +6677,7 @@ entries:
     version: 1.41.0-duckling227
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-30T01:51:26.900488477Z"
+    created: '2026-11-30T01:51:26.900488477Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6739,7 +6711,7 @@ entries:
     version: 1.41.0-duckling226
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-29T22:38:54.771983685Z"
+    created: '2026-11-29T22:38:54.771983685Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6773,7 +6745,7 @@ entries:
     version: 1.41.0-duckling225
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-30T13:18:36.609110103Z"
+    created: '2026-11-30T13:18:36.609110103Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6807,7 +6779,7 @@ entries:
     version: 1.41.0-duckling224
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-29T15:52:37.933384017Z"
+    created: '2026-11-29T15:52:37.933384017Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6841,7 +6813,7 @@ entries:
     version: 1.41.0-duckling223
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-29T14:09:39.217386834Z"
+    created: '2026-11-29T14:09:39.217386834Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6875,7 +6847,7 @@ entries:
     version: 1.41.0-duckling222
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-29T04:30:59.846610062Z"
+    created: '2026-11-29T04:30:59.846610062Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6909,7 +6881,7 @@ entries:
     version: 1.41.0-duckling221
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-29T03:24:39.386831985Z"
+    created: '2026-11-29T03:24:39.386831985Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6943,7 +6915,7 @@ entries:
     version: 1.41.0-duckling220
   - apiVersion: v2
     appVersion: v0.1.0-rogue34
-    created: "2026-09-22T11:09:56.472897653Z"
+    created: '2026-09-22T11:09:56.472897653Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -6977,7 +6949,7 @@ entries:
     version: 1.41.0-duckling22
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-29T02:44:14.540675508Z"
+    created: '2026-11-29T02:44:14.540675508Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7011,7 +6983,7 @@ entries:
     version: 1.41.0-duckling219
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-28T23:29:55.69351374Z"
+    created: '2026-11-28T23:29:55.69351374Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7045,7 +7017,7 @@ entries:
     version: 1.41.0-duckling218
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-28T23:20:25.841697611Z"
+    created: '2026-11-28T23:20:25.841697611Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7079,7 +7051,7 @@ entries:
     version: 1.41.0-duckling217
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-28T21:16:05.779488183Z"
+    created: '2026-11-28T21:16:05.779488183Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7113,7 +7085,7 @@ entries:
     version: 1.41.0-duckling216
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-28T21:06:00.358060782Z"
+    created: '2026-11-28T21:06:00.358060782Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7147,7 +7119,7 @@ entries:
     version: 1.41.0-duckling215
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-28T18:13:49.421381128Z"
+    created: '2026-11-28T18:13:49.421381128Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7181,7 +7153,7 @@ entries:
     version: 1.41.0-duckling214
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-27T01:02:56.194490098Z"
+    created: '2026-11-27T01:02:56.194490098Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7215,7 +7187,7 @@ entries:
     version: 1.41.0-duckling213
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-26T16:17:32.514267683Z"
+    created: '2026-11-26T16:17:32.514267683Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7249,7 +7221,7 @@ entries:
     version: 1.41.0-duckling212
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-26T13:06:31.988319432Z"
+    created: '2026-11-26T13:06:31.988319432Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7283,7 +7255,7 @@ entries:
     version: 1.41.0-duckling211
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-26T10:58:42.573131657Z"
+    created: '2026-11-26T10:58:42.573131657Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7317,7 +7289,7 @@ entries:
     version: 1.41.0-duckling210
   - apiVersion: v2
     appVersion: v0.1.0-rogue33
-    created: "2026-09-22T00:46:52.346089097Z"
+    created: '2026-09-22T00:46:52.346089097Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7351,7 +7323,7 @@ entries:
     version: 1.41.0-duckling21
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-26T09:57:21.519337236Z"
+    created: '2026-11-26T09:57:21.519337236Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7385,7 +7357,7 @@ entries:
     version: 1.41.0-duckling209
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-26T08:42:06.558553719Z"
+    created: '2026-11-26T08:42:06.558553719Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7419,7 +7391,7 @@ entries:
     version: 1.41.0-duckling208
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-26T07:38:29.937800714Z"
+    created: '2026-11-26T07:38:29.937800714Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7453,7 +7425,7 @@ entries:
     version: 1.41.0-duckling207
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-26T06:48:13.945062488Z"
+    created: '2026-11-26T06:48:13.945062488Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7487,7 +7459,7 @@ entries:
     version: 1.41.0-duckling206
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-26T02:09:05.12803796Z"
+    created: '2026-11-26T02:09:05.12803796Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7521,7 +7493,7 @@ entries:
     version: 1.41.0-duckling205
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-26T00:41:27.995966771Z"
+    created: '2026-11-26T00:41:27.995966771Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7555,7 +7527,7 @@ entries:
     version: 1.41.0-duckling204
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-25T23:27:21.582274551Z"
+    created: '2026-11-25T23:27:21.582274551Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7589,7 +7561,7 @@ entries:
     version: 1.41.0-duckling203
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-25T04:15:53.100371664Z"
+    created: '2026-11-25T04:15:53.100371664Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7623,7 +7595,7 @@ entries:
     version: 1.41.0-duckling202
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-25T01:47:06.370657454Z"
+    created: '2026-11-25T01:47:06.370657454Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7657,7 +7629,7 @@ entries:
     version: 1.41.0-duckling201
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-24T22:03:05.147946739Z"
+    created: '2026-11-24T22:03:05.147946739Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7691,7 +7663,7 @@ entries:
     version: 1.41.0-duckling200
   - apiVersion: v2
     appVersion: v0.1.0-rogue32
-    created: "2026-09-21T19:24:11.329286107Z"
+    created: '2026-09-21T19:24:11.329286107Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7725,7 +7697,7 @@ entries:
     version: 1.41.0-duckling20
   - apiVersion: v2
     appVersion: v0.1.0-rogue2
-    created: "2026-08-30T02:08:09.202500293Z"
+    created: '2026-08-30T02:08:09.202500293Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7759,7 +7731,7 @@ entries:
     version: 1.41.0-duckling2
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-24T19:17:32.153974173Z"
+    created: '2026-11-24T19:17:32.153974173Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7793,7 +7765,7 @@ entries:
     version: 1.41.0-duckling199
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-24T18:19:46.963588055Z"
+    created: '2026-11-24T18:19:46.963588055Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7827,7 +7799,7 @@ entries:
     version: 1.41.0-duckling198
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-24T09:00:19.376684511Z"
+    created: '2026-11-24T09:00:19.376684511Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7861,7 +7833,7 @@ entries:
     version: 1.41.0-duckling197
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-24T05:13:15.115067475Z"
+    created: '2026-11-24T05:13:15.115067475Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7895,7 +7867,7 @@ entries:
     version: 1.41.0-duckling196
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-23T03:49:45.64326665Z"
+    created: '2026-11-23T03:49:45.64326665Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7929,7 +7901,7 @@ entries:
     version: 1.41.0-duckling195
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-22T23:59:15.834775253Z"
+    created: '2026-11-22T23:59:15.834775253Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7963,7 +7935,7 @@ entries:
     version: 1.41.0-duckling194
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-22T22:53:51.719618769Z"
+    created: '2026-11-22T22:53:51.719618769Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -7997,7 +7969,7 @@ entries:
     version: 1.41.0-duckling193
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-22T18:00:48.281915298Z"
+    created: '2026-11-22T18:00:48.281915298Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8031,7 +8003,7 @@ entries:
     version: 1.41.0-duckling192
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-22T16:23:41.765170182Z"
+    created: '2026-11-22T16:23:41.765170182Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8065,7 +8037,7 @@ entries:
     version: 1.41.0-duckling191
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-22T09:02:23.268704428Z"
+    created: '2026-11-22T09:02:23.268704428Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8099,7 +8071,7 @@ entries:
     version: 1.41.0-duckling190
   - apiVersion: v2
     appVersion: v0.1.0-rogue32
-    created: "2026-09-20T18:11:49.542182994Z"
+    created: '2026-09-20T18:11:49.542182994Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8133,7 +8105,7 @@ entries:
     version: 1.41.0-duckling19
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-22T07:55:15.692140948Z"
+    created: '2026-11-22T07:55:15.692140948Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8167,7 +8139,7 @@ entries:
     version: 1.41.0-duckling189
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-22T06:20:25.619288949Z"
+    created: '2026-11-22T06:20:25.619288949Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8201,7 +8173,7 @@ entries:
     version: 1.41.0-duckling188
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-22T04:19:10.318502425Z"
+    created: '2026-11-22T04:19:10.318502425Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8235,7 +8207,7 @@ entries:
     version: 1.41.0-duckling187
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-22T00:42:25.836148812Z"
+    created: '2026-11-22T00:42:25.836148812Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8269,7 +8241,7 @@ entries:
     version: 1.41.0-duckling186
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-21T22:49:50.289687321Z"
+    created: '2026-11-21T22:49:50.289687321Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8303,7 +8275,7 @@ entries:
     version: 1.41.0-duckling185
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-21T22:03:53.819912873Z"
+    created: '2026-11-21T22:03:53.819912873Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8337,7 +8309,7 @@ entries:
     version: 1.41.0-duckling184
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-21T11:43:24.478183701Z"
+    created: '2026-11-21T11:43:24.478183701Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8371,7 +8343,7 @@ entries:
     version: 1.41.0-duckling183
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-21T06:03:10.783814961Z"
+    created: '2026-11-21T06:03:10.783814961Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8405,7 +8377,7 @@ entries:
     version: 1.41.0-duckling182
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-21T04:13:18.777894654Z"
+    created: '2026-11-21T04:13:18.777894654Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8439,7 +8411,7 @@ entries:
     version: 1.41.0-duckling181
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-21T02:39:59.397493438Z"
+    created: '2026-11-21T02:39:59.397493438Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8473,7 +8445,7 @@ entries:
     version: 1.41.0-duckling180
   - apiVersion: v2
     appVersion: v0.1.0-rogue31
-    created: "2026-09-20T15:51:23.705680727Z"
+    created: '2026-09-20T15:51:23.705680727Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8507,7 +8479,7 @@ entries:
     version: 1.41.0-duckling18
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-21T00:21:33.808079527Z"
+    created: '2026-11-21T00:21:33.808079527Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8541,7 +8513,7 @@ entries:
     version: 1.41.0-duckling179
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-20T22:27:27.702316527Z"
+    created: '2026-11-20T22:27:27.702316527Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8575,7 +8547,7 @@ entries:
     version: 1.41.0-duckling178
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-20T13:00:00.797989983Z"
+    created: '2026-11-20T13:00:00.797989983Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8609,7 +8581,7 @@ entries:
     version: 1.41.0-duckling177
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-20T08:59:53.525202Z"
+    created: '2026-11-20T08:59:53.525202Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8643,7 +8615,7 @@ entries:
     version: 1.41.0-duckling176
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-20T07:36:30.743369204Z"
+    created: '2026-11-20T07:36:30.743369204Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8677,7 +8649,7 @@ entries:
     version: 1.41.0-duckling175
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-20T04:42:11.014562779Z"
+    created: '2026-11-20T04:42:11.014562779Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8711,7 +8683,7 @@ entries:
     version: 1.41.0-duckling174
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-20T02:12:24.258223694Z"
+    created: '2026-11-20T02:12:24.258223694Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8745,7 +8717,7 @@ entries:
     version: 1.41.0-duckling173
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-19T23:45:04.790893443Z"
+    created: '2026-11-19T23:45:04.790893443Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8779,7 +8751,7 @@ entries:
     version: 1.41.0-duckling172
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-19T19:11:29.410391551Z"
+    created: '2026-11-19T19:11:29.410391551Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8813,7 +8785,7 @@ entries:
     version: 1.41.0-duckling171
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-18T20:57:00.63459896Z"
+    created: '2026-11-18T20:57:00.63459896Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8847,7 +8819,7 @@ entries:
     version: 1.41.0-duckling170
   - apiVersion: v2
     appVersion: v0.1.0-rogue30
-    created: "2026-09-20T14:23:22.779252661Z"
+    created: '2026-09-20T14:23:22.779252661Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8881,7 +8853,7 @@ entries:
     version: 1.41.0-duckling17
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-18T13:12:30.365557108Z"
+    created: '2026-11-18T13:12:30.365557108Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8915,7 +8887,7 @@ entries:
     version: 1.41.0-duckling169
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-18T07:22:25.183068225Z"
+    created: '2026-11-18T07:22:25.183068225Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8949,7 +8921,7 @@ entries:
     version: 1.41.0-duckling168
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-17T22:55:07.655116991Z"
+    created: '2026-11-17T22:55:07.655116991Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -8983,7 +8955,7 @@ entries:
     version: 1.41.0-duckling167
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-17T21:48:16.100989115Z"
+    created: '2026-11-17T21:48:16.100989115Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9017,7 +8989,7 @@ entries:
     version: 1.41.0-duckling166
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-17T14:49:58.5158723Z"
+    created: '2026-11-17T14:49:58.5158723Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9051,7 +9023,7 @@ entries:
     version: 1.41.0-duckling165
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-17T11:25:45.973749566Z"
+    created: '2026-11-17T11:25:45.973749566Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9085,7 +9057,7 @@ entries:
     version: 1.41.0-duckling164
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-17T10:03:20.140769051Z"
+    created: '2026-11-17T10:03:20.140769051Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9119,7 +9091,7 @@ entries:
     version: 1.41.0-duckling163
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-16T13:48:01.843674836Z"
+    created: '2026-11-16T13:48:01.843674836Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9153,7 +9125,7 @@ entries:
     version: 1.41.0-duckling162
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-16T13:08:51.277972773Z"
+    created: '2026-11-16T13:08:51.277972773Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9187,7 +9159,7 @@ entries:
     version: 1.41.0-duckling161
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-16T09:56:00.81794318Z"
+    created: '2026-11-16T09:56:00.81794318Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9221,7 +9193,7 @@ entries:
     version: 1.41.0-duckling160
   - apiVersion: v2
     appVersion: v0.1.0-rogue29
-    created: "2026-09-20T08:28:12.1614282Z"
+    created: '2026-09-20T08:28:12.1614282Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9255,7 +9227,7 @@ entries:
     version: 1.41.0-duckling16
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-16T04:05:38.411457961Z"
+    created: '2026-11-16T04:05:38.411457961Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9289,7 +9261,7 @@ entries:
     version: 1.41.0-duckling159
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-16T03:27:39.84672215Z"
+    created: '2026-11-16T03:27:39.84672215Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9323,7 +9295,7 @@ entries:
     version: 1.41.0-duckling158
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-15T08:54:53.049432338Z"
+    created: '2026-11-15T08:54:53.049432338Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9357,7 +9329,7 @@ entries:
     version: 1.41.0-duckling157
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-15T08:10:08.990077557Z"
+    created: '2026-11-15T08:10:08.990077557Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9391,7 +9363,7 @@ entries:
     version: 1.41.0-duckling156
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-15T07:19:02.032968282Z"
+    created: '2026-11-15T07:19:02.032968282Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9425,7 +9397,7 @@ entries:
     version: 1.41.0-duckling155
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-15T02:38:12.552796489Z"
+    created: '2026-11-15T02:38:12.552796489Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9459,7 +9431,7 @@ entries:
     version: 1.41.0-duckling154
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-15T01:43:11.251341407Z"
+    created: '2026-11-15T01:43:11.251341407Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9493,7 +9465,7 @@ entries:
     version: 1.41.0-duckling153
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-14T18:44:20.011977851Z"
+    created: '2026-11-14T18:44:20.011977851Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9527,7 +9499,7 @@ entries:
     version: 1.41.0-duckling152
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-14T16:46:30.021676651Z"
+    created: '2026-11-14T16:46:30.021676651Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9561,7 +9533,7 @@ entries:
     version: 1.41.0-duckling151
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-14T15:32:01.696921531Z"
+    created: '2026-11-14T15:32:01.696921531Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9595,7 +9567,7 @@ entries:
     version: 1.41.0-duckling150
   - apiVersion: v2
     appVersion: v0.1.0-rogue26
-    created: "2026-09-13T07:43:32.840867325Z"
+    created: '2026-09-13T07:43:32.840867325Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9629,7 +9601,7 @@ entries:
     version: 1.41.0-duckling15
   - apiVersion: v2
     appVersion: v0.1.0-rogue29
-    created: "2026-09-20T08:20:04.357180761Z"
+    created: '2026-09-20T08:20:04.357180761Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9663,7 +9635,7 @@ entries:
     version: 1.41.0-duckling15
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-14T06:43:32.179775194Z"
+    created: '2026-11-14T06:43:32.179775194Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9697,7 +9669,7 @@ entries:
     version: 1.41.0-duckling149
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-14T04:10:48.118107639Z"
+    created: '2026-11-14T04:10:48.118107639Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9731,7 +9703,7 @@ entries:
     version: 1.41.0-duckling148
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-14T02:18:37.472638148Z"
+    created: '2026-11-14T02:18:37.472638148Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9765,7 +9737,7 @@ entries:
     version: 1.41.0-duckling147
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T23:39:58.366024876Z"
+    created: '2026-11-13T23:39:58.366024876Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9799,7 +9771,7 @@ entries:
     version: 1.41.0-duckling146
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T23:24:20.8117418Z"
+    created: '2026-11-13T23:24:20.8117418Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9833,7 +9805,7 @@ entries:
     version: 1.41.0-duckling145
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T20:51:44.895647671Z"
+    created: '2026-11-13T20:51:44.895647671Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9867,7 +9839,7 @@ entries:
     version: 1.41.0-duckling144
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T19:27:56.263961067Z"
+    created: '2026-11-13T19:27:56.263961067Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9901,7 +9873,7 @@ entries:
     version: 1.41.0-duckling143
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T18:29:37.834062362Z"
+    created: '2026-11-13T18:29:37.834062362Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9935,7 +9907,7 @@ entries:
     version: 1.41.0-duckling142
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T16:34:09.682436725Z"
+    created: '2026-11-13T16:34:09.682436725Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -9969,7 +9941,7 @@ entries:
     version: 1.41.0-duckling141
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T16:14:18.096616643Z"
+    created: '2026-11-13T16:14:18.096616643Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10003,7 +9975,7 @@ entries:
     version: 1.41.0-duckling140
   - apiVersion: v2
     appVersion: v0.1.0-rogue26
-    created: "2026-09-11T17:21:06.922843758Z"
+    created: '2026-09-11T17:21:06.922843758Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10037,7 +10009,7 @@ entries:
     version: 1.41.0-duckling14
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T05:55:34.852281074Z"
+    created: '2026-11-13T05:55:34.852281074Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10071,7 +10043,7 @@ entries:
     version: 1.41.0-duckling139
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T03:19:01.78328562Z"
+    created: '2026-11-13T03:19:01.78328562Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10105,7 +10077,7 @@ entries:
     version: 1.41.0-duckling138
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-13T02:38:42.977817917Z"
+    created: '2026-11-13T02:38:42.977817917Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10139,7 +10111,7 @@ entries:
     version: 1.41.0-duckling137
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-11T10:22:44.160251091Z"
+    created: '2026-11-11T10:22:44.160251091Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10173,7 +10145,7 @@ entries:
     version: 1.41.0-duckling136
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-11T07:14:14.174369196Z"
+    created: '2026-11-11T07:14:14.174369196Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10207,7 +10179,7 @@ entries:
     version: 1.41.0-duckling135
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-11T00:24:05.347113059Z"
+    created: '2026-11-11T00:24:05.347113059Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10241,7 +10213,7 @@ entries:
     version: 1.41.0-duckling134
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-10T21:17:30.77209336Z"
+    created: '2026-11-10T21:17:30.77209336Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10275,7 +10247,7 @@ entries:
     version: 1.41.0-duckling133
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-10T13:18:01.137890645Z"
+    created: '2026-11-10T13:18:01.137890645Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10309,7 +10281,7 @@ entries:
     version: 1.41.0-duckling132
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-10T06:05:48.457796112Z"
+    created: '2026-11-10T06:05:48.457796112Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10343,7 +10315,7 @@ entries:
     version: 1.41.0-duckling131
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-09T06:33:31.83289506Z"
+    created: '2026-11-09T06:33:31.83289506Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10377,7 +10349,7 @@ entries:
     version: 1.41.0-duckling130
   - apiVersion: v2
     appVersion: v0.1.0-rogue19
-    created: "2026-09-10T15:53:39.690159658Z"
+    created: '2026-09-10T15:53:39.690159658Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10411,7 +10383,7 @@ entries:
     version: 1.41.0-duckling13
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-08T14:35:14.374055398Z"
+    created: '2026-11-08T14:35:14.374055398Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10445,7 +10417,7 @@ entries:
     version: 1.41.0-duckling129
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-08T07:50:19.984860591Z"
+    created: '2026-11-08T07:50:19.984860591Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10479,7 +10451,7 @@ entries:
     version: 1.41.0-duckling128
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-08T05:59:54.809207695Z"
+    created: '2026-11-08T05:59:54.809207695Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10513,7 +10485,7 @@ entries:
     version: 1.41.0-duckling127
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-08T04:16:36.046853061Z"
+    created: '2026-11-08T04:16:36.046853061Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10547,7 +10519,7 @@ entries:
     version: 1.41.0-duckling126
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-05T19:12:41.072263171Z"
+    created: '2026-11-05T19:12:41.072263171Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10581,7 +10553,7 @@ entries:
     version: 1.41.0-duckling125
   - apiVersion: v2
     appVersion: v0.1.0-subtract-ecde94cd
-    created: "2026-11-04T06:05:31.202369494Z"
+    created: '2026-11-04T06:05:31.202369494Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10615,7 +10587,7 @@ entries:
     version: 1.41.0-duckling124
   - apiVersion: v2
     appVersion: v0.1.0-bind-b4523838
-    created: "2026-11-04T04:56:56.254906894Z"
+    created: '2026-11-04T04:56:56.254906894Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10649,7 +10621,7 @@ entries:
     version: 1.41.0-duckling123
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-mcontract-30ddd8b1
-    created: "2026-11-04T03:11:26.664744644Z"
+    created: '2026-11-04T03:11:26.664744644Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10683,7 +10655,7 @@ entries:
     version: 1.41.0-duckling122
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-subtract-4d5ddade
-    created: "2026-11-04T03:24:18.698891326Z"
+    created: '2026-11-04T03:24:18.698891326Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10717,7 +10689,7 @@ entries:
     version: 1.41.0-duckling121
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-mcontract-d0e7b6c7
-    created: "2026-11-03T04:24:27.817344076Z"
+    created: '2026-11-03T04:24:27.817344076Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10751,7 +10723,7 @@ entries:
     version: 1.41.0-duckling120
   - apiVersion: v2
     appVersion: v0.1.0-rogue19
-    created: "2026-09-10T09:07:59.495766525Z"
+    created: '2026-09-10T09:07:59.495766525Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10785,7 +10757,7 @@ entries:
     version: 1.41.0-duckling12
   - apiVersion: v2
     appVersion: v0.1.0-kindleaf-2ac77893
-    created: "2026-11-02T16:56:02.170779008Z"
+    created: '2026-11-02T16:56:02.170779008Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10819,7 +10791,7 @@ entries:
     version: 1.41.0-duckling119
   - apiVersion: v2
     appVersion: v0.1.0-dnsattr-capmetrics-04d75b1f
-    created: "2026-11-02T08:09:58.739803269Z"
+    created: '2026-11-02T08:09:58.739803269Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10853,7 +10825,7 @@ entries:
     version: 1.41.0-duckling118
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-nested-c05ee20c
-    created: "2026-11-02T08:09:43.642190019Z"
+    created: '2026-11-02T08:09:43.642190019Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10887,7 +10859,7 @@ entries:
     version: 1.41.0-duckling117
   - apiVersion: v2
     appVersion: v0.1.0-dnsattr-capmetrics-f8aeb9c0
-    created: "2026-11-02T07:04:39.38784111Z"
+    created: '2026-11-02T07:04:39.38784111Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10921,7 +10893,7 @@ entries:
     version: 1.41.0-duckling116
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-iocleg-7b1cd7e8
-    created: "2026-11-02T05:45:01.839893386Z"
+    created: '2026-11-02T05:45:01.839893386Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10955,7 +10927,7 @@ entries:
     version: 1.41.0-duckling115
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-iocleg-27c68f9c
-    created: "2026-11-02T05:07:44.180422888Z"
+    created: '2026-11-02T05:07:44.180422888Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -10989,7 +10961,7 @@ entries:
     version: 1.41.0-duckling114
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-iocleg-fcea4b4d
-    created: "2026-11-02T04:32:43.14708363Z"
+    created: '2026-11-02T04:32:43.14708363Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11023,7 +10995,7 @@ entries:
     version: 1.41.0-duckling113
   - apiVersion: v2
     appVersion: v0.1.0-dnsattr-387c16db
-    created: "2026-11-02T01:42:35.08079948Z"
+    created: '2026-11-02T01:42:35.08079948Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11057,7 +11029,7 @@ entries:
     version: 1.41.0-duckling112
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-kindleaf-6a8471ff
-    created: "2026-11-01T21:27:28.748121016Z"
+    created: '2026-11-01T21:27:28.748121016Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11091,7 +11063,7 @@ entries:
     version: 1.41.0-duckling111
   - apiVersion: v2
     appVersion: v0.1.0-dnsattr-387c16db
-    created: "2026-11-01T05:23:30.634965308Z"
+    created: '2026-11-01T05:23:30.634965308Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11125,7 +11097,7 @@ entries:
     version: 1.41.0-duckling110
   - apiVersion: v2
     appVersion: v0.1.0-rogue19
-    created: "2026-09-10T02:40:00.076004351Z"
+    created: '2026-09-10T02:40:00.076004351Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11159,7 +11131,7 @@ entries:
     version: 1.41.0-duckling11
   - apiVersion: v2
     appVersion: v0.1.0-r0011dns-79fd897d
-    created: "2026-11-01T03:40:23.281488179Z"
+    created: '2026-11-01T03:40:23.281488179Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11193,7 +11165,7 @@ entries:
     version: 1.41.0-duckling109
   - apiVersion: v2
     appVersion: v0.1.0-r0011dns-92f646b1
-    created: "2026-11-01T01:20:35.870958056Z"
+    created: '2026-11-01T01:20:35.870958056Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11227,7 +11199,7 @@ entries:
     version: 1.41.0-duckling108
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-slot-ad4d02f4
-    created: "2026-10-31T17:42:25.516785762Z"
+    created: '2026-10-31T17:42:25.516785762Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11261,7 +11233,7 @@ entries:
     version: 1.41.0-duckling107
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-slot-ad4d02f4
-    created: "2026-11-03T04:22:44.601718984Z"
+    created: '2026-11-03T04:22:44.601718984Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11295,7 +11267,7 @@ entries:
     version: 1.41.0-duckling107
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-slot-ad4d02f4
-    created: "2026-10-30T13:46:10.636553841Z"
+    created: '2026-10-30T13:46:10.636553841Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11329,7 +11301,7 @@ entries:
     version: 1.41.0-duckling106
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-a3e6daa5
-    created: "2026-10-30T06:58:23.671046784Z"
+    created: '2026-10-30T06:58:23.671046784Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11363,7 +11335,7 @@ entries:
     version: 1.41.0-duckling105
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-a3e6daa5
-    created: "2026-10-30T03:58:35.701814471Z"
+    created: '2026-10-30T03:58:35.701814471Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11397,7 +11369,7 @@ entries:
     version: 1.41.0-duckling104
   - apiVersion: v2
     appVersion: v0.1.0-rogue91-ab2d769c
-    created: "2026-10-30T03:22:01.08905016Z"
+    created: '2026-10-30T03:22:01.08905016Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11431,7 +11403,7 @@ entries:
     version: 1.41.0-duckling103
   - apiVersion: v2
     appVersion: v0.1.0-refresh-c89b1789
-    created: "2026-10-29T14:28:43.631959279Z"
+    created: '2026-10-29T14:28:43.631959279Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11465,7 +11437,7 @@ entries:
     version: 1.41.0-duckling102
   - apiVersion: v2
     appVersion: v0.1.0-edges-be6a6f22
-    created: "2026-10-29T13:38:59.487618637Z"
+    created: '2026-10-29T13:38:59.487618637Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11499,7 +11471,7 @@ entries:
     version: 1.41.0-duckling101
   - apiVersion: v2
     appVersion: v0.1.0-resolver-2c1e8368
-    created: "2026-10-29T13:07:15.829977236Z"
+    created: '2026-10-29T13:07:15.829977236Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11533,7 +11505,7 @@ entries:
     version: 1.41.0-duckling100
   - apiVersion: v2
     appVersion: v0.1.0-rogue18
-    created: "2026-09-10T01:24:16.546308733Z"
+    created: '2026-09-10T01:24:16.546308733Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11567,7 +11539,7 @@ entries:
     version: 1.41.0-duckling10
   - apiVersion: v2
     appVersion: v0.1.0-rogue1
-    created: "2026-08-29T14:56:55.720120048Z"
+    created: '2026-08-29T14:56:55.720120048Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11601,7 +11573,7 @@ entries:
     version: 1.41.0-duckling1
   - apiVersion: v2
     appVersion: rc-rogue3
-    created: "2026-08-28T13:07:17.973284536Z"
+    created: '2026-08-28T13:07:17.973284536Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11635,7 +11607,7 @@ entries:
     version: 1.40.5-rc-rogue3
   - apiVersion: v2
     appVersion: rc-rogue3
-    created: "2026-08-28T12:50:46.850333469Z"
+    created: '2026-08-28T12:50:46.850333469Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11669,7 +11641,7 @@ entries:
     version: 1.40.4-rc-rogue3
   - apiVersion: v2
     appVersion: v0.3.191
-    created: "2026-08-13T18:30:18.030620695Z"
+    created: '2026-08-13T18:30:18.030620695Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11703,7 +11675,7 @@ entries:
     version: 1.40.3-v0.3.191
   - apiVersion: v2
     appVersion: v0.3.188
-    created: "2026-08-12T05:20:26.044791586Z"
+    created: '2026-08-12T05:20:26.044791586Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11737,7 +11709,7 @@ entries:
     version: 1.40.3-v0.3.188
   - apiVersion: v2
     appVersion: v0.3.180
-    created: "2026-08-11T13:26:45.119392257Z"
+    created: '2026-08-11T13:26:45.119392257Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11771,7 +11743,7 @@ entries:
     version: 1.40.3-v0.3.180
   - apiVersion: v2
     appVersion: v0.3.177
-    created: "2026-08-11T02:55:20.801179323Z"
+    created: '2026-08-11T02:55:20.801179323Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11805,7 +11777,7 @@ entries:
     version: 1.40.3-v0.3.177
   - apiVersion: v2
     appVersion: v0.3.176
-    created: "2026-08-10T17:13:39.668636154Z"
+    created: '2026-08-10T17:13:39.668636154Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11839,7 +11811,7 @@ entries:
     version: 1.40.3-v0.3.176
   - apiVersion: v2
     appVersion: v0.3.172
-    created: "2026-08-07T10:59:12.776586513Z"
+    created: '2026-08-07T10:59:12.776586513Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11873,7 +11845,7 @@ entries:
     version: 1.40.3-v0.3.172
   - apiVersion: v2
     appVersion: v0.3.171
-    created: "2026-08-06T15:22:16.583584926Z"
+    created: '2026-08-06T15:22:16.583584926Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11907,7 +11879,7 @@ entries:
     version: 1.40.3-v0.3.171
   - apiVersion: v2
     appVersion: v0.3.171
-    created: "2026-11-02T16:40:32.371235494Z"
+    created: '2026-11-02T16:40:32.371235494Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11941,7 +11913,7 @@ entries:
     version: 1.40.3-v0.3.171
   - apiVersion: v2
     appVersion: v0.3.171
-    created: "2026-11-10T21:04:36.042491597Z"
+    created: '2026-11-10T21:04:36.042491597Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -11975,7 +11947,7 @@ entries:
     version: 1.40.3-v0.3.171
   - apiVersion: v2
     appVersion: v0.3.193
-    created: "2026-08-15T16:04:12.907323869Z"
+    created: '2026-08-15T16:04:12.907323869Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12009,7 +11981,7 @@ entries:
     version: 1.40.3-sign-rc4
   - apiVersion: v2
     appVersion: v0.3.193
-    created: "2026-08-14T20:08:27.163772109Z"
+    created: '2026-08-14T20:08:27.163772109Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12043,7 +12015,7 @@ entries:
     version: 1.40.3-sign-rc3
   - apiVersion: v2
     appVersion: v0.3.192
-    created: "2026-08-13T19:11:50.568270587Z"
+    created: '2026-08-13T19:11:50.568270587Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12077,7 +12049,7 @@ entries:
     version: 1.40.3-sign-rc2
   - apiVersion: v2
     appVersion: v0.3.191
-    created: "2026-08-13T18:49:24.577334555Z"
+    created: '2026-08-13T18:49:24.577334555Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12111,7 +12083,7 @@ entries:
     version: 1.40.3-sign-rc1
   - apiVersion: v2
     appVersion: sbob-rc5s
-    created: "2026-07-31T11:41:19.222015164Z"
+    created: '2026-07-31T11:41:19.222015164Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12145,7 +12117,7 @@ entries:
     version: 1.40.3-sbob-rc5s
   - apiVersion: v2
     appVersion: sbob-rc5l
-    created: "2026-07-30T06:45:17.602064955Z"
+    created: '2026-07-30T06:45:17.602064955Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12179,7 +12151,7 @@ entries:
     version: 1.40.3-sbob-rc5l
   - apiVersion: v2
     appVersion: sbob-rc5k
-    created: "2026-07-29T19:57:33.4259289Z"
+    created: '2026-07-29T19:57:33.4259289Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12213,7 +12185,7 @@ entries:
     version: 1.40.3-sbob-rc5k
   - apiVersion: v2
     appVersion: sbob-rc5d
-    created: "2026-07-29T07:52:34.717231142Z"
+    created: '2026-07-29T07:52:34.717231142Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12247,7 +12219,7 @@ entries:
     version: 1.40.3-sbob-rc5d
   - apiVersion: v2
     appVersion: sbob-rc4
-    created: "2026-07-26T17:53:46.100243596Z"
+    created: '2026-07-26T17:53:46.100243596Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12281,7 +12253,7 @@ entries:
     version: 1.40.3-sbob-rc4.2
   - apiVersion: v2
     appVersion: sbob-rc4
-    created: "2026-07-26T16:22:30.857665158Z"
+    created: '2026-07-26T16:22:30.857665158Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12315,7 +12287,7 @@ entries:
     version: 1.40.3-sbob-rc4.1
   - apiVersion: v2
     appVersion: sbob-rc3
-    created: "2026-07-03T09:37:26.164997085Z"
+    created: '2026-07-03T09:37:26.164997085Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12349,7 +12321,7 @@ entries:
     version: 1.40.3-sbob-rc3.1
   - apiVersion: v2
     appVersion: sbob-rc3
-    created: "2026-07-01T20:27:23.089415609Z"
+    created: '2026-07-01T20:27:23.089415609Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12383,7 +12355,7 @@ entries:
     version: 1.40.3-sbob-rc3
   - apiVersion: v2
     appVersion: rc-rogue
-    created: "2026-08-28T08:01:58.882878371Z"
+    created: '2026-08-28T08:01:58.882878371Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12417,7 +12389,7 @@ entries:
     version: 1.40.3-rc-rogue
   - apiVersion: v2
     appVersion: node-agent-rc-sofia
-    created: "2026-08-18T13:15:50.171979294Z"
+    created: '2026-08-18T13:15:50.171979294Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12451,7 +12423,7 @@ entries:
     version: 1.40.3-node-agent-rc-sofia
   - apiVersion: v2
     appVersion: node-agent-rc-cel
-    created: "2026-08-18T13:09:45.140456227Z"
+    created: '2026-08-18T13:09:45.140456227Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12485,7 +12457,7 @@ entries:
     version: 1.40.3-node-agent-rc-cel
   - apiVersion: v2
     appVersion: 1.29.8
-    created: "2025-09-23T07:27:47.771990902Z"
+    created: '2025-09-23T07:27:47.771990902Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12521,7 +12493,7 @@ entries:
     version: 1.29.8
   - apiVersion: v2
     appVersion: 1.29.6
-    created: "2025-09-04T10:13:28.33893497Z"
+    created: '2025-09-04T10:13:28.33893497Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12557,7 +12529,7 @@ entries:
     version: 1.29.6
   - apiVersion: v2
     appVersion: 1.29.5
-    created: "2025-09-01T12:50:55.195471943Z"
+    created: '2025-09-01T12:50:55.195471943Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12593,7 +12565,7 @@ entries:
     version: 1.29.5
   - apiVersion: v2
     appVersion: 1.29.4
-    created: "2025-09-01T09:36:47.469788381Z"
+    created: '2025-09-01T09:36:47.469788381Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12629,7 +12601,7 @@ entries:
     version: 1.29.4
   - apiVersion: v2
     appVersion: 1.29.3
-    created: "2025-08-29T15:58:57.905707802Z"
+    created: '2025-08-29T15:58:57.905707802Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12665,7 +12637,7 @@ entries:
     version: 1.29.3
   - apiVersion: v2
     appVersion: 1.29.2
-    created: "2025-08-28T18:34:43.737870656Z"
+    created: '2025-08-28T18:34:43.737870656Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12701,7 +12673,7 @@ entries:
     version: 1.29.2
   - apiVersion: v2
     appVersion: 1.29.1
-    created: "2025-08-20T18:15:01.397566742Z"
+    created: '2025-08-20T18:15:01.397566742Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12744,7 +12716,7 @@ entries:
     version: 1.29.1
   - apiVersion: v2
     appVersion: 1.29.0
-    created: "2025-08-04T21:42:48.310226518Z"
+    created: '2025-08-04T21:42:48.310226518Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12787,7 +12759,7 @@ entries:
     version: 1.29.0
   - apiVersion: v2
     appVersion: 1.28.4
-    created: "2025-07-22T13:02:11.282108432Z"
+    created: '2025-07-22T13:02:11.282108432Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12830,7 +12802,7 @@ entries:
     version: 1.28.4
   - apiVersion: v2
     appVersion: 1.28.3
-    created: "2025-07-13T05:20:46.840162598Z"
+    created: '2025-07-13T05:20:46.840162598Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12873,7 +12845,7 @@ entries:
     version: 1.28.3
   - apiVersion: v2
     appVersion: 1.28.2
-    created: "2025-07-03T17:11:11.982829465Z"
+    created: '2025-07-03T17:11:11.982829465Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12916,7 +12888,7 @@ entries:
     version: 1.28.2
   - apiVersion: v2
     appVersion: 1.28.1
-    created: "2025-07-01T19:09:38.96218215Z"
+    created: '2025-07-01T19:09:38.96218215Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -12959,7 +12931,7 @@ entries:
     version: 1.28.1
   - apiVersion: v2
     appVersion: 1.28.0
-    created: "2025-06-19T08:04:39.609349754Z"
+    created: '2025-06-19T08:04:39.609349754Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13002,7 +12974,7 @@ entries:
     version: 1.28.0
   - apiVersion: v2
     appVersion: 1.27.9
-    created: "2025-06-18T20:49:11.783904796Z"
+    created: '2025-06-18T20:49:11.783904796Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13045,7 +13017,7 @@ entries:
     version: 1.27.9
   - apiVersion: v2
     appVersion: 1.27.8
-    created: "2025-06-05T06:40:55.889001132Z"
+    created: '2025-06-05T06:40:55.889001132Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13088,7 +13060,7 @@ entries:
     version: 1.27.8
   - apiVersion: v2
     appVersion: 1.27.7
-    created: "2025-05-23T15:34:37.255085961Z"
+    created: '2025-05-23T15:34:37.255085961Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13131,7 +13103,7 @@ entries:
     version: 1.27.7
   - apiVersion: v2
     appVersion: 1.27.6
-    created: "2025-05-21T20:16:50.069904727Z"
+    created: '2025-05-21T20:16:50.069904727Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13174,7 +13146,7 @@ entries:
     version: 1.27.6
   - apiVersion: v2
     appVersion: 1.27.5
-    created: "2025-05-08T14:28:00.278522451Z"
+    created: '2025-05-08T14:28:00.278522451Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13217,7 +13189,7 @@ entries:
     version: 1.27.5
   - apiVersion: v2
     appVersion: 1.27.4
-    created: "2025-05-02T07:14:56.621066178Z"
+    created: '2025-05-02T07:14:56.621066178Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13260,7 +13232,7 @@ entries:
     version: 1.27.4
   - apiVersion: v2
     appVersion: 1.27.3
-    created: "2025-04-16T19:45:21.534465799Z"
+    created: '2025-04-16T19:45:21.534465799Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13303,7 +13275,7 @@ entries:
     version: 1.27.3
   - apiVersion: v2
     appVersion: 1.27.2
-    created: "2025-04-09T12:26:46.194396662Z"
+    created: '2025-04-09T12:26:46.194396662Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13346,7 +13318,7 @@ entries:
     version: 1.27.2
   - apiVersion: v2
     appVersion: 1.27.1
-    created: "2025-04-07T12:43:12.42525663Z"
+    created: '2025-04-07T12:43:12.42525663Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13389,7 +13361,7 @@ entries:
     version: 1.27.1
   - apiVersion: v2
     appVersion: 1.27.0
-    created: "2025-03-31T14:25:58.34655941Z"
+    created: '2025-03-31T14:25:58.34655941Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13432,7 +13404,7 @@ entries:
     version: 1.27.0
   - apiVersion: v2
     appVersion: 1.26.6
-    created: "2025-03-21T10:24:35.579022094Z"
+    created: '2025-03-21T10:24:35.579022094Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13475,7 +13447,7 @@ entries:
     version: 1.26.6
   - apiVersion: v2
     appVersion: 1.26.5
-    created: "2025-03-18T13:31:37.822803433Z"
+    created: '2025-03-18T13:31:37.822803433Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13518,7 +13490,7 @@ entries:
     version: 1.26.5
   - apiVersion: v2
     appVersion: 1.26.4
-    created: "2025-03-12T15:16:29.968116364Z"
+    created: '2025-03-12T15:16:29.968116364Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13561,7 +13533,7 @@ entries:
     version: 1.26.4
   - apiVersion: v2
     appVersion: 1.26.3
-    created: "2025-03-10T18:39:39.683305541Z"
+    created: '2025-03-10T18:39:39.683305541Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13604,7 +13576,7 @@ entries:
     version: 1.26.3
   - apiVersion: v2
     appVersion: 1.26.2
-    created: "2025-03-04T11:31:45.64861394Z"
+    created: '2025-03-04T11:31:45.64861394Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13647,7 +13619,7 @@ entries:
     version: 1.26.2
   - apiVersion: v2
     appVersion: 1.26.1
-    created: "2025-03-02T13:33:45.370766118Z"
+    created: '2025-03-02T13:33:45.370766118Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13690,7 +13662,7 @@ entries:
     version: 1.26.1
   - apiVersion: v2
     appVersion: 1.26.0
-    created: "2025-02-27T15:38:12.38970572Z"
+    created: '2025-02-27T15:38:12.38970572Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13733,7 +13705,7 @@ entries:
     version: 1.26.0
   - apiVersion: v2
     appVersion: 1.25.7
-    created: "2025-02-25T06:30:09.640277615Z"
+    created: '2025-02-25T06:30:09.640277615Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13776,7 +13748,7 @@ entries:
     version: 1.25.7
   - apiVersion: v2
     appVersion: 1.25.6
-    created: "2025-02-10T15:33:54.374093011Z"
+    created: '2025-02-10T15:33:54.374093011Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13819,7 +13791,7 @@ entries:
     version: 1.25.6
   - apiVersion: v2
     appVersion: 1.25.5
-    created: "2025-02-05T11:41:23.570033687Z"
+    created: '2025-02-05T11:41:23.570033687Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13862,7 +13834,7 @@ entries:
     version: 1.25.5
   - apiVersion: v2
     appVersion: 1.25.4
-    created: "2025-02-03T10:12:59.42327232Z"
+    created: '2025-02-03T10:12:59.42327232Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13905,7 +13877,7 @@ entries:
     version: 1.25.4
   - apiVersion: v2
     appVersion: 1.25.3
-    created: "2025-01-28T18:21:21.597442514Z"
+    created: '2025-01-28T18:21:21.597442514Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13948,7 +13920,7 @@ entries:
     version: 1.25.3
   - apiVersion: v2
     appVersion: 1.25.2
-    created: "2025-01-28T17:06:44.526168602Z"
+    created: '2025-01-28T17:06:44.526168602Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -13991,7 +13963,7 @@ entries:
     version: 1.25.2
   - apiVersion: v2
     appVersion: 1.25.1
-    created: "2025-01-20T17:25:28.280369061Z"
+    created: '2025-01-20T17:25:28.280369061Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14034,7 +14006,7 @@ entries:
     version: 1.25.1
   - apiVersion: v2
     appVersion: 1.25.0
-    created: "2025-01-13T16:24:19.109315687Z"
+    created: '2025-01-13T16:24:19.109315687Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14077,7 +14049,7 @@ entries:
     version: 1.25.0
   - apiVersion: v2
     appVersion: 1.24.2
-    created: "2024-12-25T12:15:55.226588069Z"
+    created: '2024-12-25T12:15:55.226588069Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14120,7 +14092,7 @@ entries:
     version: 1.24.2
   - apiVersion: v2
     appVersion: 1.24.1
-    created: "2024-12-22T12:01:26.51017374Z"
+    created: '2024-12-22T12:01:26.51017374Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14163,7 +14135,7 @@ entries:
     version: 1.24.1
   - apiVersion: v2
     appVersion: 1.24.0
-    created: "2024-12-16T14:42:06.499151334Z"
+    created: '2024-12-16T14:42:06.499151334Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14206,7 +14178,7 @@ entries:
     version: 1.24.0
   - apiVersion: v2
     appVersion: 1.23.5
-    created: "2024-12-16T11:51:43.373352186Z"
+    created: '2024-12-16T11:51:43.373352186Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14249,7 +14221,7 @@ entries:
     version: 1.23.5
   - apiVersion: v2
     appVersion: 1.23.4
-    created: "2024-12-05T10:42:57.082915539Z"
+    created: '2024-12-05T10:42:57.082915539Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14292,7 +14264,7 @@ entries:
     version: 1.23.4
   - apiVersion: v2
     appVersion: 1.23.3
-    created: "2024-12-02T20:35:09.665505218Z"
+    created: '2024-12-02T20:35:09.665505218Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14335,7 +14307,7 @@ entries:
     version: 1.23.3
   - apiVersion: v2
     appVersion: 1.23.2
-    created: "2024-11-25T16:12:58.234748404Z"
+    created: '2024-11-25T16:12:58.234748404Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14378,7 +14350,7 @@ entries:
     version: 1.23.2
   - apiVersion: v2
     appVersion: 1.23.1
-    created: "2024-11-22T15:59:23.816934568Z"
+    created: '2024-11-22T15:59:23.816934568Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14421,7 +14393,7 @@ entries:
     version: 1.23.1
   - apiVersion: v2
     appVersion: 1.23.0
-    created: "2024-11-20T13:07:11.035882952Z"
+    created: '2024-11-20T13:07:11.035882952Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14464,7 +14436,7 @@ entries:
     version: 1.23.0
   - apiVersion: v2
     appVersion: 1.22.7
-    created: "2024-11-12T17:19:20.381803386Z"
+    created: '2024-11-12T17:19:20.381803386Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14507,7 +14479,7 @@ entries:
     version: 1.22.7
   - apiVersion: v2
     appVersion: 1.22.6
-    created: "2024-10-31T16:30:21.167735353Z"
+    created: '2024-10-31T16:30:21.167735353Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14550,7 +14522,7 @@ entries:
     version: 1.22.6
   - apiVersion: v2
     appVersion: 1.22.5
-    created: "2024-10-09T13:49:34.738004151Z"
+    created: '2024-10-09T13:49:34.738004151Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14593,7 +14565,7 @@ entries:
     version: 1.22.5
   - apiVersion: v2
     appVersion: 1.22.4
-    created: "2024-10-04T09:50:26.495902598Z"
+    created: '2024-10-04T09:50:26.495902598Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14636,7 +14608,7 @@ entries:
     version: 1.22.4
   - apiVersion: v2
     appVersion: 1.22.3
-    created: "2024-10-03T06:18:59.271882617Z"
+    created: '2024-10-03T06:18:59.271882617Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14679,7 +14651,7 @@ entries:
     version: 1.22.3
   - apiVersion: v2
     appVersion: 1.22.2
-    created: "2024-10-01T14:33:00.899305479Z"
+    created: '2024-10-01T14:33:00.899305479Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14722,7 +14694,7 @@ entries:
     version: 1.22.2
   - apiVersion: v2
     appVersion: 1.22.1
-    created: "2024-09-23T09:07:47.896382417Z"
+    created: '2024-09-23T09:07:47.896382417Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14762,7 +14734,7 @@ entries:
     version: 1.22.1
   - apiVersion: v2
     appVersion: 1.22.0
-    created: "2024-09-17T13:38:48.746372263Z"
+    created: '2024-09-17T13:38:48.746372263Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14802,7 +14774,7 @@ entries:
     version: 1.22.0
   - apiVersion: v2
     appVersion: 1.21.2
-    created: "2024-09-05T17:14:30.289429072Z"
+    created: '2024-09-05T17:14:30.289429072Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14842,7 +14814,7 @@ entries:
     version: 1.21.2
   - apiVersion: v2
     appVersion: 1.21.1
-    created: "2024-09-03T10:13:53.082128585Z"
+    created: '2024-09-03T10:13:53.082128585Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14882,7 +14854,7 @@ entries:
     version: 1.21.1
   - apiVersion: v2
     appVersion: 1.21.0
-    created: "2024-08-29T14:43:43.759509418Z"
+    created: '2024-08-29T14:43:43.759509418Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14922,7 +14894,7 @@ entries:
     version: 1.21.0
   - apiVersion: v2
     appVersion: 1.20.6
-    created: "2024-08-23T09:38:52.226651058Z"
+    created: '2024-08-23T09:38:52.226651058Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -14962,7 +14934,7 @@ entries:
     version: 1.20.6
   - apiVersion: v2
     appVersion: 1.20.5
-    created: "2024-08-18T10:48:02.589710591Z"
+    created: '2024-08-18T10:48:02.589710591Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15002,7 +14974,7 @@ entries:
     version: 1.20.5
   - apiVersion: v2
     appVersion: 1.20.4
-    created: "2024-08-13T15:14:56.400746822Z"
+    created: '2024-08-13T15:14:56.400746822Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15042,7 +15014,7 @@ entries:
     version: 1.20.4
   - apiVersion: v2
     appVersion: 1.20.3
-    created: "2024-08-08T12:28:54.046050878Z"
+    created: '2024-08-08T12:28:54.046050878Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15082,7 +15054,7 @@ entries:
     version: 1.20.3
   - apiVersion: v2
     appVersion: 1.20.2
-    created: "2024-07-25T09:57:22.684379796Z"
+    created: '2024-07-25T09:57:22.684379796Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15122,7 +15094,7 @@ entries:
     version: 1.20.2
   - apiVersion: v2
     appVersion: 1.20.1
-    created: "2024-07-24T13:28:52.884657339Z"
+    created: '2024-07-24T13:28:52.884657339Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15162,7 +15134,7 @@ entries:
     version: 1.20.1
   - apiVersion: v2
     appVersion: 1.19.5
-    created: "2024-07-18T14:11:27.740546375Z"
+    created: '2024-07-18T14:11:27.740546375Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15202,7 +15174,7 @@ entries:
     version: 1.19.5
   - apiVersion: v2
     appVersion: 1.19.4
-    created: "2024-07-15T11:25:43.877382059Z"
+    created: '2024-07-15T11:25:43.877382059Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15242,7 +15214,7 @@ entries:
     version: 1.19.4
   - apiVersion: v2
     appVersion: 1.19.3
-    created: "2024-07-10T12:55:39.82545621Z"
+    created: '2024-07-10T12:55:39.82545621Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15282,7 +15254,7 @@ entries:
     version: 1.19.3
   - apiVersion: v2
     appVersion: 1.19.2
-    created: "2024-07-08T08:43:38.493260035Z"
+    created: '2024-07-08T08:43:38.493260035Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15322,7 +15294,7 @@ entries:
     version: 1.19.2
   - apiVersion: v2
     appVersion: 1.19.1
-    created: "2024-07-05T08:27:35.075815971Z"
+    created: '2024-07-05T08:27:35.075815971Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15362,7 +15334,7 @@ entries:
     version: 1.19.1
   - apiVersion: v2
     appVersion: 1.18.18
-    created: "2024-06-25T04:55:45.58110626Z"
+    created: '2024-06-25T04:55:45.58110626Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15402,7 +15374,7 @@ entries:
     version: 1.18.18
   - apiVersion: v2
     appVersion: 1.18.17
-    created: "2024-06-19T10:51:59.122645505Z"
+    created: '2024-06-19T10:51:59.122645505Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15442,7 +15414,7 @@ entries:
     version: 1.18.17
   - apiVersion: v2
     appVersion: 1.18.16
-    created: "2024-06-05T15:58:56.752071759Z"
+    created: '2024-06-05T15:58:56.752071759Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15478,7 +15450,7 @@ entries:
     version: 1.18.16
   - apiVersion: v2
     appVersion: 1.18.15
-    created: "2024-06-04T07:43:49.557828564Z"
+    created: '2024-06-04T07:43:49.557828564Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15514,7 +15486,7 @@ entries:
     version: 1.18.15
   - apiVersion: v2
     appVersion: 1.18.14
-    created: "2024-05-28T06:35:48.427239982Z"
+    created: '2024-05-28T06:35:48.427239982Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15550,7 +15522,7 @@ entries:
     version: 1.18.14
   - apiVersion: v2
     appVersion: 1.18.13
-    created: "2024-05-07T10:21:55.502497321Z"
+    created: '2024-05-07T10:21:55.502497321Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15586,7 +15558,7 @@ entries:
     version: 1.18.13
   - apiVersion: v2
     appVersion: 1.18.12
-    created: "2024-05-01T13:15:48.656704895Z"
+    created: '2024-05-01T13:15:48.656704895Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15622,7 +15594,7 @@ entries:
     version: 1.18.12
   - apiVersion: v2
     appVersion: 1.18.11
-    created: "2024-04-17T15:17:03.477258096Z"
+    created: '2024-04-17T15:17:03.477258096Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -15658,7 +15630,7 @@ entries:
     version: 1.18.11
   - apiVersion: v2
     appVersion: 1.18.10
-    created: "2024-04-09T12:19:31.724812071Z"
+    created: '2024-04-09T12:19:31.724812071Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 22db82634ed5b804826a3119b5a32cfac8937e49b9853e4d576194437e7b682e
     home: https://www.armosec.io/
@@ -15682,7 +15654,7 @@ entries:
     version: 1.18.10
   - apiVersion: v2
     appVersion: 1.18.9
-    created: "2024-04-08T16:36:31.411930418Z"
+    created: '2024-04-08T16:36:31.411930418Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: ec2c2f1abe9751bbe77929b98d59af6ec90e2d84b6983938625f26f7dd0df128
     home: https://www.armosec.io/
@@ -15706,7 +15678,7 @@ entries:
     version: 1.18.9
   - apiVersion: v2
     appVersion: 1.18.8
-    created: "2024-04-02T15:16:33.796812783Z"
+    created: '2024-04-02T15:16:33.796812783Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 45237b8cc0eb6bf00168cea16763cb28850d46d6803117a74b2cf47c312deab7
     home: https://www.armosec.io/
@@ -15730,7 +15702,7 @@ entries:
     version: 1.18.8
   - apiVersion: v2
     appVersion: 1.18.7
-    created: "2024-03-27T17:53:03.898057703Z"
+    created: '2024-03-27T17:53:03.898057703Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 0f921b017bb041f5a820004cc5276132a258bc841c5179e0439fb0315d99f9b7
     home: https://www.armosec.io/
@@ -15754,7 +15726,7 @@ entries:
     version: 1.18.7
   - apiVersion: v2
     appVersion: 1.18.6
-    created: "2024-03-06T16:26:24.980391312Z"
+    created: '2024-03-06T16:26:24.980391312Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 8183e255e93a807a9a1173908e3017d7475dad21517a5ffce5bfeee08e2a42c8
     home: https://www.armosec.io/
@@ -15778,7 +15750,7 @@ entries:
     version: 1.18.6
   - apiVersion: v2
     appVersion: 1.18.5
-    created: "2024-03-04T19:02:23.928097922Z"
+    created: '2024-03-04T19:02:23.928097922Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 4c3c1d01163519e5b00ee835dfe2029587b7f9b58d0a3815531c55fa2a1546aa
     home: https://www.armosec.io/
@@ -15802,7 +15774,7 @@ entries:
     version: 1.18.5
   - apiVersion: v2
     appVersion: 1.18.4
-    created: "2024-02-22T13:45:56.88997788Z"
+    created: '2024-02-22T13:45:56.88997788Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 3ada0fc753c58973c786a9bd7f38b5e32e8f8a697490e3c5a875ac258f1ce1fc
     home: https://www.armosec.io/
@@ -15826,7 +15798,7 @@ entries:
     version: 1.18.4
   - apiVersion: v2
     appVersion: 1.18.3
-    created: "2024-02-12T15:20:27.400116653Z"
+    created: '2024-02-12T15:20:27.400116653Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 037236be3a413e39900c00902cc7da4fbf932259c6e77d49c5b0183116d857ea
     home: https://www.armosec.io/
@@ -15850,7 +15822,7 @@ entries:
     version: 1.18.3
   - apiVersion: v2
     appVersion: 1.18.2
-    created: "2024-02-07T10:22:17.735600407Z"
+    created: '2024-02-07T10:22:17.735600407Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: b32385c2947ea75b1eff2a10a4eb792c094525c7ab48d6dbaf6c6df2ad39dd01
     home: https://www.armosec.io/
@@ -15874,7 +15846,7 @@ entries:
     version: 1.18.2
   - apiVersion: v2
     appVersion: 1.18.1
-    created: "2024-01-29T12:51:36.939709887Z"
+    created: '2024-01-29T12:51:36.939709887Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 8c4f884cb1a29e52d1f2ee047d81a34b7a823c534ff7a522d5a0ff01fb355c3f
     home: https://www.armosec.io/
@@ -15898,7 +15870,7 @@ entries:
     version: 1.18.1
   - apiVersion: v2
     appVersion: 1.18.0
-    created: "2024-01-24T09:58:01.401804578Z"
+    created: '2024-01-24T09:58:01.401804578Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 3a1efcddb5f34ca42ba92f08926514e9877d78177da700869f73964913e6c345
     home: https://www.armosec.io/
@@ -15922,7 +15894,7 @@ entries:
     version: 1.18.0
   - apiVersion: v2
     appVersion: 1.17.3
-    created: "2024-01-15T20:05:43.083883791Z"
+    created: '2024-01-15T20:05:43.083883791Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 6dba57ac7cd416ad0420839dc203e9929cb4b9a85de0922dd3f351e35f40d352
     home: https://www.armosec.io/
@@ -15946,7 +15918,7 @@ entries:
     version: 1.17.3
   - apiVersion: v2
     appVersion: 1.17.2
-    created: "2024-01-12T08:33:07.010014401Z"
+    created: '2024-01-12T08:33:07.010014401Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 105d51bc6f3c9c381f3ecca86aa9edb17021a55b0c6a242a99ea5959891cb2a5
     home: https://www.armosec.io/
@@ -15970,7 +15942,7 @@ entries:
     version: 1.17.2
   - apiVersion: v2
     appVersion: 1.17.1
-    created: "2024-01-08T12:48:32.421390475Z"
+    created: '2024-01-08T12:48:32.421390475Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 07b2e9b835332ef9ba469cb8458982ad12c155e696611a3ebb05fbb97853d699
     home: https://www.armosec.io/
@@ -15994,7 +15966,7 @@ entries:
     version: 1.17.1
   - apiVersion: v2
     appVersion: 1.17.0
-    created: "2024-01-01T20:43:31.250999194Z"
+    created: '2024-01-01T20:43:31.250999194Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: ebff50c5c670681ab44fbfd22a01dc54531a842bc71467695ea1e16293e10fe1
     home: https://www.armosec.io/
@@ -16018,7 +15990,7 @@ entries:
     version: 1.17.0
   - apiVersion: v2
     appVersion: 1.16.8
-    created: "2023-12-25T10:07:51.054059605Z"
+    created: '2023-12-25T10:07:51.054059605Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 7db7ac0ac70646492a2ea0c7ac19a526e2bd5cc73a844b488699dddab812a394
     home: https://www.armosec.io/
@@ -16042,7 +16014,7 @@ entries:
     version: 1.16.8
   - apiVersion: v2
     appVersion: 1.16.7
-    created: "2023-12-24T08:14:56.94840658Z"
+    created: '2023-12-24T08:14:56.94840658Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: b94a57f5c8d984d5c956ba5dbf99e89420f6b051ee0be2f716e3795f14fc0d18
     home: https://www.armosec.io/
@@ -16066,7 +16038,7 @@ entries:
     version: 1.16.7
   - apiVersion: v2
     appVersion: 1.16.6
-    created: "2023-12-24T06:14:12.305205166Z"
+    created: '2023-12-24T06:14:12.305205166Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 336f6021ebc519974addc7989dca23e0f4b8347b2183a1b37e00519fd5a95fc7
     home: https://www.armosec.io/
@@ -16090,7 +16062,7 @@ entries:
     version: 1.16.6
   - apiVersion: v2
     appVersion: 1.16.5
-    created: "2023-12-11T16:51:43.547654401Z"
+    created: '2023-12-11T16:51:43.547654401Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: e5dd31a6bcac5cdb695c8eadca1b0bd46f0da6a7277822372701a828c58567f3
     home: https://www.armosec.io/
@@ -16114,7 +16086,7 @@ entries:
     version: 1.16.5
   - apiVersion: v2
     appVersion: 1.16.4
-    created: "2023-11-29T11:33:11.948195309Z"
+    created: '2023-11-29T11:33:11.948195309Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 6dcc1547b0497448ac0be1610b368fdc27266c97892dd3fad5ad6c06c4f9a073
     home: https://www.armosec.io/
@@ -16138,7 +16110,7 @@ entries:
     version: 1.16.4
   - apiVersion: v2
     appVersion: 1.16.3
-    created: "2023-11-20T12:51:43.803852385Z"
+    created: '2023-11-20T12:51:43.803852385Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: f761db12dccf06e4cd035e130a8af68002aa067b1e2640dc3d4cb1bf4783d16b
     home: https://www.armosec.io/
@@ -16162,7 +16134,7 @@ entries:
     version: 1.16.3
   - apiVersion: v2
     appVersion: 1.16.2
-    created: "2023-11-02T08:29:58.897100781Z"
+    created: '2023-11-02T08:29:58.897100781Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: f268c6772471b183dbfd2f00b68e1dd549d1d92d882ffe5b03b3693c0fff0fee
     home: https://www.armosec.io/
@@ -16186,7 +16158,7 @@ entries:
     version: 1.16.2
   - apiVersion: v2
     appVersion: 1.16.1
-    created: "2023-10-23T08:22:49.750929848Z"
+    created: '2023-10-23T08:22:49.750929848Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 509a5393bfbf331c160874157b5b866c90b01b23c59bd29fabd187dd779fc2b3
     home: https://www.armosec.io/
@@ -16210,7 +16182,7 @@ entries:
     version: 1.16.1
   - apiVersion: v2
     appVersion: 1.16.0
-    created: "2023-10-12T08:27:20.474602136Z"
+    created: '2023-10-12T08:27:20.474602136Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 22bb1fc75ba16b713d47646c7e140db99d743becfb5f0ca84e2cd64ad077cebb
     home: https://www.armosec.io/
@@ -16234,7 +16206,7 @@ entries:
     version: 1.16.0
   - apiVersion: v2
     appVersion: 1.15.5
-    created: "2023-09-19T15:00:00.019363762Z"
+    created: '2023-09-19T15:00:00.019363762Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 79f4ed5593d17d94367027732719753c33ddcf916d94132f88661229ad2e9dcc
     home: https://www.armosec.io/
@@ -16258,7 +16230,7 @@ entries:
     version: 1.15.5
   - apiVersion: v2
     appVersion: 1.15.4
-    created: "2023-09-19T11:57:18.03114809Z"
+    created: '2023-09-19T11:57:18.03114809Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 40ea26fd3fe94871bc38f326fab9e911ec70ec60943c82bc54ac99a1a77b0877
     home: https://www.armosec.io/
@@ -16282,7 +16254,7 @@ entries:
     version: 1.15.4
   - apiVersion: v2
     appVersion: 1.15.3
-    created: "2023-09-10T16:23:36.116612044Z"
+    created: '2023-09-10T16:23:36.116612044Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 5bdfeda610f8d67458284b1e2bb5d17ec7d67486326e8564d4be4eff7de8ad94
     home: https://www.armosec.io/
@@ -16306,7 +16278,7 @@ entries:
     version: 1.15.3
   - apiVersion: v2
     appVersion: 1.15.2
-    created: "2023-09-10T10:37:49.362516064Z"
+    created: '2023-09-10T10:37:49.362516064Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 56eba8bbef38e0bab9fa10d129fcfe7360e911170d43936770b311ef12119424
     home: https://www.armosec.io/
@@ -16330,7 +16302,7 @@ entries:
     version: 1.15.2
   - apiVersion: v2
     appVersion: 1.15.1
-    created: "2023-09-07T12:03:37.960193741Z"
+    created: '2023-09-07T12:03:37.960193741Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 2043c4bf02541d590050cd6e2abc4e6047f27c194267dd7c771f331dd3e265fd
     home: https://www.armosec.io/
@@ -16354,7 +16326,7 @@ entries:
     version: 1.15.1
   - apiVersion: v2
     appVersion: 1.15.0
-    created: "2023-09-06T18:17:07.313270919Z"
+    created: '2023-09-06T18:17:07.313270919Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 8e9ae833782aeb2acd3d4aff7b0481d4f3f8ffc7f848c20cb85169ee2dfa4af3
     home: https://www.armosec.io/
@@ -16378,7 +16350,7 @@ entries:
     version: 1.15.0
   - apiVersion: v2
     appVersion: 0.29.6
-    created: "2025-09-09T10:58:51.567273342Z"
+    created: '2025-09-09T10:58:51.567273342Z'
     dependencies:
     - condition: alertCRD.scopeClustered
       name: kubescape-alert-crd
@@ -16415,7 +16387,7 @@ entries:
   kubescape-prometheus-integrator:
   - apiVersion: v2
     appVersion: v0.0.13
-    created: "2023-06-04T18:47:54.89968112Z"
+    created: '2023-06-04T18:47:54.89968112Z'
     description: Kubescape integration with Prometheus
     digest: daf93c1f1888d67ac0df96b8adf927cbd81fd50806348acf3f58035bf5e23244
     home: https://www.armosec.io/
@@ -16436,7 +16408,7 @@ entries:
     version: 0.0.13
   - apiVersion: v2
     appVersion: v0.0.12
-    created: "2023-05-16T14:06:25.972804492Z"
+    created: '2023-05-16T14:06:25.972804492Z'
     description: Kubescape integration with Prometheus
     digest: e87eb0e3b2cdcf0d52694eee84b6108b000e21da12b460e0f48ab8bb8a5f29cc
     home: https://www.armosec.io/
@@ -16457,7 +16429,7 @@ entries:
     version: 0.0.12
   - apiVersion: v2
     appVersion: v0.0.11
-    created: "2023-04-17T08:16:52.991521828Z"
+    created: '2023-04-17T08:16:52.991521828Z'
     description: Kubescape integration with Prometheus
     digest: f5d33398c7aacca0dc34094c5eaed1fa1f3cb7a912840df603fb420f803bee7d
     home: https://www.armosec.io/
@@ -16478,7 +16450,7 @@ entries:
     version: 0.0.11
   - apiVersion: v2
     appVersion: v0.0.10
-    created: "2023-04-17T05:42:47.775413481Z"
+    created: '2023-04-17T05:42:47.775413481Z'
     description: Kubescape integration with Prometheus
     digest: 94dee3d9fe2fb707ac10d873902c28561db27e9084b4a38f68abcd8ad6e209a1
     home: https://www.armosec.io/
@@ -16499,7 +16471,7 @@ entries:
     version: 0.0.10
   - apiVersion: v2
     appVersion: v0.0.9
-    created: "2023-03-15T11:38:00.117365363Z"
+    created: '2023-03-15T11:38:00.117365363Z'
     description: Kubescape integration with Prometheus
     digest: 266de15eb552c6f558816c52bc37797200de3bdd10574843cf60e335b5157559
     home: https://www.armosec.io/
@@ -16520,7 +16492,7 @@ entries:
     version: 0.0.9
   - apiVersion: v2
     appVersion: v0.0.8
-    created: "2023-03-07T10:05:11.267046851Z"
+    created: '2023-03-07T10:05:11.267046851Z'
     description: Kubescape integration with Prometheus
     digest: 8151cd6437e56b879b125d9fc7fdeb092fba8baedbf2e6164016649c347ec8da
     home: https://www.armosec.io/
@@ -16541,7 +16513,7 @@ entries:
     version: 0.0.8
   - apiVersion: v2
     appVersion: v0.0.7
-    created: "2023-02-09T15:05:14.136588985Z"
+    created: '2023-02-09T15:05:14.136588985Z'
     description: Kubescape integration with Prometheus
     digest: 8eecee45d73302bbb637b5e96ad524db5c5e14c62da17a126ac254ea4c28dbae
     home: https://www.armosec.io/
@@ -16562,7 +16534,7 @@ entries:
     version: 0.0.7
   - apiVersion: v2
     appVersion: v0.0.6
-    created: "2023-01-18T12:26:45.853598114Z"
+    created: '2023-01-18T12:26:45.853598114Z'
     description: Kubescape integration with Prometheus
     digest: 163ea3cbe25a8789e627bf0a2c9e29e6f9e2be8b4665d771a9b98330bef963c8
     home: https://www.armosec.io/
@@ -16583,7 +16555,7 @@ entries:
     version: 0.0.6
   - apiVersion: v2
     appVersion: v0.0.5
-    created: "2023-01-08T14:21:53.979343817Z"
+    created: '2023-01-08T14:21:53.979343817Z'
     description: Kubescape integration with Prometheus
     digest: 9eed898f98e225022f038862410307aa3e116032a54a414d53cc1a75d656f763
     home: https://www.armosec.io/
@@ -16604,7 +16576,7 @@ entries:
     version: 0.0.5
   - apiVersion: v2
     appVersion: v0.0.4
-    created: "2022-12-22T08:59:03.772906675Z"
+    created: '2022-12-22T08:59:03.772906675Z'
     description: Kubescape integration with Prometheus
     digest: 92f66ae3bbeab2bbeec4e92b3c6e8bad1d6fd55cae70758a16e9a026a95b56de
     home: https://www.armosec.io/
@@ -16625,7 +16597,7 @@ entries:
     version: 0.0.4
   - apiVersion: v2
     appVersion: v0.0.3
-    created: "2022-11-17T07:12:34.963853432Z"
+    created: '2022-11-17T07:12:34.963853432Z'
     description: Kubescape integration with Prometheus
     digest: 2e8773e89c861bd5d550ab0f006d0d3febd4e6c589072010a95b437c5536ae60
     home: https://www.armosec.io/
@@ -16646,7 +16618,7 @@ entries:
     version: 0.0.3
   - apiVersion: v2
     appVersion: v0.0.2
-    created: "2022-11-06T17:38:48.588873229Z"
+    created: '2022-11-06T17:38:48.588873229Z'
     description: Kubescape integration with Prometheus
     digest: b685d1ae86309da169e19b26f03f8b5da2eb24a0462e4d0007dfd8035952cf0a
     home: https://www.armosec.io/
@@ -16667,7 +16639,7 @@ entries:
     version: 0.0.2
   - apiVersion: v2
     appVersion: v0.0.1
-    created: "2022-10-13T11:09:40.137054081Z"
+    created: '2022-10-13T11:09:40.137054081Z'
     description: Kubescape integration with Prometheus
     digest: ec59ad1c1b74e1bd5c278618b570ebfe144c279885f1219157ed011829d2e8b7
     home: https://www.armosec.io/
@@ -16688,7 +16660,7 @@ entries:
     version: 0.0.1
   - apiVersion: v2
     appVersion: v0.0.0
-    created: "2022-09-29T14:42:59.904718263Z"
+    created: '2022-09-29T14:42:59.904718263Z'
     description: Kubescape integration with Prometheus
     digest: 3175f72ccf2f917e8e663e4292e6ee5af6a44af8dcd204da1719ed34ca97c4db
     home: https://www.armosec.io/
@@ -16710,7 +16682,7 @@ entries:
   kubescape-relevancy:
   - apiVersion: v2
     appVersion: 3.0.4
-    created: "2023-06-15T15:44:43.48090081Z"
+    created: '2023-06-15T15:44:43.48090081Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 59bbe4ac49dd252ae89f9a2e479e4e55f5c7bd8acbbc109cbb9268f76ab707e6
     home: https://www.armosec.io/
@@ -16734,7 +16706,7 @@ entries:
     version: 3.0.4
   - apiVersion: v2
     appVersion: 3.0.3
-    created: "2023-06-08T14:52:25.106946581Z"
+    created: '2023-06-08T14:52:25.106946581Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: d19a0cecc2c8967e86616a040b6bc311f171f06b1314bb4042cdb1dc14491361
     home: https://www.armosec.io/
@@ -16758,7 +16730,7 @@ entries:
     version: 3.0.3
   - apiVersion: v2
     appVersion: 3.0.2
-    created: "2023-06-08T13:05:47.468661256Z"
+    created: '2023-06-08T13:05:47.468661256Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: c76ec242c739a1f199e1bc45845b10e4a927a0ac4e20f6fdd7de30fb3e10922c
     home: https://www.armosec.io/
@@ -16782,7 +16754,7 @@ entries:
     version: 3.0.2
   - apiVersion: v2
     appVersion: 3.0.1
-    created: "2023-06-08T08:36:10.372344037Z"
+    created: '2023-06-08T08:36:10.372344037Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 7bb90558a5271063a73a5af8b6866fb242a6cc5d5751e3a26921df1e70b809c3
     home: https://www.armosec.io/
@@ -16806,7 +16778,7 @@ entries:
     version: 3.0.1
   - apiVersion: v2
     appVersion: 3.0.0
-    created: "2023-06-08T08:14:20.829142797Z"
+    created: '2023-06-08T08:14:20.829142797Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 1479a4f216fa484811961ed0d5b6a9b1787c6586bf3c103ee7cda38698a4ef19
     home: https://www.armosec.io/
@@ -16830,7 +16802,7 @@ entries:
     version: 3.0.0
   - apiVersion: v2
     appVersion: 2.0.17
-    created: "2023-06-07T11:10:38.838967841Z"
+    created: '2023-06-07T11:10:38.838967841Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 8691edd74c9f0caeed582eabd2d331a8f9ec1392693d0e7054f357fdc04843d2
     home: https://www.armosec.io/
@@ -16854,7 +16826,7 @@ entries:
     version: 2.0.17
   - apiVersion: v2
     appVersion: 2.0.16
-    created: "2023-06-04T06:10:04.407515588Z"
+    created: '2023-06-04T06:10:04.407515588Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: bad2cb4a25a84dbf4a11b59c3f1c272d73c12ba034d619c45d35d725f1d5e647
     home: https://www.armosec.io/
@@ -16878,7 +16850,7 @@ entries:
     version: 2.0.16
   - apiVersion: v2
     appVersion: 2.0.15
-    created: "2023-06-01T14:01:28.641834687Z"
+    created: '2023-06-01T14:01:28.641834687Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 44592544f0e795c4d749d72c54db456894240a2c702e95c6ce98e9ec586f4446
     home: https://www.armosec.io/
@@ -16902,7 +16874,7 @@ entries:
     version: 2.0.15
   - apiVersion: v2
     appVersion: 2.0.11
-    created: "2023-05-23T13:00:26.261630888Z"
+    created: '2023-05-23T13:00:26.261630888Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: d5bdf13f9f0eae1a26fc35706190530d227ce42d2cc95e7a601a8130ba49a955
     home: https://www.armosec.io/
@@ -16926,7 +16898,7 @@ entries:
     version: 2.0.11
   - apiVersion: v2
     appVersion: 2.0.10
-    created: "2023-05-19T14:55:09.054287957Z"
+    created: '2023-05-19T14:55:09.054287957Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 7e89673390cb939e6101efab507469701b4248e2471883891b0b3e0bd0d25719
     home: https://www.armosec.io/
@@ -16950,7 +16922,7 @@ entries:
     version: 2.0.10
   - apiVersion: v2
     appVersion: 2.0.9
-    created: "2023-05-19T13:46:15.203616265Z"
+    created: '2023-05-19T13:46:15.203616265Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 49fed41ab02bf0cedc59b004766d92201f318af4af6374d690de158d26d21ac6
     home: https://www.armosec.io/
@@ -16974,7 +16946,7 @@ entries:
     version: 2.0.9
   - apiVersion: v2
     appVersion: 2.0.8
-    created: "2023-05-04T15:46:53.679684061Z"
+    created: '2023-05-04T15:46:53.679684061Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 0d724297122f68757e40343ba887f3550b5b8878c59cfd6a8e15d73dddf14c4c
     home: https://www.armosec.io/
@@ -16998,7 +16970,7 @@ entries:
     version: 2.0.8
   - apiVersion: v2
     appVersion: 2.0.7
-    created: "2023-05-04T14:18:20.578884493Z"
+    created: '2023-05-04T14:18:20.578884493Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 188b80e99d9ed5f74b0d05287a760ce80099fd2c9f334f44c30738291c6e7cc6
     home: https://www.armosec.io/
@@ -17022,7 +16994,7 @@ entries:
     version: 2.0.7
   - apiVersion: v2
     appVersion: 2.0.6
-    created: "2023-05-04T09:49:32.547232038Z"
+    created: '2023-05-04T09:49:32.547232038Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 374e627a7d0cd45f943ffe9ca67f3e141fb33c0d26eadd8c566a25caf613fce7
     home: https://www.armosec.io/
@@ -17046,7 +17018,7 @@ entries:
     version: 2.0.6
   - apiVersion: v2
     appVersion: 2.0.5
-    created: "2023-05-03T09:25:05.790784071Z"
+    created: '2023-05-03T09:25:05.790784071Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 70c9501f746c929a20f611f8822b934984798327fcf296d950c3fb17f8a463d9
     home: https://www.armosec.io/
@@ -17070,7 +17042,7 @@ entries:
     version: 2.0.5
   - apiVersion: v2
     appVersion: 2.0.4
-    created: "2023-05-01T10:51:12.73270507Z"
+    created: '2023-05-01T10:51:12.73270507Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 8112fed1adbae58c2f1208fb732c230cb6d5959b53d1f6cb54116998fb0f58c6
     home: https://www.armosec.io/
@@ -17094,7 +17066,7 @@ entries:
     version: 2.0.4
   - apiVersion: v2
     appVersion: 2.0.3
-    created: "2023-04-27T14:11:57.762711993Z"
+    created: '2023-04-27T14:11:57.762711993Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 8440ad39f37347de5cc43bc42305f6da227e13faed4ca3600411e85b04f671e9
     home: https://www.armosec.io/
@@ -17118,7 +17090,7 @@ entries:
     version: 2.0.3
   - apiVersion: v2
     appVersion: 2.0.2
-    created: "2023-04-24T13:29:59.956164868Z"
+    created: '2023-04-24T13:29:59.956164868Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: f34339f3f383383ee33d3a136913af6b33e6e211ecef32b8b4afbdf909a9989a
     home: https://www.armosec.io/
@@ -17142,7 +17114,7 @@ entries:
     version: 2.0.2
   - apiVersion: v2
     appVersion: 2.0.1
-    created: "2023-04-23T16:31:35.718653831Z"
+    created: '2023-04-23T16:31:35.718653831Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 4e5c231f95e3c555579726f185c182187229a6c80117d314a2d8b398a2ed30ec
     home: https://www.armosec.io/
@@ -17166,7 +17138,7 @@ entries:
     version: 2.0.1
   - apiVersion: v2
     appVersion: 2.0.0
-    created: "2023-04-23T07:15:49.813197895Z"
+    created: '2023-04-23T07:15:49.813197895Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 1464bc1411bd7f22601b561f535d199718c9d876b437292e26df77693936ace4
     home: https://www.armosec.io/
@@ -17190,7 +17162,7 @@ entries:
     version: 2.0.0
   - apiVersion: v2
     appVersion: 2.0.0-beta1
-    created: "2023-04-23T06:10:13.202144794Z"
+    created: '2023-04-23T06:10:13.202144794Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 581b5859bdf5f06bbc15dcc3318feeef78356aa8ec2f8e5137f0f9d72f324b71
     home: https://www.armosec.io/
@@ -17214,7 +17186,7 @@ entries:
     version: 2.0.0-beta1
   - apiVersion: v2
     appVersion: 2.0.0-beta0
-    created: "2023-04-20T20:12:55.449551837Z"
+    created: '2023-04-20T20:12:55.449551837Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 59271b28330743a51f7d7448c27541f3e3c70669c83e774f19ad8a47e3092980
     home: https://www.armosec.io/
@@ -17238,7 +17210,7 @@ entries:
     version: 2.0.0-beta0
   - apiVersion: v2
     appVersion: 1.12.0
-    created: "2023-06-08T07:45:10.909405834Z"
+    created: '2023-06-08T07:45:10.909405834Z'
     description: Kubescape is an E2E Kubernetes cluster security platform
     digest: 99a7cf99b031965c09321fc7059d1d16bdee9a37714a835227412d8fa0844739
     home: https://www.armosec.io/
@@ -17260,4 +17232,4 @@ entries:
     urls:
     - https://github.com/kubescape/helm-charts/releases/download/kubescape-relevancy-1.12.0/kubescape-relevancy-1.12.0.tgz
     version: 1.12.0
-generated: "2026-12-26T10:46:14.155884067Z"
+generated: '2026-12-26T10:46:14.155884067Z'
