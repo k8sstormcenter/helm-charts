@@ -416,13 +416,6 @@ nodeAgent:
     nestedContainers:
       enabled: false
       rules: [R0010, R1002, R1004, R1005, R1006, R1015, R1032]
-    ruleCooldown:
-      ruleCooldownDuration: 1h # duration string
-      ruleCooldownAfterCount: 1
-      ruleCooldownOnProfileFailure: true
-      ruleCooldownMaxSize: 100000
-    alertDeduplication:
-      bypass: false
     eventDedup:
       enabled: false
     fim:

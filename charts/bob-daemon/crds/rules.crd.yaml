@@ -114,7 +114,6 @@ spec:
                       - name
                       - description
                       - expressions
-                      - profileDependency
                       - severity
                       - supportPolicy
                       - isTriggerAlert
