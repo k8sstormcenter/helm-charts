@@ -104,9 +104,10 @@
 {{- if .Values.bobAutoSBoB.enabled }}
 
   AUTO-SBOB (conservative fragmented auto-bind)
-    enabled with interval={{ .Values.bobAutoSBoB.interval }} maxDuration={{ .Values.bobAutoSBoB.maxDuration }} (rounded down to whole intervals)
+    interval={{ .Values.bobAutoSBoB.interval }} maxDuration={{ .Values.bobAutoSBoB.maxDuration }} (whole intervals)
     schedule={{ .Values.bobAutoSBoB.schedule }} bindPrefix={{ .Values.bobAutoSBoB.bindPrefix }}
-    suspicious learned entries are exempted into spec.subtract and reported as SBoBSuspiciousSubtracted Warning Events
+    suspicious learned entries move to spec.subtract and raise
+    SBoBSuspiciousSubtracted Warning Events
 {{- end }}
 {{- range $gates.warnings }}
 

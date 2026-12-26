@@ -1,0 +1,63 @@
+suite: node-agent and sbom-scanner mountPropagation tests
+templates:
+  - configs/components-configmap.yaml
+  - configs/cloudapi-configmap.yaml
+  - configs/cloud-secret.yaml
+  - node-agent/configmap.yaml
+  - node-agent/daemonset.yaml
+  - operator/admission-webhook/configmap.yaml
+  - operator/configmap.yaml
+  - proxy-support/proxy-secret.yaml
+  - storage/certgen/configmap.yaml
+  - storage/configmap.yaml
+tests:
+  - it: sets HostToContainer mountPropagation on node-agent host mounts
+    template: node-agent/daemonset.yaml
+    set:
+      unittest: true
+      clusterName: kind-kind
+      capabilities.runtimeDetection: enable
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            mountPath: /host
+            mountPropagation: HostToContainer
+            name: host
+            readOnly: true
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            mountPath: /var/lib/kubelet
+            mountPropagation: HostToContainer
+            name: kubeletdir
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            mountPath: /run
+            mountPropagation: HostToContainer
+            name: run
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            mountPath: /var
+            mountPropagation: HostToContainer
+            name: var
+            readOnly: true
+
+  - it: sets HostToContainer mountPropagation on sbom-scanner /host mount
+    template: node-agent/daemonset.yaml
+    set:
+      unittest: true
+      clusterName: kind-kind
+      capabilities.runtimeDetection: enable
+      capabilities.nodeSbomGeneration: enable
+      nodeAgent.sbomScanner.enabled: true
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[1].volumeMounts
+          content:
+            mountPath: /host
+            mountPropagation: HostToContainer
+            name: host
+            readOnly: true
