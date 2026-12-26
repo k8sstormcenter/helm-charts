@@ -1448,7 +1448,7 @@ all capabilities:
             message: '''Unexpected file access detected: '' + event.comm + '' with PID '' + string(event.pid) + '' to '' + event.path'
             ruleExpression:
               - eventType: open
-                expression: '!cp.was_path_opened_by(event.containerId, event.path, event.exepath)'
+                expression: '!cp.was_path_opened_by(event.containerId, event.path, event.exepath) || !cp.was_path_opened_with_flags(event.containerId, event.path, event.flags.filter(f, f in [''O_WRONLY'', ''O_RDWR'', ''O_CREAT'', ''O_TRUNC'', ''O_APPEND'']))'
             uniqueId: '(event.exepath != '''' ? event.exepath : event.comm) + ''_'' + event.path'
           id: R0002
           isTriggerAlert: true
@@ -1465,7 +1465,7 @@ all capabilities:
             - applicationprofile
             - context:kubernetes
             - context:host
-            - portability:generated
+            - portability:degraded
         - description: Detects unexpected system calls that are not whitelisted by application profile
           enabled: false
           expressions:
@@ -14721,7 +14721,7 @@ default capabilities:
             message: '''Unexpected file access detected: '' + event.comm + '' with PID '' + string(event.pid) + '' to '' + event.path'
             ruleExpression:
               - eventType: open
-                expression: '!cp.was_path_opened_by(event.containerId, event.path, event.exepath)'
+                expression: '!cp.was_path_opened_by(event.containerId, event.path, event.exepath) || !cp.was_path_opened_with_flags(event.containerId, event.path, event.flags.filter(f, f in [''O_WRONLY'', ''O_RDWR'', ''O_CREAT'', ''O_TRUNC'', ''O_APPEND'']))'
             uniqueId: '(event.exepath != '''' ? event.exepath : event.comm) + ''_'' + event.path'
           id: R0002
           isTriggerAlert: true
@@ -14738,7 +14738,7 @@ default capabilities:
             - applicationprofile
             - context:kubernetes
             - context:host
-            - portability:generated
+            - portability:degraded
         - description: Detects unexpected system calls that are not whitelisted by application profile
           enabled: false
           expressions:
@@ -24825,7 +24825,7 @@ multiple node agents:
             message: '''Unexpected file access detected: '' + event.comm + '' with PID '' + string(event.pid) + '' to '' + event.path'
             ruleExpression:
               - eventType: open
-                expression: '!cp.was_path_opened_by(event.containerId, event.path, event.exepath)'
+                expression: '!cp.was_path_opened_by(event.containerId, event.path, event.exepath) || !cp.was_path_opened_with_flags(event.containerId, event.path, event.flags.filter(f, f in [''O_WRONLY'', ''O_RDWR'', ''O_CREAT'', ''O_TRUNC'', ''O_APPEND'']))'
             uniqueId: '(event.exepath != '''' ? event.exepath : event.comm) + ''_'' + event.path'
           id: R0002
           isTriggerAlert: true
@@ -24842,7 +24842,7 @@ multiple node agents:
             - applicationprofile
             - context:kubernetes
             - context:host
-            - portability:generated
+            - portability:degraded
         - description: Detects unexpected system calls that are not whitelisted by application profile
           enabled: false
           expressions:
