@@ -117,7 +117,43 @@ tests:
           path: data["config.json"]
           pattern: '"hostNetworkSensorEnabled":\s*true'
 
-  - it: defaults hostRules to the 6 host signature rules excluding R1006
+  - it: enables hostMonitoringEnabled when hostRules is non-empty even if hostProfileService is disabled
+    templates:
+      - node-agent/configmap.yaml
+    set:
+      capabilities:
+        hostProfileService: disable
+      bobAutoSBoB:
+        hostProfiles: false
+      alertCRD:
+        installDefault: true
+        hostRules:
+          - R1000
+    asserts:
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"hostProfileServiceEnabled":\s*false'
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"hostMonitoringEnabled":\s*true'
+
+  - it: sets hostMonitoringEnabled false when hostProfileService is disabled and hostRules is empty
+    templates:
+      - node-agent/configmap.yaml
+    set:
+      capabilities:
+        hostProfileService: disable
+      bobAutoSBoB:
+        hostProfiles: false
+      alertCRD:
+        installDefault: true
+        hostRules: []
+    asserts:
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"hostMonitoringEnabled":\s*false'
+
+  - it: enables the 6 default host signature rules and keeps R1006 container-only
     template: node-agent/default-rules.yaml
     set:
       alertCRD:
