@@ -1,8 +1,17 @@
 suite: operator SPO controller RBAC and CRD tests
 templates:
+  - configs/components-configmap.yaml
+  - configs/cloudapi-configmap.yaml
+  - configs/cloud-secret.yaml
+  - node-agent/configmap.yaml
+  - operator/admission-webhook/configmap.yaml
+  - proxy-support/proxy-secret.yaml
+  - storage/certgen/configmap.yaml
+  - storage/configmap.yaml
   - templates/operator/apparmor-attachment-crd.yaml
   - templates/operator/clusterrole.yaml
   - templates/operator/configmap.yaml
+  - templates/operator/deployment.yaml
 tests:
   - it: renders AppArmorAttachment CRD and SPO RBAC by default
     template: templates/operator/apparmor-attachment-crd.yaml
@@ -25,14 +34,14 @@ tests:
       - hasDocuments:
           count: 0
 
-  - it: grants SPO and AppArmorAttachment permissions on operator ClusterRole when enabled
+  - it: grants SPO, AppArmorAttachment, and apiauth permissions on operator ClusterRole when enabled
     template: templates/operator/clusterrole.yaml
     asserts:
       - contains:
           path: rules
           content:
             apiGroups: ["security-profiles-operator.x-k8s.io"]
-            resources: ["apparmorprofiles", "rawselinuxprofiles"]
+            resources: ["apparmorprofiles", "selinuxprofiles", "rawselinuxprofiles"]
             verbs: ["get", "list", "watch", "create", "delete"]
       - contains:
           path: rules
@@ -40,6 +49,23 @@ tests:
             apiGroups: ["sbob.k8sstormcenter.io"]
             resources: ["apparmorattachments/status"]
             verbs: ["update", "patch"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["authentication.k8s.io"]
+            resources: ["tokenreviews"]
+            verbs: ["create"]
+
+  - it: injects POD_NAMESPACE into operator deployment for API auth
+    template: templates/operator/deployment.yaml
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: POD_NAMESPACE
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.namespace
 
   - it: wires spoController block into operator configmap
     template: templates/operator/configmap.yaml

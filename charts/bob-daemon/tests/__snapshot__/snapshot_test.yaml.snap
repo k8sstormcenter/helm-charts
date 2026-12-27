@@ -2881,9 +2881,23 @@ all capabilities:
           - update
           - patch
       - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
           - security-profiles-operator.x-k8s.io
         resources:
           - apparmorprofiles
+          - selinuxprofiles
           - rawselinuxprofiles
         verbs:
           - get
@@ -3069,6 +3083,10 @@ all capabilities:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -5949,9 +5967,23 @@ autoscaler mode with sbom sidecar:
           - update
           - patch
       - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
           - security-profiles-operator.x-k8s.io
         resources:
           - apparmorprofiles
+          - selinuxprofiles
           - rawselinuxprofiles
         verbs:
           - get
@@ -6136,6 +6168,10 @@ autoscaler mode with sbom sidecar:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -8864,9 +8900,23 @@ autoscaler mode without sbom sidecar:
           - update
           - patch
       - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
           - security-profiles-operator.x-k8s.io
         resources:
           - apparmorprofiles
+          - selinuxprofiles
           - rawselinuxprofiles
         verbs:
           - get
@@ -9051,6 +9101,10 @@ autoscaler mode without sbom sidecar:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -10128,6 +10182,10 @@ cert strategy initContainer, admission disabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -10428,6 +10486,10 @@ cert strategy initContainer, admission disabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -11090,6 +11152,10 @@ cert strategy initContainer, admission enabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -11653,6 +11719,10 @@ cert strategy initContainer, admission enabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -12206,6 +12276,10 @@ cert strategy template, admission disabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -12506,6 +12580,10 @@ cert strategy template, admission disabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -12988,6 +13066,10 @@ cert strategy template, admission enabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -13427,6 +13509,10 @@ cert strategy template, admission enabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -16410,9 +16496,23 @@ default capabilities:
           - update
           - patch
       - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
           - security-profiles-operator.x-k8s.io
         resources:
           - apparmorprofiles
+          - selinuxprofiles
           - rawselinuxprofiles
         verbs:
           - get
@@ -16598,6 +16698,10 @@ default capabilities:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -19668,9 +19772,23 @@ disable otel:
           - update
           - patch
       - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
           - security-profiles-operator.x-k8s.io
         resources:
           - apparmorprofiles
+          - selinuxprofiles
           - rawselinuxprofiles
         verbs:
           - get
@@ -19855,6 +19973,10 @@ disable otel:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -22792,9 +22914,23 @@ minimal capabilities:
           - update
           - patch
       - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
           - security-profiles-operator.x-k8s.io
         resources:
           - apparmorprofiles
+          - selinuxprofiles
           - rawselinuxprofiles
         verbs:
           - get
@@ -22978,6 +23114,10 @@ minimal capabilities:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -27136,9 +27276,23 @@ multiple node agents:
           - update
           - patch
       - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
           - security-profiles-operator.x-k8s.io
         resources:
           - apparmorprofiles
+          - selinuxprofiles
           - rawselinuxprofiles
         verbs:
           - get
@@ -27324,6 +27478,10 @@ multiple node agents:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -30429,9 +30587,23 @@ priority class scheduling:
           - update
           - patch
       - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
           - security-profiles-operator.x-k8s.io
         resources:
           - apparmorprofiles
+          - selinuxprofiles
           - rawselinuxprofiles
         verbs:
           - get
@@ -30616,6 +30788,10 @@ priority class scheduling:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
