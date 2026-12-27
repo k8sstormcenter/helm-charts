@@ -50,6 +50,12 @@ data:
         "goMemLimitPercentage": {{ .Values.nodeAgent.gomemlimitPercentage }},
         "seLinuxType": {{ .Values.nodeAgent.seLinuxType | default "spc_t" | quote }},
         "bottlerocketAutoDetect": {{ .Values.nodeAgent.autoscaler.bottlerocketAutoDetect }}
+      },
+      "spoController": {
+        "enabled": {{ .Values.operator.spoController.enabled }},
+        "reconcileInterval": {{ .Values.operator.spoController.reconcileInterval | default "15s" | quote }},
+        "gcGracePeriod": {{ .Values.operator.spoController.gcGracePeriod | default "10m" | quote }},
+        "spoVersion": {{ .Values.operator.spoController.spoVersion | default "" | quote }}
       }
     }
 {{- end }}

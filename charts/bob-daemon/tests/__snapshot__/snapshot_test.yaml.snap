@@ -2653,6 +2653,105 @@ all capabilities:
             scope: '*'
         sideEffects: None
   43: |
+    apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata:
+      annotations: null
+      labels:
+        app: bob-operator
+        app.kubernetes.io/component: bob-operator
+        app.kubernetes.io/instance: RELEASE-NAME
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: bob-daemon
+        app.kubernetes.io/part-of: bob
+        app.kubernetes.io/version: v0.1.0-lts292-dff88fb8-garble
+        helm.sh/chart: bob-daemon-1.41.0-duckling292-rc1
+        sbob/ignore: "true"
+        tier: bob-control-plane
+      name: apparmorattachments.sbob.k8sstormcenter.io
+    spec:
+      group: sbob.k8sstormcenter.io
+      names:
+        kind: AppArmorAttachment
+        listKind: AppArmorAttachmentList
+        plural: apparmorattachments
+        singular: apparmorattachment
+      scope: Namespaced
+      versions:
+        - additionalPrinterColumns:
+            - jsonPath: .spec.mode
+              name: Mode
+              type: string
+            - jsonPath: .spec.localhostProfile
+              name: Profile
+              type: string
+            - jsonPath: .status.phase
+              name: Phase
+              type: string
+          name: v1alpha1
+          schema:
+            openAPIV3Schema:
+              properties:
+                spec:
+                  properties:
+                    container:
+                      minLength: 1
+                      type: string
+                    expectedSpecChecksum:
+                      type: string
+                    localhostProfile:
+                      minLength: 1
+                      type: string
+                    mode:
+                      enum:
+                        - Complain
+                        - Enforce
+                      type: string
+                    workloadRef:
+                      properties:
+                        kind:
+                          enum:
+                            - Deployment
+                            - StatefulSet
+                            - DaemonSet
+                          type: string
+                        name:
+                          minLength: 1
+                          type: string
+                      required:
+                        - kind
+                        - name
+                      type: object
+                  required:
+                    - workloadRef
+                    - container
+                    - mode
+                    - localhostProfile
+                  type: object
+                status:
+                  properties:
+                    appliedMode:
+                      type: string
+                    appliedProfile:
+                      type: string
+                    lastTransitionTime:
+                      type: string
+                    message:
+                      type: string
+                    observedGeneration:
+                      format: int64
+                      type: integer
+                    phase:
+                      type: string
+                  type: object
+              required:
+                - spec
+              type: object
+          served: true
+          storage: true
+          subresources:
+            status: {}
+  44: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -2781,7 +2880,70 @@ all capabilities:
           - list
           - update
           - patch
-  44: |
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - apparmorprofiles
+          - selinuxprofiles
+          - rawselinuxprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - securityprofilenodestatuses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments/status
+        verbs:
+          - update
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+          - statefulsets
+          - daemonsets
+        verbs:
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
+          - list
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -2806,7 +2968,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  45: |
+  46: |
     apiVersion: v1
     data:
       config.json: |
@@ -2837,6 +2999,12 @@ all capabilities:
             "goMemLimitPercentage": 0.8,
             "seLinuxType": "spc_t",
             "bottlerocketAutoDetect": true
+          },
+          "spoController": {
+            "enabled": true,
+            "reconcileInterval": "15s",
+            "gcGracePeriod": "10m",
+            "spoVersion": ""
           }
         }
     kind: ConfigMap
@@ -2856,7 +3024,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  46: |
+  47: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -2894,7 +3062,7 @@ all capabilities:
             checksum/capabilities-config: 76bdd37e6c2e0f89afb656329a55974d53462e6716d31c01a78f1123b857b218
             checksum/cloud-config: ed0c8bc317518ad31a207f4a07c087c93660bdf570e17ecabaa65579fe65463b
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 88a6177e2cf2e6321b7c38c6ded9b76d845746b4b022de803dc62513091135be
+            checksum/operator-config: ecc4bab0577cf8ed329a5d002ac84a8a5dd9c47d4cc8a16d8b086a7454226743
             checksum/proxy-config: f589a9acf8eeca9060cb156c7275dc5b239f4985424494e486bb2762d05a3aa9
           labels:
             app: bob-operator
@@ -2915,6 +3083,10 @@ all capabilities:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -3041,7 +3213,7 @@ all capabilities:
                     path: config.json
                 name: bob-operator
               name: config
-  47: |
+  48: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -3109,7 +3281,7 @@ all capabilities:
       policyTypes:
         - Ingress
         - Egress
-  48: |
+  49: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -3153,7 +3325,7 @@ all capabilities:
           - list
           - patch
           - delete
-  49: |
+  50: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3179,7 +3351,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  50: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3205,7 +3377,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  51: |
+  52: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -3233,7 +3405,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  52: |
+  53: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -3252,7 +3424,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  53: |
+  54: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -3276,7 +3448,7 @@ all capabilities:
       name: bob-proxy-certificate
       namespace: honey
     type: Opaque
-  54: |
+  55: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -3302,7 +3474,7 @@ all capabilities:
         namespace: honey
       version: v1beta1
       versionPriority: 15
-  55: |
+  56: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -3375,7 +3547,7 @@ all capabilities:
           - get
           - watch
           - list
-  56: |
+  57: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -3400,7 +3572,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  57: |
+  58: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -3425,7 +3597,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  58: |
+  59: |
     apiVersion: v1
     data:
       config.json: |
@@ -3458,7 +3630,7 @@ all capabilities:
         tier: bob-control-plane
       name: bob-keeper
       namespace: honey
-  59: |
+  60: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -3578,7 +3750,7 @@ all capabilities:
                     path: config.json
                 name: bob-keeper
               name: config
-  60: |
+  61: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -3637,7 +3809,7 @@ all capabilities:
       policyTypes:
         - Ingress
         - Egress
-  61: |
+  62: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -3662,7 +3834,7 @@ all capabilities:
       resources:
         requests:
           storage: 5Gi
-  62: |
+  63: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3688,7 +3860,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  63: |
+  64: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -3714,7 +3886,7 @@ all capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  64: |
+  65: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -4038,7 +4210,7 @@ all capabilities:
           storage: true
           subresources:
             status: {}
-  65: |
+  66: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -4067,7 +4239,7 @@ all capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  66: |
+  67: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -5567,6 +5739,105 @@ autoscaler mode with sbom sidecar:
             scope: '*'
         sideEffects: None
   38: |
+    apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata:
+      annotations: null
+      labels:
+        app: bob-operator
+        app.kubernetes.io/component: bob-operator
+        app.kubernetes.io/instance: RELEASE-NAME
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: bob-daemon
+        app.kubernetes.io/part-of: bob
+        app.kubernetes.io/version: v0.1.0-lts292-dff88fb8-garble
+        helm.sh/chart: bob-daemon-1.41.0-duckling292-rc1
+        sbob/ignore: "true"
+        tier: bob-control-plane
+      name: apparmorattachments.sbob.k8sstormcenter.io
+    spec:
+      group: sbob.k8sstormcenter.io
+      names:
+        kind: AppArmorAttachment
+        listKind: AppArmorAttachmentList
+        plural: apparmorattachments
+        singular: apparmorattachment
+      scope: Namespaced
+      versions:
+        - additionalPrinterColumns:
+            - jsonPath: .spec.mode
+              name: Mode
+              type: string
+            - jsonPath: .spec.localhostProfile
+              name: Profile
+              type: string
+            - jsonPath: .status.phase
+              name: Phase
+              type: string
+          name: v1alpha1
+          schema:
+            openAPIV3Schema:
+              properties:
+                spec:
+                  properties:
+                    container:
+                      minLength: 1
+                      type: string
+                    expectedSpecChecksum:
+                      type: string
+                    localhostProfile:
+                      minLength: 1
+                      type: string
+                    mode:
+                      enum:
+                        - Complain
+                        - Enforce
+                      type: string
+                    workloadRef:
+                      properties:
+                        kind:
+                          enum:
+                            - Deployment
+                            - StatefulSet
+                            - DaemonSet
+                          type: string
+                        name:
+                          minLength: 1
+                          type: string
+                      required:
+                        - kind
+                        - name
+                      type: object
+                  required:
+                    - workloadRef
+                    - container
+                    - mode
+                    - localhostProfile
+                  type: object
+                status:
+                  properties:
+                    appliedMode:
+                      type: string
+                    appliedProfile:
+                      type: string
+                    lastTransitionTime:
+                      type: string
+                    message:
+                      type: string
+                    observedGeneration:
+                      format: int64
+                      type: integer
+                    phase:
+                      type: string
+                  type: object
+              required:
+                - spec
+              type: object
+          served: true
+          storage: true
+          subresources:
+            status: {}
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -5695,7 +5966,70 @@ autoscaler mode with sbom sidecar:
           - list
           - update
           - patch
-  39: |
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - apparmorprofiles
+          - selinuxprofiles
+          - rawselinuxprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - securityprofilenodestatuses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments/status
+        verbs:
+          - update
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+          - statefulsets
+          - daemonsets
+        verbs:
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
+          - list
+  40: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -5720,7 +6054,7 @@ autoscaler mode with sbom sidecar:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  40: |
+  41: |
     apiVersion: v1
     data:
       config.json: |
@@ -5751,6 +6085,12 @@ autoscaler mode with sbom sidecar:
             "goMemLimitPercentage": 0.8,
             "seLinuxType": "spc_t",
             "bottlerocketAutoDetect": true
+          },
+          "spoController": {
+            "enabled": true,
+            "reconcileInterval": "15s",
+            "gcGracePeriod": "10m",
+            "spoVersion": ""
           }
         }
     kind: ConfigMap
@@ -5770,7 +6110,7 @@ autoscaler mode with sbom sidecar:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  41: |
+  42: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -5808,7 +6148,7 @@ autoscaler mode with sbom sidecar:
             checksum/capabilities-config: e620db3bfcc5d568aacc32c1ed8fc4a3fb9f1612fc668aebc6bbd42f4e4d6f6b
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 15eaa3a5bdf7b35f4822cacd0b2d02c069dd8e9615b0964caee3a281f1b2d469
+            checksum/operator-config: a6de0d904a559f0a01c0aa0537bdec46d988c57848b93a6aa3b18884510b3b34
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -5828,6 +6168,10 @@ autoscaler mode with sbom sidecar:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -5941,7 +6285,7 @@ autoscaler mode with sbom sidecar:
             - configMap:
                 name: bob-daemon-daemonset-template
               name: node-agent-template
-  42: |
+  43: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -5997,7 +6341,7 @@ autoscaler mode with sbom sidecar:
           - update
           - delete
           - patch
-  43: |
+  44: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -6023,7 +6367,7 @@ autoscaler mode with sbom sidecar:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  44: |
+  45: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -6051,7 +6395,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  45: |
+  46: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -6070,7 +6414,7 @@ autoscaler mode with sbom sidecar:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  46: |
+  47: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -6096,7 +6440,7 @@ autoscaler mode with sbom sidecar:
         namespace: honey
       version: v1beta1
       versionPriority: 15
-  47: |
+  48: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -6119,7 +6463,7 @@ autoscaler mode with sbom sidecar:
       name: bob-keeper-tls-ca
       namespace: honey
     type: kubernetes.io/tls
-  48: |
+  49: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -6142,7 +6486,7 @@ autoscaler mode with sbom sidecar:
       name: bob-keeper-tls
       namespace: honey
     type: kubernetes.io/tls
-  49: |
+  50: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -6215,7 +6559,7 @@ autoscaler mode with sbom sidecar:
           - get
           - watch
           - list
-  50: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -6240,7 +6584,7 @@ autoscaler mode with sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  51: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -6265,7 +6609,7 @@ autoscaler mode with sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  52: |
+  53: |
     apiVersion: v1
     data:
       config.json: |
@@ -6301,7 +6645,7 @@ autoscaler mode with sbom sidecar:
         tier: bob-control-plane
       name: bob-keeper
       namespace: honey
-  53: |
+  54: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -6424,7 +6768,7 @@ autoscaler mode with sbom sidecar:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  54: |
+  55: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -6449,7 +6793,7 @@ autoscaler mode with sbom sidecar:
       resources:
         requests:
           storage: 5Gi
-  55: |
+  56: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -6475,7 +6819,7 @@ autoscaler mode with sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  56: |
+  57: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -6799,7 +7143,7 @@ autoscaler mode with sbom sidecar:
           storage: true
           subresources:
             status: {}
-  57: |
+  58: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -6828,7 +7172,7 @@ autoscaler mode with sbom sidecar:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  58: |
+  59: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -8328,6 +8672,105 @@ autoscaler mode without sbom sidecar:
             scope: '*'
         sideEffects: None
   38: |
+    apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata:
+      annotations: null
+      labels:
+        app: bob-operator
+        app.kubernetes.io/component: bob-operator
+        app.kubernetes.io/instance: RELEASE-NAME
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: bob-daemon
+        app.kubernetes.io/part-of: bob
+        app.kubernetes.io/version: v0.1.0-lts292-dff88fb8-garble
+        helm.sh/chart: bob-daemon-1.41.0-duckling292-rc1
+        sbob/ignore: "true"
+        tier: bob-control-plane
+      name: apparmorattachments.sbob.k8sstormcenter.io
+    spec:
+      group: sbob.k8sstormcenter.io
+      names:
+        kind: AppArmorAttachment
+        listKind: AppArmorAttachmentList
+        plural: apparmorattachments
+        singular: apparmorattachment
+      scope: Namespaced
+      versions:
+        - additionalPrinterColumns:
+            - jsonPath: .spec.mode
+              name: Mode
+              type: string
+            - jsonPath: .spec.localhostProfile
+              name: Profile
+              type: string
+            - jsonPath: .status.phase
+              name: Phase
+              type: string
+          name: v1alpha1
+          schema:
+            openAPIV3Schema:
+              properties:
+                spec:
+                  properties:
+                    container:
+                      minLength: 1
+                      type: string
+                    expectedSpecChecksum:
+                      type: string
+                    localhostProfile:
+                      minLength: 1
+                      type: string
+                    mode:
+                      enum:
+                        - Complain
+                        - Enforce
+                      type: string
+                    workloadRef:
+                      properties:
+                        kind:
+                          enum:
+                            - Deployment
+                            - StatefulSet
+                            - DaemonSet
+                          type: string
+                        name:
+                          minLength: 1
+                          type: string
+                      required:
+                        - kind
+                        - name
+                      type: object
+                  required:
+                    - workloadRef
+                    - container
+                    - mode
+                    - localhostProfile
+                  type: object
+                status:
+                  properties:
+                    appliedMode:
+                      type: string
+                    appliedProfile:
+                      type: string
+                    lastTransitionTime:
+                      type: string
+                    message:
+                      type: string
+                    observedGeneration:
+                      format: int64
+                      type: integer
+                    phase:
+                      type: string
+                  type: object
+              required:
+                - spec
+              type: object
+          served: true
+          storage: true
+          subresources:
+            status: {}
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -8456,7 +8899,70 @@ autoscaler mode without sbom sidecar:
           - list
           - update
           - patch
-  39: |
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - apparmorprofiles
+          - selinuxprofiles
+          - rawselinuxprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - securityprofilenodestatuses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments/status
+        verbs:
+          - update
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+          - statefulsets
+          - daemonsets
+        verbs:
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
+          - list
+  40: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -8481,7 +8987,7 @@ autoscaler mode without sbom sidecar:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  40: |
+  41: |
     apiVersion: v1
     data:
       config.json: |
@@ -8512,6 +9018,12 @@ autoscaler mode without sbom sidecar:
             "goMemLimitPercentage": 0.8,
             "seLinuxType": "spc_t",
             "bottlerocketAutoDetect": true
+          },
+          "spoController": {
+            "enabled": true,
+            "reconcileInterval": "15s",
+            "gcGracePeriod": "10m",
+            "spoVersion": ""
           }
         }
     kind: ConfigMap
@@ -8531,7 +9043,7 @@ autoscaler mode without sbom sidecar:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  41: |
+  42: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -8569,7 +9081,7 @@ autoscaler mode without sbom sidecar:
             checksum/capabilities-config: cf0068aac580e6f33dd2c2a221027fbf586b2787c8b0644c28f9459e4cc9e35b
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 48f874565856faeac49fdc839859c548867ab5fd10a42d0ee7649525e48eb46b
+            checksum/operator-config: 3e11d2da9d29b20ec79d662f916af5134864b1060e9d147fe70fb82556b0934e
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -8589,6 +9101,10 @@ autoscaler mode without sbom sidecar:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -8702,7 +9218,7 @@ autoscaler mode without sbom sidecar:
             - configMap:
                 name: bob-daemon-daemonset-template
               name: node-agent-template
-  42: |
+  43: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -8758,7 +9274,7 @@ autoscaler mode without sbom sidecar:
           - update
           - delete
           - patch
-  43: |
+  44: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -8784,7 +9300,7 @@ autoscaler mode without sbom sidecar:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  44: |
+  45: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -8812,7 +9328,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  45: |
+  46: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -8831,7 +9347,7 @@ autoscaler mode without sbom sidecar:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  46: |
+  47: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -8857,7 +9373,7 @@ autoscaler mode without sbom sidecar:
         namespace: honey
       version: v1beta1
       versionPriority: 15
-  47: |
+  48: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -8880,7 +9396,7 @@ autoscaler mode without sbom sidecar:
       name: bob-keeper-tls-ca
       namespace: honey
     type: kubernetes.io/tls
-  48: |
+  49: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -8903,7 +9419,7 @@ autoscaler mode without sbom sidecar:
       name: bob-keeper-tls
       namespace: honey
     type: kubernetes.io/tls
-  49: |
+  50: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -8976,7 +9492,7 @@ autoscaler mode without sbom sidecar:
           - get
           - watch
           - list
-  50: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -9001,7 +9517,7 @@ autoscaler mode without sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  51: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -9026,7 +9542,7 @@ autoscaler mode without sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  52: |
+  53: |
     apiVersion: v1
     data:
       config.json: |
@@ -9062,7 +9578,7 @@ autoscaler mode without sbom sidecar:
         tier: bob-control-plane
       name: bob-keeper
       namespace: honey
-  53: |
+  54: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -9185,7 +9701,7 @@ autoscaler mode without sbom sidecar:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  54: |
+  55: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -9210,7 +9726,7 @@ autoscaler mode without sbom sidecar:
       resources:
         requests:
           storage: 5Gi
-  55: |
+  56: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -9236,7 +9752,7 @@ autoscaler mode without sbom sidecar:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  56: |
+  57: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -9560,7 +10076,7 @@ autoscaler mode without sbom sidecar:
           storage: true
           subresources:
             status: {}
-  57: |
+  58: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -9589,7 +10105,7 @@ autoscaler mode without sbom sidecar:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  58: |
+  59: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -9646,7 +10162,7 @@ cert strategy initContainer, admission disabled, mtls disabled:
             checksum/capabilities-config: f683502a987ac92325024e52611c4941f6edc0f212cceadd834abdb97931a4b0
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -9666,6 +10182,10 @@ cert strategy initContainer, admission disabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -9946,7 +10466,7 @@ cert strategy initContainer, admission disabled, mtls enabled:
             checksum/capabilities-config: f683502a987ac92325024e52611c4941f6edc0f212cceadd834abdb97931a4b0
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -9966,6 +10486,10 @@ cert strategy initContainer, admission disabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -10608,7 +11132,7 @@ cert strategy initContainer, admission enabled, mtls disabled:
             checksum/capabilities-config: 6f60ceffd35bffab38ce83b5777bd4a8a6340c5a8ef82f447e3c268be32362a9
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -10628,6 +11152,10 @@ cert strategy initContainer, admission enabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -11171,7 +11699,7 @@ cert strategy initContainer, admission enabled, mtls enabled:
             checksum/capabilities-config: 6f60ceffd35bffab38ce83b5777bd4a8a6340c5a8ef82f447e3c268be32362a9
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -11191,6 +11719,10 @@ cert strategy initContainer, admission enabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -11724,7 +12256,7 @@ cert strategy template, admission disabled, mtls disabled:
             checksum/capabilities-config: f683502a987ac92325024e52611c4941f6edc0f212cceadd834abdb97931a4b0
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -11744,6 +12276,10 @@ cert strategy template, admission disabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -12024,7 +12560,7 @@ cert strategy template, admission disabled, mtls enabled:
             checksum/capabilities-config: f683502a987ac92325024e52611c4941f6edc0f212cceadd834abdb97931a4b0
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -12044,6 +12580,10 @@ cert strategy template, admission disabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -12506,7 +13046,7 @@ cert strategy template, admission enabled, mtls disabled:
             checksum/capabilities-config: 6f60ceffd35bffab38ce83b5777bd4a8a6340c5a8ef82f447e3c268be32362a9
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -12526,6 +13066,10 @@ cert strategy template, admission enabled, mtls disabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -12945,7 +13489,7 @@ cert strategy template, admission enabled, mtls enabled:
             checksum/capabilities-config: 6f60ceffd35bffab38ce83b5777bd4a8a6340c5a8ef82f447e3c268be32362a9
             checksum/cloud-config: 8ed24e77460a9e43f57f3ce826199643f17374cdfd3966b58bd5e408fdf936d8
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -12965,6 +13509,10 @@ cert strategy template, admission enabled, mtls enabled:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -15720,6 +16268,105 @@ default capabilities:
       name: bob-daemon
       namespace: honey
   37: |
+    apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata:
+      annotations: null
+      labels:
+        app: bob-operator
+        app.kubernetes.io/component: bob-operator
+        app.kubernetes.io/instance: RELEASE-NAME
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: bob-daemon
+        app.kubernetes.io/part-of: bob
+        app.kubernetes.io/version: v0.1.0-lts292-dff88fb8-garble
+        helm.sh/chart: bob-daemon-1.41.0-duckling292-rc1
+        sbob/ignore: "true"
+        tier: bob-control-plane
+      name: apparmorattachments.sbob.k8sstormcenter.io
+    spec:
+      group: sbob.k8sstormcenter.io
+      names:
+        kind: AppArmorAttachment
+        listKind: AppArmorAttachmentList
+        plural: apparmorattachments
+        singular: apparmorattachment
+      scope: Namespaced
+      versions:
+        - additionalPrinterColumns:
+            - jsonPath: .spec.mode
+              name: Mode
+              type: string
+            - jsonPath: .spec.localhostProfile
+              name: Profile
+              type: string
+            - jsonPath: .status.phase
+              name: Phase
+              type: string
+          name: v1alpha1
+          schema:
+            openAPIV3Schema:
+              properties:
+                spec:
+                  properties:
+                    container:
+                      minLength: 1
+                      type: string
+                    expectedSpecChecksum:
+                      type: string
+                    localhostProfile:
+                      minLength: 1
+                      type: string
+                    mode:
+                      enum:
+                        - Complain
+                        - Enforce
+                      type: string
+                    workloadRef:
+                      properties:
+                        kind:
+                          enum:
+                            - Deployment
+                            - StatefulSet
+                            - DaemonSet
+                          type: string
+                        name:
+                          minLength: 1
+                          type: string
+                      required:
+                        - kind
+                        - name
+                      type: object
+                  required:
+                    - workloadRef
+                    - container
+                    - mode
+                    - localhostProfile
+                  type: object
+                status:
+                  properties:
+                    appliedMode:
+                      type: string
+                    appliedProfile:
+                      type: string
+                    lastTransitionTime:
+                      type: string
+                    message:
+                      type: string
+                    observedGeneration:
+                      format: int64
+                      type: integer
+                    phase:
+                      type: string
+                  type: object
+              required:
+                - spec
+              type: object
+          served: true
+          storage: true
+          subresources:
+            status: {}
+  38: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -15848,7 +16495,70 @@ default capabilities:
           - list
           - update
           - patch
-  38: |
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - apparmorprofiles
+          - selinuxprofiles
+          - rawselinuxprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - securityprofilenodestatuses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments/status
+        verbs:
+          - update
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+          - statefulsets
+          - daemonsets
+        verbs:
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
+          - list
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -15873,7 +16583,7 @@ default capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  39: |
+  40: |
     apiVersion: v1
     data:
       config.json: |
@@ -15904,6 +16614,12 @@ default capabilities:
             "goMemLimitPercentage": 0.8,
             "seLinuxType": "spc_t",
             "bottlerocketAutoDetect": true
+          },
+          "spoController": {
+            "enabled": true,
+            "reconcileInterval": "15s",
+            "gcGracePeriod": "10m",
+            "spoVersion": ""
           }
         }
     kind: ConfigMap
@@ -15923,7 +16639,7 @@ default capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  40: |
+  41: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -15961,7 +16677,7 @@ default capabilities:
             checksum/capabilities-config: cfba144e0227e17e06317756d989999aa0de8eba7108ea4d8a45b7cc3acd5879
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 6c24e348d73b9739a2c0044f1df499d84b13bb72189ddfff9f8132130fddff9a
+            checksum/operator-config: b92b0d99f35a106f05616c3d8d703247ccd9b7fda3997160e7bc7f668a159367
             checksum/proxy-config: f589a9acf8eeca9060cb156c7275dc5b239f4985424494e486bb2762d05a3aa9
           labels:
             app: bob-operator
@@ -15982,6 +16698,10 @@ default capabilities:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -16095,7 +16815,7 @@ default capabilities:
                     path: config.json
                 name: bob-operator
               name: config
-  41: |
+  42: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -16149,7 +16869,7 @@ default capabilities:
       policyTypes:
         - Ingress
         - Egress
-  42: |
+  43: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -16193,7 +16913,7 @@ default capabilities:
           - list
           - patch
           - delete
-  43: |
+  44: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -16219,7 +16939,7 @@ default capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  44: |
+  45: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -16247,7 +16967,7 @@ default capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  45: |
+  46: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -16266,7 +16986,7 @@ default capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  46: |
+  47: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -16290,7 +17010,7 @@ default capabilities:
       name: bob-proxy-certificate
       namespace: honey
     type: Opaque
-  47: |
+  48: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -16316,7 +17036,7 @@ default capabilities:
         namespace: honey
       version: v1beta1
       versionPriority: 15
-  48: |
+  49: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -16339,7 +17059,7 @@ default capabilities:
       name: bob-keeper-tls-ca
       namespace: honey
     type: kubernetes.io/tls
-  49: |
+  50: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -16362,7 +17082,7 @@ default capabilities:
       name: bob-keeper-tls
       namespace: honey
     type: kubernetes.io/tls
-  50: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -16435,7 +17155,7 @@ default capabilities:
           - get
           - watch
           - list
-  51: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -16460,7 +17180,7 @@ default capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  52: |
+  53: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -16485,7 +17205,7 @@ default capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  53: |
+  54: |
     apiVersion: v1
     data:
       config.json: |
@@ -16521,7 +17241,7 @@ default capabilities:
         tier: bob-control-plane
       name: bob-keeper
       namespace: honey
-  54: |
+  55: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -16644,7 +17364,7 @@ default capabilities:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  55: |
+  56: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -16695,7 +17415,7 @@ default capabilities:
       policyTypes:
         - Ingress
         - Egress
-  56: |
+  57: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -16720,7 +17440,7 @@ default capabilities:
       resources:
         requests:
           storage: 5Gi
-  57: |
+  58: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -16746,7 +17466,7 @@ default capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  58: |
+  59: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -17070,7 +17790,7 @@ default capabilities:
           storage: true
           subresources:
             status: {}
-  59: |
+  60: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -17099,7 +17819,7 @@ default capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  60: |
+  61: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -18824,6 +19544,105 @@ disable otel:
             scope: '*'
         sideEffects: None
   38: |
+    apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata:
+      annotations: null
+      labels:
+        app: bob-operator
+        app.kubernetes.io/component: bob-operator
+        app.kubernetes.io/instance: RELEASE-NAME
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: bob-daemon
+        app.kubernetes.io/part-of: bob
+        app.kubernetes.io/version: v0.1.0-lts292-dff88fb8-garble
+        helm.sh/chart: bob-daemon-1.41.0-duckling292-rc1
+        sbob/ignore: "true"
+        tier: bob-control-plane
+      name: apparmorattachments.sbob.k8sstormcenter.io
+    spec:
+      group: sbob.k8sstormcenter.io
+      names:
+        kind: AppArmorAttachment
+        listKind: AppArmorAttachmentList
+        plural: apparmorattachments
+        singular: apparmorattachment
+      scope: Namespaced
+      versions:
+        - additionalPrinterColumns:
+            - jsonPath: .spec.mode
+              name: Mode
+              type: string
+            - jsonPath: .spec.localhostProfile
+              name: Profile
+              type: string
+            - jsonPath: .status.phase
+              name: Phase
+              type: string
+          name: v1alpha1
+          schema:
+            openAPIV3Schema:
+              properties:
+                spec:
+                  properties:
+                    container:
+                      minLength: 1
+                      type: string
+                    expectedSpecChecksum:
+                      type: string
+                    localhostProfile:
+                      minLength: 1
+                      type: string
+                    mode:
+                      enum:
+                        - Complain
+                        - Enforce
+                      type: string
+                    workloadRef:
+                      properties:
+                        kind:
+                          enum:
+                            - Deployment
+                            - StatefulSet
+                            - DaemonSet
+                          type: string
+                        name:
+                          minLength: 1
+                          type: string
+                      required:
+                        - kind
+                        - name
+                      type: object
+                  required:
+                    - workloadRef
+                    - container
+                    - mode
+                    - localhostProfile
+                  type: object
+                status:
+                  properties:
+                    appliedMode:
+                      type: string
+                    appliedProfile:
+                      type: string
+                    lastTransitionTime:
+                      type: string
+                    message:
+                      type: string
+                    observedGeneration:
+                      format: int64
+                      type: integer
+                    phase:
+                      type: string
+                  type: object
+              required:
+                - spec
+              type: object
+          served: true
+          storage: true
+          subresources:
+            status: {}
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -18952,7 +19771,70 @@ disable otel:
           - list
           - update
           - patch
-  39: |
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - apparmorprofiles
+          - selinuxprofiles
+          - rawselinuxprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - securityprofilenodestatuses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments/status
+        verbs:
+          - update
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+          - statefulsets
+          - daemonsets
+        verbs:
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
+          - list
+  40: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -18977,7 +19859,7 @@ disable otel:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  40: |
+  41: |
     apiVersion: v1
     data:
       config.json: |
@@ -19008,6 +19890,12 @@ disable otel:
             "goMemLimitPercentage": 0.8,
             "seLinuxType": "spc_t",
             "bottlerocketAutoDetect": true
+          },
+          "spoController": {
+            "enabled": true,
+            "reconcileInterval": "15s",
+            "gcGracePeriod": "10m",
+            "spoVersion": ""
           }
         }
     kind: ConfigMap
@@ -19027,7 +19915,7 @@ disable otel:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  41: |
+  42: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -19065,7 +19953,7 @@ disable otel:
             checksum/capabilities-config: 6f60ceffd35bffab38ce83b5777bd4a8a6340c5a8ef82f447e3c268be32362a9
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -19085,6 +19973,10 @@ disable otel:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -19192,7 +20084,7 @@ disable otel:
                     path: config.json
                 name: bob-operator
               name: config
-  42: |
+  43: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -19236,7 +20128,7 @@ disable otel:
           - list
           - patch
           - delete
-  43: |
+  44: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -19262,7 +20154,7 @@ disable otel:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  44: |
+  45: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -19290,7 +20182,7 @@ disable otel:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  45: |
+  46: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -19309,7 +20201,7 @@ disable otel:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  46: |
+  47: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -19335,7 +20227,7 @@ disable otel:
         namespace: honey
       version: v1beta1
       versionPriority: 15
-  47: |
+  48: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -19358,7 +20250,7 @@ disable otel:
       name: bob-keeper-tls-ca
       namespace: honey
     type: kubernetes.io/tls
-  48: |
+  49: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -19381,7 +20273,7 @@ disable otel:
       name: bob-keeper-tls
       namespace: honey
     type: kubernetes.io/tls
-  49: |
+  50: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -19454,7 +20346,7 @@ disable otel:
           - get
           - watch
           - list
-  50: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -19479,7 +20371,7 @@ disable otel:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  51: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -19504,7 +20396,7 @@ disable otel:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  52: |
+  53: |
     apiVersion: v1
     data:
       config.json: |
@@ -19540,7 +20432,7 @@ disable otel:
         tier: bob-control-plane
       name: bob-keeper
       namespace: honey
-  53: |
+  54: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -19663,7 +20555,7 @@ disable otel:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  54: |
+  55: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -19688,7 +20580,7 @@ disable otel:
       resources:
         requests:
           storage: 5Gi
-  55: |
+  56: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -19714,7 +20606,7 @@ disable otel:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  56: |
+  57: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -20038,7 +20930,7 @@ disable otel:
           storage: true
           subresources:
             status: {}
-  57: |
+  58: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -20067,7 +20959,7 @@ disable otel:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  58: |
+  59: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -21794,6 +22686,105 @@ minimal capabilities:
             scope: '*'
         sideEffects: None
   38: |
+    apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata:
+      annotations: null
+      labels:
+        app: bob-operator
+        app.kubernetes.io/component: bob-operator
+        app.kubernetes.io/instance: RELEASE-NAME
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: bob-daemon
+        app.kubernetes.io/part-of: bob
+        app.kubernetes.io/version: v0.1.0-lts292-dff88fb8-garble
+        helm.sh/chart: bob-daemon-1.41.0-duckling292-rc1
+        sbob/ignore: "true"
+        tier: bob-control-plane
+      name: apparmorattachments.sbob.k8sstormcenter.io
+    spec:
+      group: sbob.k8sstormcenter.io
+      names:
+        kind: AppArmorAttachment
+        listKind: AppArmorAttachmentList
+        plural: apparmorattachments
+        singular: apparmorattachment
+      scope: Namespaced
+      versions:
+        - additionalPrinterColumns:
+            - jsonPath: .spec.mode
+              name: Mode
+              type: string
+            - jsonPath: .spec.localhostProfile
+              name: Profile
+              type: string
+            - jsonPath: .status.phase
+              name: Phase
+              type: string
+          name: v1alpha1
+          schema:
+            openAPIV3Schema:
+              properties:
+                spec:
+                  properties:
+                    container:
+                      minLength: 1
+                      type: string
+                    expectedSpecChecksum:
+                      type: string
+                    localhostProfile:
+                      minLength: 1
+                      type: string
+                    mode:
+                      enum:
+                        - Complain
+                        - Enforce
+                      type: string
+                    workloadRef:
+                      properties:
+                        kind:
+                          enum:
+                            - Deployment
+                            - StatefulSet
+                            - DaemonSet
+                          type: string
+                        name:
+                          minLength: 1
+                          type: string
+                      required:
+                        - kind
+                        - name
+                      type: object
+                  required:
+                    - workloadRef
+                    - container
+                    - mode
+                    - localhostProfile
+                  type: object
+                status:
+                  properties:
+                    appliedMode:
+                      type: string
+                    appliedProfile:
+                      type: string
+                    lastTransitionTime:
+                      type: string
+                    message:
+                      type: string
+                    observedGeneration:
+                      format: int64
+                      type: integer
+                    phase:
+                      type: string
+                  type: object
+              required:
+                - spec
+              type: object
+          served: true
+          storage: true
+          subresources:
+            status: {}
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -21922,7 +22913,70 @@ minimal capabilities:
           - list
           - update
           - patch
-  39: |
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - apparmorprofiles
+          - selinuxprofiles
+          - rawselinuxprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - securityprofilenodestatuses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments/status
+        verbs:
+          - update
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+          - statefulsets
+          - daemonsets
+        verbs:
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
+          - list
+  40: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -21947,7 +23001,7 @@ minimal capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  40: |
+  41: |
     apiVersion: v1
     data:
       config.json: |
@@ -21977,6 +23031,12 @@ minimal capabilities:
             "goMemLimitPercentage": 0.8,
             "seLinuxType": "spc_t",
             "bottlerocketAutoDetect": true
+          },
+          "spoController": {
+            "enabled": true,
+            "reconcileInterval": "15s",
+            "gcGracePeriod": "10m",
+            "spoVersion": ""
           }
         }
     kind: ConfigMap
@@ -21996,7 +23056,7 @@ minimal capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  41: |
+  42: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -22034,7 +23094,7 @@ minimal capabilities:
             checksum/capabilities-config: 6b44ce0a0a7f8ee6f02e2a5425d70bafcc0aeecb9975b99df6fcf02ec265b39e
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 955e75fadf1f87bfed0eb56aa12385ac6cd3f25654bc9eaf2dd5fdde68a2cc7d
+            checksum/operator-config: 92178704b73dacd2867bde1f6cad46eceb1509e395db9df8f3fe645a17bcdefe
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -22054,6 +23114,10 @@ minimal capabilities:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -22161,7 +23225,7 @@ minimal capabilities:
                     path: config.json
                 name: bob-operator
               name: config
-  42: |
+  43: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -22205,7 +23269,7 @@ minimal capabilities:
           - list
           - patch
           - delete
-  43: |
+  44: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -22231,7 +23295,7 @@ minimal capabilities:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  44: |
+  45: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -22259,7 +23323,7 @@ minimal capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  45: |
+  46: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -22278,7 +23342,7 @@ minimal capabilities:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  46: |
+  47: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -22304,7 +23368,7 @@ minimal capabilities:
         namespace: honey
       version: v1beta1
       versionPriority: 15
-  47: |
+  48: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -22327,7 +23391,7 @@ minimal capabilities:
       name: bob-keeper-tls-ca
       namespace: honey
     type: kubernetes.io/tls
-  48: |
+  49: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -22350,7 +23414,7 @@ minimal capabilities:
       name: bob-keeper-tls
       namespace: honey
     type: kubernetes.io/tls
-  49: |
+  50: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -22423,7 +23487,7 @@ minimal capabilities:
           - get
           - watch
           - list
-  50: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -22448,7 +23512,7 @@ minimal capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  51: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -22473,7 +23537,7 @@ minimal capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  52: |
+  53: |
     apiVersion: v1
     data:
       config.json: |
@@ -22509,7 +23573,7 @@ minimal capabilities:
         tier: bob-control-plane
       name: bob-keeper
       namespace: honey
-  53: |
+  54: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -22632,7 +23696,7 @@ minimal capabilities:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  54: |
+  55: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -22657,7 +23721,7 @@ minimal capabilities:
       resources:
         requests:
           storage: 5Gi
-  55: |
+  56: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -22683,7 +23747,7 @@ minimal capabilities:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  56: |
+  57: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -23007,7 +24071,7 @@ minimal capabilities:
           storage: true
           subresources:
             status: {}
-  57: |
+  58: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -23036,7 +24100,7 @@ minimal capabilities:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  58: |
+  59: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -25984,6 +27048,105 @@ multiple node agents:
             scope: '*'
         sideEffects: None
   44: |
+    apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata:
+      annotations: null
+      labels:
+        app: bob-operator
+        app.kubernetes.io/component: bob-operator
+        app.kubernetes.io/instance: RELEASE-NAME
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: bob-daemon
+        app.kubernetes.io/part-of: bob
+        app.kubernetes.io/version: v0.1.0-lts292-dff88fb8-garble
+        helm.sh/chart: bob-daemon-1.41.0-duckling292-rc1
+        sbob/ignore: "true"
+        tier: bob-control-plane
+      name: apparmorattachments.sbob.k8sstormcenter.io
+    spec:
+      group: sbob.k8sstormcenter.io
+      names:
+        kind: AppArmorAttachment
+        listKind: AppArmorAttachmentList
+        plural: apparmorattachments
+        singular: apparmorattachment
+      scope: Namespaced
+      versions:
+        - additionalPrinterColumns:
+            - jsonPath: .spec.mode
+              name: Mode
+              type: string
+            - jsonPath: .spec.localhostProfile
+              name: Profile
+              type: string
+            - jsonPath: .status.phase
+              name: Phase
+              type: string
+          name: v1alpha1
+          schema:
+            openAPIV3Schema:
+              properties:
+                spec:
+                  properties:
+                    container:
+                      minLength: 1
+                      type: string
+                    expectedSpecChecksum:
+                      type: string
+                    localhostProfile:
+                      minLength: 1
+                      type: string
+                    mode:
+                      enum:
+                        - Complain
+                        - Enforce
+                      type: string
+                    workloadRef:
+                      properties:
+                        kind:
+                          enum:
+                            - Deployment
+                            - StatefulSet
+                            - DaemonSet
+                          type: string
+                        name:
+                          minLength: 1
+                          type: string
+                      required:
+                        - kind
+                        - name
+                      type: object
+                  required:
+                    - workloadRef
+                    - container
+                    - mode
+                    - localhostProfile
+                  type: object
+                status:
+                  properties:
+                    appliedMode:
+                      type: string
+                    appliedProfile:
+                      type: string
+                    lastTransitionTime:
+                      type: string
+                    message:
+                      type: string
+                    observedGeneration:
+                      format: int64
+                      type: integer
+                    phase:
+                      type: string
+                  type: object
+              required:
+                - spec
+              type: object
+          served: true
+          storage: true
+          subresources:
+            status: {}
+  45: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -26112,7 +27275,70 @@ multiple node agents:
           - list
           - update
           - patch
-  45: |
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - apparmorprofiles
+          - selinuxprofiles
+          - rawselinuxprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - securityprofilenodestatuses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments/status
+        verbs:
+          - update
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+          - statefulsets
+          - daemonsets
+        verbs:
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
+          - list
+  46: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -26137,7 +27363,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  46: |
+  47: |
     apiVersion: v1
     data:
       config.json: |
@@ -26168,6 +27394,12 @@ multiple node agents:
             "goMemLimitPercentage": 0.8,
             "seLinuxType": "spc_t",
             "bottlerocketAutoDetect": true
+          },
+          "spoController": {
+            "enabled": true,
+            "reconcileInterval": "15s",
+            "gcGracePeriod": "10m",
+            "spoVersion": ""
           }
         }
     kind: ConfigMap
@@ -26187,7 +27419,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  47: |
+  48: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -26225,7 +27457,7 @@ multiple node agents:
             checksum/capabilities-config: 76bdd37e6c2e0f89afb656329a55974d53462e6716d31c01a78f1123b857b218
             checksum/cloud-config: ed0c8bc317518ad31a207f4a07c087c93660bdf570e17ecabaa65579fe65463b
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 88a6177e2cf2e6321b7c38c6ded9b76d845746b4b022de803dc62513091135be
+            checksum/operator-config: ecc4bab0577cf8ed329a5d002ac84a8a5dd9c47d4cc8a16d8b086a7454226743
             checksum/proxy-config: f589a9acf8eeca9060cb156c7275dc5b239f4985424494e486bb2762d05a3aa9
           labels:
             app: bob-operator
@@ -26246,6 +27478,10 @@ multiple node agents:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -26372,7 +27608,7 @@ multiple node agents:
                     path: config.json
                 name: bob-operator
               name: config
-  48: |
+  49: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -26440,7 +27676,7 @@ multiple node agents:
       policyTypes:
         - Ingress
         - Egress
-  49: |
+  50: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -26484,7 +27720,7 @@ multiple node agents:
           - list
           - patch
           - delete
-  50: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -26510,7 +27746,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  51: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -26536,7 +27772,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  52: |
+  53: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -26564,7 +27800,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  53: |
+  54: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -26583,7 +27819,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  54: |
+  55: |
     apiVersion: v1
     data:
       proxy.crt: foo
@@ -26607,7 +27843,7 @@ multiple node agents:
       name: bob-proxy-certificate
       namespace: honey
     type: Opaque
-  55: |
+  56: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -26633,7 +27869,7 @@ multiple node agents:
         namespace: honey
       version: v1beta1
       versionPriority: 15
-  56: |
+  57: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -26706,7 +27942,7 @@ multiple node agents:
           - get
           - watch
           - list
-  57: |
+  58: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -26731,7 +27967,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  58: |
+  59: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -26756,7 +27992,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  59: |
+  60: |
     apiVersion: v1
     data:
       config.json: |
@@ -26789,7 +28025,7 @@ multiple node agents:
         tier: bob-control-plane
       name: bob-keeper
       namespace: honey
-  60: |
+  61: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -26909,7 +28145,7 @@ multiple node agents:
                     path: config.json
                 name: bob-keeper
               name: config
-  61: |
+  62: |
     apiVersion: networking.k8s.io/v1
     kind: NetworkPolicy
     metadata:
@@ -26968,7 +28204,7 @@ multiple node agents:
       policyTypes:
         - Ingress
         - Egress
-  62: |
+  63: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -26993,7 +28229,7 @@ multiple node agents:
       resources:
         requests:
           storage: 5Gi
-  63: |
+  64: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -27019,7 +28255,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  64: |
+  65: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -27045,7 +28281,7 @@ multiple node agents:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  65: |
+  66: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -27369,7 +28605,7 @@ multiple node agents:
           storage: true
           subresources:
             status: {}
-  66: |
+  67: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -27398,7 +28634,7 @@ multiple node agents:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  67: |
+  68: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
@@ -29123,6 +30359,105 @@ priority class scheduling:
             scope: '*'
         sideEffects: None
   38: |
+    apiVersion: apiextensions.k8s.io/v1
+    kind: CustomResourceDefinition
+    metadata:
+      annotations: null
+      labels:
+        app: bob-operator
+        app.kubernetes.io/component: bob-operator
+        app.kubernetes.io/instance: RELEASE-NAME
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: bob-daemon
+        app.kubernetes.io/part-of: bob
+        app.kubernetes.io/version: v0.1.0-lts292-dff88fb8-garble
+        helm.sh/chart: bob-daemon-1.41.0-duckling292-rc1
+        sbob/ignore: "true"
+        tier: bob-control-plane
+      name: apparmorattachments.sbob.k8sstormcenter.io
+    spec:
+      group: sbob.k8sstormcenter.io
+      names:
+        kind: AppArmorAttachment
+        listKind: AppArmorAttachmentList
+        plural: apparmorattachments
+        singular: apparmorattachment
+      scope: Namespaced
+      versions:
+        - additionalPrinterColumns:
+            - jsonPath: .spec.mode
+              name: Mode
+              type: string
+            - jsonPath: .spec.localhostProfile
+              name: Profile
+              type: string
+            - jsonPath: .status.phase
+              name: Phase
+              type: string
+          name: v1alpha1
+          schema:
+            openAPIV3Schema:
+              properties:
+                spec:
+                  properties:
+                    container:
+                      minLength: 1
+                      type: string
+                    expectedSpecChecksum:
+                      type: string
+                    localhostProfile:
+                      minLength: 1
+                      type: string
+                    mode:
+                      enum:
+                        - Complain
+                        - Enforce
+                      type: string
+                    workloadRef:
+                      properties:
+                        kind:
+                          enum:
+                            - Deployment
+                            - StatefulSet
+                            - DaemonSet
+                          type: string
+                        name:
+                          minLength: 1
+                          type: string
+                      required:
+                        - kind
+                        - name
+                      type: object
+                  required:
+                    - workloadRef
+                    - container
+                    - mode
+                    - localhostProfile
+                  type: object
+                status:
+                  properties:
+                    appliedMode:
+                      type: string
+                    appliedProfile:
+                      type: string
+                    lastTransitionTime:
+                      type: string
+                    message:
+                      type: string
+                    observedGeneration:
+                      format: int64
+                      type: integer
+                    phase:
+                      type: string
+                  type: object
+              required:
+                - spec
+              type: object
+          served: true
+          storage: true
+          subresources:
+            status: {}
+  39: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -29251,7 +30586,70 @@ priority class scheduling:
           - list
           - update
           - patch
-  39: |
+      - apiGroups:
+          - authentication.k8s.io
+        resources:
+          - tokenreviews
+        verbs:
+          - create
+      - apiGroups:
+          - authorization.k8s.io
+        resources:
+          - subjectaccessreviews
+          - selfsubjectaccessreviews
+        verbs:
+          - create
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - apparmorprofiles
+          - selinuxprofiles
+          - rawselinuxprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - delete
+      - apiGroups:
+          - security-profiles-operator.x-k8s.io
+        resources:
+          - securityprofilenodestatuses
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments
+        verbs:
+          - get
+          - list
+          - watch
+      - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - apparmorattachments/status
+        verbs:
+          - update
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - deployments
+          - statefulsets
+          - daemonsets
+        verbs:
+          - patch
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
+          - list
+  40: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -29276,7 +30674,7 @@ priority class scheduling:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  40: |
+  41: |
     apiVersion: v1
     data:
       config.json: |
@@ -29307,6 +30705,12 @@ priority class scheduling:
             "goMemLimitPercentage": 0.8,
             "seLinuxType": "spc_t",
             "bottlerocketAutoDetect": true
+          },
+          "spoController": {
+            "enabled": true,
+            "reconcileInterval": "15s",
+            "gcGracePeriod": "10m",
+            "spoVersion": ""
           }
         }
     kind: ConfigMap
@@ -29326,7 +30730,7 @@ priority class scheduling:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  41: |
+  42: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -29364,7 +30768,7 @@ priority class scheduling:
             checksum/capabilities-config: cf0068aac580e6f33dd2c2a221027fbf586b2787c8b0644c28f9459e4cc9e35b
             checksum/cloud-config: 1ef92e72962473fd42801fa1cd489492ecda66f5193171035845205737fe2103
             checksum/cloud-secret: 511df50da710a218668d6a977979a86a938bf49b271ce0a5167550b29b70d465
-            checksum/operator-config: 1870407e3227e574477939105ecba16be52415d00adb8340accff46de233e1bd
+            checksum/operator-config: d09419963294649e2346fd68c8eba2fd875b41b24297fa3f1d97ffbe21b845ca
           labels:
             app: bob-operator
             app.kubernetes.io/component: bob-operator
@@ -29384,6 +30788,10 @@ priority class scheduling:
                   valueFrom:
                     fieldRef:
                       fieldPath: spec.nodeName
+                - name: POD_NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
                 - name: HELM_RELEASE
                   value: bob-daemon
                 - name: GOMEMLIMIT
@@ -29492,7 +30900,7 @@ priority class scheduling:
                     path: config.json
                 name: bob-operator
               name: config
-  42: |
+  43: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: Role
     metadata:
@@ -29536,7 +30944,7 @@ priority class scheduling:
           - list
           - patch
           - delete
-  43: |
+  44: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -29562,7 +30970,7 @@ priority class scheduling:
       - kind: ServiceAccount
         name: bob-operator
         namespace: honey
-  44: |
+  45: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -29590,7 +30998,7 @@ priority class scheduling:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  45: |
+  46: |
     apiVersion: v1
     automountServiceAccountToken: false
     kind: ServiceAccount
@@ -29609,7 +31017,7 @@ priority class scheduling:
         tier: bob-control-plane
       name: bob-operator
       namespace: honey
-  46: |
+  47: |
     apiVersion: apiregistration.k8s.io/v1
     kind: APIService
     metadata:
@@ -29635,7 +31043,7 @@ priority class scheduling:
         namespace: honey
       version: v1beta1
       versionPriority: 15
-  47: |
+  48: |
     apiVersion: v1
     data:
       tls.crt: bW9jay1jYS1jZXJ0
@@ -29658,7 +31066,7 @@ priority class scheduling:
       name: bob-keeper-tls-ca
       namespace: honey
     type: kubernetes.io/tls
-  48: |
+  49: |
     apiVersion: v1
     data:
       ca.crt: bW9jay1jYS1jZXJ0
@@ -29681,7 +31089,7 @@ priority class scheduling:
       name: bob-keeper-tls
       namespace: honey
     type: kubernetes.io/tls
-  49: |
+  50: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRole
     metadata:
@@ -29754,7 +31162,7 @@ priority class scheduling:
           - get
           - watch
           - list
-  50: |
+  51: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -29779,7 +31187,7 @@ priority class scheduling:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  51: |
+  52: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: ClusterRoleBinding
     metadata:
@@ -29804,7 +31212,7 @@ priority class scheduling:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  52: |
+  53: |
     apiVersion: v1
     data:
       config.json: |
@@ -29840,7 +31248,7 @@ priority class scheduling:
         tier: bob-control-plane
       name: bob-keeper
       namespace: honey
-  53: |
+  54: |
     apiVersion: apps/v1
     kind: Deployment
     metadata:
@@ -29964,7 +31372,7 @@ priority class scheduling:
             - name: ca-certificates
               secret:
                 secretName: bob-keeper-tls
-  54: |
+  55: |
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -29989,7 +31397,7 @@ priority class scheduling:
       resources:
         requests:
           storage: 5Gi
-  55: |
+  56: |
     apiVersion: rbac.authorization.k8s.io/v1
     kind: RoleBinding
     metadata:
@@ -30015,7 +31423,7 @@ priority class scheduling:
       - kind: ServiceAccount
         name: bob-keeper
         namespace: honey
-  56: |
+  57: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
     metadata:
@@ -30339,7 +31747,7 @@ priority class scheduling:
           storage: true
           subresources:
             status: {}
-  57: |
+  58: |
     apiVersion: v1
     kind: Service
     metadata:
@@ -30368,7 +31776,7 @@ priority class scheduling:
         app.kubernetes.io/instance: RELEASE-NAME
         app.kubernetes.io/name: bob-daemon
       type: ClusterIP
-  58: |
+  59: |
     apiVersion: v1
     kind: ServiceAccount
     metadata:
