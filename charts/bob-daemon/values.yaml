@@ -204,8 +204,8 @@ operator:
 
   image:
     repository: docker.io/entlein/duckling
-    tag: operator-aa09a81d
-    digest: sha256:f12a80c0030bc5fb22acd99de4bdd3ef0a1ade02e294660600558b769a71bc56
+    tag: operator-66d82249
+    digest: sha256:29055a76d39e86df8c113f9e4b9ebf3523abca429dfadc1adb9ffa9cce58eacc
     pullPolicy: IfNotPresent
 
   nodeSelector:
