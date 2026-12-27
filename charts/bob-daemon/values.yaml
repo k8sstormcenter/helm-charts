@@ -476,6 +476,7 @@ nodeAgent:
 
   privileged: false
   seLinuxType: spc_t
+  kubeletRoot: /var/lib/kubelet
 
   volumeMounts:
     - mountPath: /host

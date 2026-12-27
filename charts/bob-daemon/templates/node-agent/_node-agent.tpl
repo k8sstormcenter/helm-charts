@@ -93,7 +93,7 @@ Parameters:
     fieldRef:
       fieldPath: metadata.namespace
 - name: KUBELET_ROOT
-  value: "/var/lib/kubelet"
+  value: {{ .Values.nodeAgent.kubeletRoot | default "/var/lib/kubelet" | quote }}
 {{- if and .testingMode .Values.capabilities.testing.nodeAgentMultiplication.enabled }}
 - name: MULTIPLY
   value: "true"
@@ -132,7 +132,20 @@ Parameters:
   readOnly: true
 {{- end }}
 {{- if .Values.nodeAgent.volumeMounts }}
+{{- $kubeletRoot := .Values.nodeAgent.kubeletRoot | default "/var/lib/kubelet" }}
+{{- if eq $kubeletRoot "/var/lib/kubelet" }}
 {{ toYaml .Values.nodeAgent.volumeMounts | trim }}
+{{- else }}
+{{- $mounts := list }}
+{{- range .Values.nodeAgent.volumeMounts }}
+{{- if eq .name "kubeletdir" }}
+{{- $mounts = append $mounts (merge (dict "mountPath" $kubeletRoot) .) }}
+{{- else }}
+{{- $mounts = append $mounts . }}
+{{- end }}
+{{- end }}
+{{ toYaml $mounts | trim }}
+{{- end }}
 {{- end }}
 {{- if .components.sbomScanner.enabled }}
 - name: sbom-comm
@@ -349,7 +362,20 @@ Parameters:
 */}}
 {{- define "node-agent.volumes" -}}
 {{- if .Values.nodeAgent.volumes }}
+{{- $kubeletRoot := .Values.nodeAgent.kubeletRoot | default "/var/lib/kubelet" }}
+{{- if eq $kubeletRoot "/var/lib/kubelet" }}
 {{ toYaml .Values.nodeAgent.volumes | trim }}
+{{- else }}
+{{- $vols := list }}
+{{- range .Values.nodeAgent.volumes }}
+{{- if eq .name "kubeletdir" }}
+{{- $vols = append $vols (dict "name" "kubeletdir" "hostPath" (dict "path" $kubeletRoot)) }}
+{{- else }}
+{{- $vols = append $vols . }}
+{{- end }}
+{{- end }}
+{{ toYaml $vols | trim }}
+{{- end }}
 {{- end }}
 {{- if .Values.nodeAgent.directAlerts.enabled }}
 - name: direct-jwt
