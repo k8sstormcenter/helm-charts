@@ -255,6 +255,12 @@ operator:
   # Additional volumeMounts to be mounted on the websocket
   volumeMounts: []
 
+  spoController:
+    enabled: true
+    reconcileInterval: 15s
+    gcGracePeriod: 10m
+    spoVersion: ""
+
 # +++++++++++++++++++++++++++++++ Unittest ++++++++++++++++++++++++++++++++++++++++++++++++
 unittest: false
 # +++++++++++++++++++++++++++++++ Kubevuln ++++++++++++++++++++++++++++++++++++++++++++++++
