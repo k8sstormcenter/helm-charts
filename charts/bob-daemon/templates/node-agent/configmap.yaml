@@ -60,7 +60,8 @@ data:
         },
         "excludeJsonPaths": {{- .Values.configurations.excludeJsonPaths | toJson }},
         "eventDedup": {
-            "enabled": {{ .Values.nodeAgent.config.eventDedup.enabled }}
+            "enabled": {{ .Values.nodeAgent.config.eventDedup.enabled }},
+            "slotsExponent": {{ .Values.nodeAgent.config.eventDedup.slotsExponent | default 18 }}
         },
         "fim": {
             "dedupConfig": {

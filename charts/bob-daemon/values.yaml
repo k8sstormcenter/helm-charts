@@ -417,7 +417,8 @@ nodeAgent:
       enabled: false
       rules: [R0010, R1002, R1004, R1005, R1006, R1015, R1032]
     eventDedup:
-      enabled: false
+      enabled: true
+      slotsExponent: 18
     fim:
       dedupConfig:
         dedupEnabled: false
