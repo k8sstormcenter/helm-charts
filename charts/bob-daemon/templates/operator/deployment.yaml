@@ -129,7 +129,7 @@ spec:
       {{- end }}
       containers:
         - name: {{ .Values.operator.name }}
-          image: "{{ .Values.operator.image.repository }}:{{ .Values.operator.image.tag }}{{ if .Values.operator.image.digest }}@{{ .Values.operator.image.digest }}{{ end }}"
+          image: "{{ .Values.operator.image.repository }}:{{ .Values.operator.image.tag }}{{ if .Values.operator.image.digest }}@{{ trimPrefix "@" .Values.operator.image.digest }}{{ end }}"
           imagePullPolicy: {{ .Values.operator.image.pullPolicy }}
           securityContext:
             allowPrivilegeEscalation: false
