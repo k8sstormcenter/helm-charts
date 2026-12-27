@@ -5,11 +5,18 @@ kind: Job
 metadata:
   name: bob-daemon-direct-keygen
   namespace: {{ .Values.namespace }}
+  {{- if or .Values.additionalAnnotations .Values.nodeAgent.directAlerts.keygen.annotations .Values.nodeAgent.directAlerts.keygen.helmHooks }}
   annotations:
     {{- include "bob-daemon.annotations" (dict "Values" .Values) | nindent 4 }}
+    {{- range $k, $v := .Values.nodeAgent.directAlerts.keygen.annotations }}
+    {{ $k }}: {{ $v | toString | quote }}
+    {{- end }}
+    {{- if .Values.nodeAgent.directAlerts.keygen.helmHooks }}
     "helm.sh/hook": pre-install,pre-upgrade
     "helm.sh/hook-weight": "0"
     "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+    {{- end }}
+  {{- end }}
   labels:
     {{- include "bob-daemon.labels" (dict "Chart" .Chart "Release" .Release "Values" .Values "app" "bob-daemon-direct-keygen" "tier" .Values.global.namespaceTier) | nindent 4 }}
 spec:

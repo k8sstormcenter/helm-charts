@@ -122,10 +122,8 @@ all capabilities:
   6: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
-    globalDefault: false
     kind: PriorityClass
     metadata:
-      annotations: null
       labels:
         app: bob-critical
         app.kubernetes.io/component: bob-critical
@@ -138,7 +136,7 @@ all capabilities:
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
-    value: 1.000001e+08
+    value: 100000100
   7: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
@@ -4187,10 +4185,8 @@ autoscaler mode with sbom sidecar:
   5: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
-    globalDefault: false
     kind: PriorityClass
     metadata:
-      annotations: null
       labels:
         app: bob-critical
         app.kubernetes.io/component: bob-critical
@@ -4203,7 +4199,7 @@ autoscaler mode with sbom sidecar:
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
-    value: 1.000001e+08
+    value: 100000100
   6: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
@@ -6948,10 +6944,8 @@ autoscaler mode without sbom sidecar:
   5: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
-    globalDefault: false
     kind: PriorityClass
     metadata:
-      annotations: null
       labels:
         app: bob-critical
         app.kubernetes.io/component: bob-critical
@@ -6964,7 +6958,7 @@ autoscaler mode without sbom sidecar:
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
-    value: 1.000001e+08
+    value: 100000100
   6: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
@@ -13369,10 +13363,8 @@ default capabilities:
   5: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
-    globalDefault: false
     kind: PriorityClass
     metadata:
-      annotations: null
       labels:
         app: bob-critical
         app.kubernetes.io/component: bob-critical
@@ -13385,7 +13377,7 @@ default capabilities:
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
-    value: 1.000001e+08
+    value: 100000100
   6: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
@@ -17219,10 +17211,8 @@ disable otel:
   5: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
-    globalDefault: false
     kind: PriorityClass
     metadata:
-      annotations: null
       labels:
         app: bob-critical
         app.kubernetes.io/component: bob-critical
@@ -17235,7 +17225,7 @@ disable otel:
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
-    value: 1.000001e+08
+    value: 100000100
   6: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
@@ -20187,10 +20177,8 @@ minimal capabilities:
   5: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
-    globalDefault: false
     kind: PriorityClass
     metadata:
-      annotations: null
       labels:
         app: bob-critical
         app.kubernetes.io/component: bob-critical
@@ -20203,7 +20191,7 @@ minimal capabilities:
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
-    value: 1.000001e+08
+    value: 100000100
   6: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
@@ -23178,10 +23166,8 @@ multiple node agents:
   6: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
-    globalDefault: false
     kind: PriorityClass
     metadata:
-      annotations: null
       labels:
         app: bob-critical
         app.kubernetes.io/component: bob-critical
@@ -23194,7 +23180,7 @@ multiple node agents:
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
-    value: 1.000001e+08
+    value: 100000100
   7: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
@@ -27518,10 +27504,8 @@ priority class scheduling:
   5: |
     apiVersion: scheduling.k8s.io/v1
     description: This priority class is for bob-daemon daemonset pods
-    globalDefault: false
     kind: PriorityClass
     metadata:
-      annotations: null
       labels:
         app: bob-critical
         app.kubernetes.io/component: bob-critical
@@ -27534,7 +27518,7 @@ priority class scheduling:
         sbob/ignore: "true"
         tier: bob-control-plane
       name: bob-critical
-    value: 1.000001e+08
+    value: 100000100
   6: |
     apiVersion: apiextensions.k8s.io/v1
     kind: CustomResourceDefinition
