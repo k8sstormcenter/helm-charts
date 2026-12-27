@@ -23,6 +23,24 @@ tests:
       - equal:
           path: metadata.name
           value: apparmorattachments.sbob.k8sstormcenter.io
+      - equal:
+          path: spec.versions[0].schema.openAPIV3Schema.properties.spec.properties.expectedImageDigest.type
+          value: string
+      - equal:
+          path: spec.versions[0].schema.openAPIV3Schema.properties.status.properties.verifiedImageDigest.type
+          value: string
+      - equal:
+          path: spec.versions[0].schema.openAPIV3Schema.properties.status.properties.verifiedSpecChecksum.type
+          value: string
+      - equal:
+          path: spec.versions[0].schema.openAPIV3Schema.properties.status.properties.appliedMode.type
+          value: string
+      - equal:
+          path: spec.versions[0].schema.openAPIV3Schema.properties.status.properties.appliedProfile.type
+          value: string
+      - equal:
+          path: spec.versions[0].schema.openAPIV3Schema.properties.status.properties.message.type
+          value: string
 
   - it: omits AppArmorAttachment CRD and SPO RBAC when spoController is disabled
     template: templates/operator/apparmor-attachment-crd.yaml

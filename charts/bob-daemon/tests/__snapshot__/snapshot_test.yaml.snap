@@ -2697,6 +2697,8 @@ all capabilities:
                     container:
                       minLength: 1
                       type: string
+                    expectedImageDigest:
+                      type: string
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
@@ -2742,6 +2744,10 @@ all capabilities:
                       format: int64
                       type: integer
                     phase:
+                      type: string
+                    verifiedImageDigest:
+                      type: string
+                    verifiedSpecChecksum:
                       type: string
                   type: object
               required:
@@ -5783,6 +5789,8 @@ autoscaler mode with sbom sidecar:
                     container:
                       minLength: 1
                       type: string
+                    expectedImageDigest:
+                      type: string
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
@@ -5828,6 +5836,10 @@ autoscaler mode with sbom sidecar:
                       format: int64
                       type: integer
                     phase:
+                      type: string
+                    verifiedImageDigest:
+                      type: string
+                    verifiedSpecChecksum:
                       type: string
                   type: object
               required:
@@ -8716,6 +8728,8 @@ autoscaler mode without sbom sidecar:
                     container:
                       minLength: 1
                       type: string
+                    expectedImageDigest:
+                      type: string
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
@@ -8761,6 +8775,10 @@ autoscaler mode without sbom sidecar:
                       format: int64
                       type: integer
                     phase:
+                      type: string
+                    verifiedImageDigest:
+                      type: string
+                    verifiedSpecChecksum:
                       type: string
                   type: object
               required:
@@ -16312,6 +16330,8 @@ default capabilities:
                     container:
                       minLength: 1
                       type: string
+                    expectedImageDigest:
+                      type: string
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
@@ -16357,6 +16377,10 @@ default capabilities:
                       format: int64
                       type: integer
                     phase:
+                      type: string
+                    verifiedImageDigest:
+                      type: string
+                    verifiedSpecChecksum:
                       type: string
                   type: object
               required:
@@ -19588,6 +19612,8 @@ disable otel:
                     container:
                       minLength: 1
                       type: string
+                    expectedImageDigest:
+                      type: string
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
@@ -19633,6 +19659,10 @@ disable otel:
                       format: int64
                       type: integer
                     phase:
+                      type: string
+                    verifiedImageDigest:
+                      type: string
+                    verifiedSpecChecksum:
                       type: string
                   type: object
               required:
@@ -22730,6 +22760,8 @@ minimal capabilities:
                     container:
                       minLength: 1
                       type: string
+                    expectedImageDigest:
+                      type: string
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
@@ -22775,6 +22807,10 @@ minimal capabilities:
                       format: int64
                       type: integer
                     phase:
+                      type: string
+                    verifiedImageDigest:
+                      type: string
+                    verifiedSpecChecksum:
                       type: string
                   type: object
               required:
@@ -27092,6 +27128,8 @@ multiple node agents:
                     container:
                       minLength: 1
                       type: string
+                    expectedImageDigest:
+                      type: string
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
@@ -27137,6 +27175,10 @@ multiple node agents:
                       format: int64
                       type: integer
                     phase:
+                      type: string
+                    verifiedImageDigest:
+                      type: string
+                    verifiedSpecChecksum:
                       type: string
                   type: object
               required:
@@ -30403,6 +30445,8 @@ priority class scheduling:
                     container:
                       minLength: 1
                       type: string
+                    expectedImageDigest:
+                      type: string
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
@@ -30448,6 +30492,10 @@ priority class scheduling:
                       format: int64
                       type: integer
                     phase:
+                      type: string
+                    verifiedImageDigest:
+                      type: string
+                    verifiedSpecChecksum:
                       type: string
                   type: object
               required:

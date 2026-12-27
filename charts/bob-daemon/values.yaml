@@ -205,6 +205,7 @@ operator:
   image:
     repository: docker.io/entlein/duckling
     tag: operator-fd64f3db
+    digest: ""
     pullPolicy: IfNotPresent
 
   nodeSelector:
