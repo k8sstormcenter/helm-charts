@@ -4803,7 +4803,21 @@ autoscaler mode with sbom sidecar:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -7753,7 +7767,21 @@ autoscaler mode without sbom sidecar:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -14395,7 +14423,21 @@ default capabilities:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -18437,7 +18479,21 @@ disable otel:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -21594,7 +21650,21 @@ minimal capabilities:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -29320,7 +29390,21 @@ priority class scheduling:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
