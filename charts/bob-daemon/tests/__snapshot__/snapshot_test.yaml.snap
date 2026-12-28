@@ -532,7 +532,21 @@ all capabilities:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -24760,7 +24774,21 @@ multiple node agents:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
