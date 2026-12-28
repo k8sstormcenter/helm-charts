@@ -532,7 +532,21 @@ all capabilities:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -2702,12 +2716,12 @@ all capabilities:
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
-                      minLength: 1
                       type: string
                     mode:
                       enum:
                         - Complain
                         - Enforce
+                        - "Off"
                       type: string
                     workloadRef:
                       properties:
@@ -2728,8 +2742,10 @@ all capabilities:
                     - workloadRef
                     - container
                     - mode
-                    - localhostProfile
                   type: object
+                  x-kubernetes-validations:
+                    - message: localhostProfile is required when mode is Complain or Enforce
+                      rule: self.mode == 'Off' || (has(self.localhostProfile) && size(self.localhostProfile) > 0)
                 status:
                   properties:
                     appliedMode:
@@ -2843,6 +2859,9 @@ all capabilities:
           - get
           - watch
           - list
+          - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - rules.sbob
@@ -2910,6 +2929,8 @@ all capabilities:
           - list
           - watch
           - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - security-profiles-operator.x-k8s.io
@@ -2927,6 +2948,10 @@ all capabilities:
           - get
           - list
           - watch
+          - create
+          - update
+          - patch
+          - delete
       - apiGroups:
           - sbob.k8sstormcenter.io
         resources:
@@ -3278,6 +3303,9 @@ all capabilities:
       ingress:
         - ports:
             - port: admission-port
+              protocol: TCP
+        - ports:
+            - port: 4002
               protocol: TCP
       podSelector:
         matchLabels:
@@ -4775,7 +4803,21 @@ autoscaler mode with sbom sidecar:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -5794,12 +5836,12 @@ autoscaler mode with sbom sidecar:
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
-                      minLength: 1
                       type: string
                     mode:
                       enum:
                         - Complain
                         - Enforce
+                        - "Off"
                       type: string
                     workloadRef:
                       properties:
@@ -5820,8 +5862,10 @@ autoscaler mode with sbom sidecar:
                     - workloadRef
                     - container
                     - mode
-                    - localhostProfile
                   type: object
+                  x-kubernetes-validations:
+                    - message: localhostProfile is required when mode is Complain or Enforce
+                      rule: self.mode == 'Off' || (has(self.localhostProfile) && size(self.localhostProfile) > 0)
                 status:
                   properties:
                     appliedMode:
@@ -5935,6 +5979,9 @@ autoscaler mode with sbom sidecar:
           - get
           - watch
           - list
+          - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - rules.sbob
@@ -6002,6 +6049,8 @@ autoscaler mode with sbom sidecar:
           - list
           - watch
           - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - security-profiles-operator.x-k8s.io
@@ -6019,6 +6068,10 @@ autoscaler mode with sbom sidecar:
           - get
           - list
           - watch
+          - create
+          - update
+          - patch
+          - delete
       - apiGroups:
           - sbob.k8sstormcenter.io
         resources:
@@ -7714,7 +7767,21 @@ autoscaler mode without sbom sidecar:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -8733,12 +8800,12 @@ autoscaler mode without sbom sidecar:
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
-                      minLength: 1
                       type: string
                     mode:
                       enum:
                         - Complain
                         - Enforce
+                        - "Off"
                       type: string
                     workloadRef:
                       properties:
@@ -8759,8 +8826,10 @@ autoscaler mode without sbom sidecar:
                     - workloadRef
                     - container
                     - mode
-                    - localhostProfile
                   type: object
+                  x-kubernetes-validations:
+                    - message: localhostProfile is required when mode is Complain or Enforce
+                      rule: self.mode == 'Off' || (has(self.localhostProfile) && size(self.localhostProfile) > 0)
                 status:
                   properties:
                     appliedMode:
@@ -8874,6 +8943,9 @@ autoscaler mode without sbom sidecar:
           - get
           - watch
           - list
+          - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - rules.sbob
@@ -8941,6 +9013,8 @@ autoscaler mode without sbom sidecar:
           - list
           - watch
           - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - security-profiles-operator.x-k8s.io
@@ -8958,6 +9032,10 @@ autoscaler mode without sbom sidecar:
           - get
           - list
           - watch
+          - create
+          - update
+          - patch
+          - delete
       - apiGroups:
           - sbob.k8sstormcenter.io
         resources:
@@ -14345,7 +14423,21 @@ default capabilities:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -16335,12 +16427,12 @@ default capabilities:
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
-                      minLength: 1
                       type: string
                     mode:
                       enum:
                         - Complain
                         - Enforce
+                        - "Off"
                       type: string
                     workloadRef:
                       properties:
@@ -16361,8 +16453,10 @@ default capabilities:
                     - workloadRef
                     - container
                     - mode
-                    - localhostProfile
                   type: object
+                  x-kubernetes-validations:
+                    - message: localhostProfile is required when mode is Complain or Enforce
+                      rule: self.mode == 'Off' || (has(self.localhostProfile) && size(self.localhostProfile) > 0)
                 status:
                   properties:
                     appliedMode:
@@ -16476,6 +16570,9 @@ default capabilities:
           - get
           - watch
           - list
+          - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - rules.sbob
@@ -16543,6 +16640,8 @@ default capabilities:
           - list
           - watch
           - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - security-profiles-operator.x-k8s.io
@@ -16560,6 +16659,10 @@ default capabilities:
           - get
           - list
           - watch
+          - create
+          - update
+          - patch
+          - delete
       - apiGroups:
           - sbob.k8sstormcenter.io
         resources:
@@ -16884,7 +16987,10 @@ default capabilities:
               podSelector:
                 matchLabels:
                   k8s-app: kube-dns
-      ingress: null
+      ingress:
+        - ports:
+            - port: 4002
+              protocol: TCP
       podSelector:
         matchLabels:
           app.kubernetes.io/component: bob-operator
@@ -18373,7 +18479,21 @@ disable otel:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -19617,12 +19737,12 @@ disable otel:
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
-                      minLength: 1
                       type: string
                     mode:
                       enum:
                         - Complain
                         - Enforce
+                        - "Off"
                       type: string
                     workloadRef:
                       properties:
@@ -19643,8 +19763,10 @@ disable otel:
                     - workloadRef
                     - container
                     - mode
-                    - localhostProfile
                   type: object
+                  x-kubernetes-validations:
+                    - message: localhostProfile is required when mode is Complain or Enforce
+                      rule: self.mode == 'Off' || (has(self.localhostProfile) && size(self.localhostProfile) > 0)
                 status:
                   properties:
                     appliedMode:
@@ -19758,6 +19880,9 @@ disable otel:
           - get
           - watch
           - list
+          - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - rules.sbob
@@ -19825,6 +19950,8 @@ disable otel:
           - list
           - watch
           - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - security-profiles-operator.x-k8s.io
@@ -19842,6 +19969,10 @@ disable otel:
           - get
           - list
           - watch
+          - create
+          - update
+          - patch
+          - delete
       - apiGroups:
           - sbob.k8sstormcenter.io
         resources:
@@ -21519,7 +21650,21 @@ minimal capabilities:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -22765,12 +22910,12 @@ minimal capabilities:
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
-                      minLength: 1
                       type: string
                     mode:
                       enum:
                         - Complain
                         - Enforce
+                        - "Off"
                       type: string
                     workloadRef:
                       properties:
@@ -22791,8 +22936,10 @@ minimal capabilities:
                     - workloadRef
                     - container
                     - mode
-                    - localhostProfile
                   type: object
+                  x-kubernetes-validations:
+                    - message: localhostProfile is required when mode is Complain or Enforce
+                      rule: self.mode == 'Off' || (has(self.localhostProfile) && size(self.localhostProfile) > 0)
                 status:
                   properties:
                     appliedMode:
@@ -22906,6 +23053,9 @@ minimal capabilities:
           - get
           - watch
           - list
+          - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - rules.sbob
@@ -22973,6 +23123,8 @@ minimal capabilities:
           - list
           - watch
           - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - security-profiles-operator.x-k8s.io
@@ -22990,6 +23142,10 @@ minimal capabilities:
           - get
           - list
           - watch
+          - create
+          - update
+          - patch
+          - delete
       - apiGroups:
           - sbob.k8sstormcenter.io
         resources:
@@ -24688,7 +24844,21 @@ multiple node agents:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -27133,12 +27303,12 @@ multiple node agents:
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
-                      minLength: 1
                       type: string
                     mode:
                       enum:
                         - Complain
                         - Enforce
+                        - "Off"
                       type: string
                     workloadRef:
                       properties:
@@ -27159,8 +27329,10 @@ multiple node agents:
                     - workloadRef
                     - container
                     - mode
-                    - localhostProfile
                   type: object
+                  x-kubernetes-validations:
+                    - message: localhostProfile is required when mode is Complain or Enforce
+                      rule: self.mode == 'Off' || (has(self.localhostProfile) && size(self.localhostProfile) > 0)
                 status:
                   properties:
                     appliedMode:
@@ -27274,6 +27446,9 @@ multiple node agents:
           - get
           - watch
           - list
+          - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - rules.sbob
@@ -27341,6 +27516,8 @@ multiple node agents:
           - list
           - watch
           - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - security-profiles-operator.x-k8s.io
@@ -27358,6 +27535,10 @@ multiple node agents:
           - get
           - list
           - watch
+          - create
+          - update
+          - patch
+          - delete
       - apiGroups:
           - sbob.k8sstormcenter.io
         resources:
@@ -27709,6 +27890,9 @@ multiple node agents:
       ingress:
         - ports:
             - port: admission-port
+              protocol: TCP
+        - ports:
+            - port: 4002
               protocol: TCP
       podSelector:
         matchLabels:
@@ -29206,7 +29390,21 @@ priority class scheduling:
           - patch
           - delete
       - apiGroups:
+          - sbob.k8sstormcenter.io
+        resources:
+          - workloadprofiles
+          - runtimeprofiles
+        verbs:
+          - get
+          - list
+          - watch
+          - create
+          - update
+          - patch
+          - delete
+      - apiGroups:
           - profiles.sbob
+          - sbob.k8sstormcenter.io
         resources:
           - collapseconfigurations
         verbs:
@@ -30450,12 +30648,12 @@ priority class scheduling:
                     expectedSpecChecksum:
                       type: string
                     localhostProfile:
-                      minLength: 1
                       type: string
                     mode:
                       enum:
                         - Complain
                         - Enforce
+                        - "Off"
                       type: string
                     workloadRef:
                       properties:
@@ -30476,8 +30674,10 @@ priority class scheduling:
                     - workloadRef
                     - container
                     - mode
-                    - localhostProfile
                   type: object
+                  x-kubernetes-validations:
+                    - message: localhostProfile is required when mode is Complain or Enforce
+                      rule: self.mode == 'Off' || (has(self.localhostProfile) && size(self.localhostProfile) > 0)
                 status:
                   properties:
                     appliedMode:
@@ -30591,6 +30791,9 @@ priority class scheduling:
           - get
           - watch
           - list
+          - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - rules.sbob
@@ -30658,6 +30861,8 @@ priority class scheduling:
           - list
           - watch
           - create
+          - update
+          - patch
           - delete
       - apiGroups:
           - security-profiles-operator.x-k8s.io
@@ -30675,6 +30880,10 @@ priority class scheduling:
           - get
           - list
           - watch
+          - create
+          - update
+          - patch
+          - delete
       - apiGroups:
           - sbob.k8sstormcenter.io
         resources:
