@@ -44,7 +44,6 @@ spec:
                 - workloadRef
                 - container
                 - mode
-                - localhostProfile
               properties:
                 workloadRef:
                   type: object
@@ -69,9 +68,9 @@ spec:
                   enum:
                     - Complain
                     - Enforce
+                    - "Off"
                 localhostProfile:
                   type: string
-                  minLength: 1
                 expectedSpecChecksum:
                   type: string
                 expectedImageDigest:
