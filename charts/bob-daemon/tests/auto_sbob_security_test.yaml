@@ -183,7 +183,7 @@ tests:
           pattern: 'custom-bob'
       - equal:
           path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.memory
-          value: 512Mi
+          value: 1Gi
       - equal:
           path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.cpu
           value: 500m

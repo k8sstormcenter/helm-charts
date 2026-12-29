@@ -366,7 +366,7 @@ bobAutoSBoB:
       memory: 64Mi
     limits:
       cpu: 500m
-      memory: 512Mi
+      memory: 1Gi
   image:
     repository: docker.io/entlein/duckling
     tag: v0.1.0-kickass-rc1-938c8347-garble

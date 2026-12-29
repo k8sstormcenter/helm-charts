@@ -207,7 +207,7 @@ spec:
                   value: "true"
                 - name: HOME
                   value: "/tmp"
-                {{- $autoRes := .Values.bobAutoSBoB.resources | default (dict "requests" (dict "cpu" "50m" "memory" "64Mi") "limits" (dict "cpu" "500m" "memory" "512Mi")) }}
+                {{- $autoRes := .Values.bobAutoSBoB.resources | default (dict "requests" (dict "cpu" "50m" "memory" "64Mi") "limits" (dict "cpu" "500m" "memory" "1Gi")) }}
                 {{- $autoMem := "" }}
                 {{- if and $autoRes.limits $autoRes.limits.memory }}
                 {{- $autoMem = $autoRes.limits.memory }}
@@ -220,7 +220,7 @@ spec:
                 {{- toYaml . | nindent 16 }}
                 {{- end }}
               resources:
-                {{- toYaml (.Values.bobAutoSBoB.resources | default (dict "requests" (dict "cpu" "50m" "memory" "64Mi") "limits" (dict "cpu" "500m" "memory" "512Mi"))) | nindent 16 }}
+                {{- toYaml (.Values.bobAutoSBoB.resources | default (dict "requests" (dict "cpu" "50m" "memory" "64Mi") "limits" (dict "cpu" "500m" "memory" "1Gi"))) | nindent 16 }}
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true

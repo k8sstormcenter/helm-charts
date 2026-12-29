@@ -677,14 +677,14 @@ all capabilities:
                     - name: HOME
                       value: /tmp
                     - name: GOMEMLIMIT
-                      value: 409MiB
+                      value: 819MiB
                   image: docker.io/entlein/duckling:v0.1.0-kickass-rc1-938c8347-garble@sha256:9536aeb478fb777d4bd2d0454627e44417e1620eaefd749e0cabd1d71fe84fe6
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
                   resources:
                     limits:
                       cpu: 500m
-                      memory: 512Mi
+                      memory: 1Gi
                     requests:
                       cpu: 50m
                       memory: 64Mi
@@ -4939,14 +4939,14 @@ autoscaler mode with sbom sidecar:
                     - name: HOME
                       value: /tmp
                     - name: GOMEMLIMIT
-                      value: 409MiB
+                      value: 819MiB
                   image: docker.io/entlein/duckling:v0.1.0-kickass-rc1-938c8347-garble@sha256:9536aeb478fb777d4bd2d0454627e44417e1620eaefd749e0cabd1d71fe84fe6
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
                   resources:
                     limits:
                       cpu: 500m
-                      memory: 512Mi
+                      memory: 1Gi
                     requests:
                       cpu: 50m
                       memory: 64Mi
@@ -7898,14 +7898,14 @@ autoscaler mode without sbom sidecar:
                     - name: HOME
                       value: /tmp
                     - name: GOMEMLIMIT
-                      value: 409MiB
+                      value: 819MiB
                   image: docker.io/entlein/duckling:v0.1.0-kickass-rc1-938c8347-garble@sha256:9536aeb478fb777d4bd2d0454627e44417e1620eaefd749e0cabd1d71fe84fe6
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
                   resources:
                     limits:
                       cpu: 500m
-                      memory: 512Mi
+                      memory: 1Gi
                     requests:
                       cpu: 50m
                       memory: 64Mi
@@ -14549,14 +14549,14 @@ default capabilities:
                     - name: HOME
                       value: /tmp
                     - name: GOMEMLIMIT
-                      value: 409MiB
+                      value: 819MiB
                   image: docker.io/entlein/duckling:v0.1.0-kickass-rc1-938c8347-garble@sha256:9536aeb478fb777d4bd2d0454627e44417e1620eaefd749e0cabd1d71fe84fe6
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
                   resources:
                     limits:
                       cpu: 500m
-                      memory: 512Mi
+                      memory: 1Gi
                     requests:
                       cpu: 50m
                       memory: 64Mi
@@ -18596,14 +18596,14 @@ disable otel:
                     - name: HOME
                       value: /tmp
                     - name: GOMEMLIMIT
-                      value: 409MiB
+                      value: 819MiB
                   image: docker.io/entlein/duckling:v0.1.0-kickass-rc1-938c8347-garble@sha256:9536aeb478fb777d4bd2d0454627e44417e1620eaefd749e0cabd1d71fe84fe6
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
                   resources:
                     limits:
                       cpu: 500m
-                      memory: 512Mi
+                      memory: 1Gi
                     requests:
                       cpu: 50m
                       memory: 64Mi
@@ -21761,14 +21761,14 @@ minimal capabilities:
                     - name: HOME
                       value: /tmp
                     - name: GOMEMLIMIT
-                      value: 409MiB
+                      value: 819MiB
                   image: docker.io/entlein/duckling:v0.1.0-kickass-rc1-938c8347-garble@sha256:9536aeb478fb777d4bd2d0454627e44417e1620eaefd749e0cabd1d71fe84fe6
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
                   resources:
                     limits:
                       cpu: 500m
-                      memory: 512Mi
+                      memory: 1Gi
                     requests:
                       cpu: 50m
                       memory: 64Mi
@@ -24949,14 +24949,14 @@ multiple node agents:
                     - name: HOME
                       value: /tmp
                     - name: GOMEMLIMIT
-                      value: 409MiB
+                      value: 819MiB
                   image: docker.io/entlein/duckling:v0.1.0-kickass-rc1-938c8347-garble@sha256:9536aeb478fb777d4bd2d0454627e44417e1620eaefd749e0cabd1d71fe84fe6
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
                   resources:
                     limits:
                       cpu: 500m
-                      memory: 512Mi
+                      memory: 1Gi
                     requests:
                       cpu: 50m
                       memory: 64Mi
@@ -29485,14 +29485,14 @@ priority class scheduling:
                     - name: HOME
                       value: /tmp
                     - name: GOMEMLIMIT
-                      value: 409MiB
+                      value: 819MiB
                   image: docker.io/entlein/duckling:v0.1.0-kickass-rc1-938c8347-garble@sha256:9536aeb478fb777d4bd2d0454627e44417e1620eaefd749e0cabd1d71fe84fe6
                   imagePullPolicy: IfNotPresent
                   name: bob-auto-sbob
                   resources:
                     limits:
                       cpu: 500m
-                      memory: 512Mi
+                      memory: 1Gi
                     requests:
                       cpu: 50m
                       memory: 64Mi
