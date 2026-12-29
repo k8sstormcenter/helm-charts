@@ -27,6 +27,12 @@ rules:
 - apiGroups: ["apps"]
   resources: ["deployments", "daemonsets", "statefulsets", "replicasets"]
   verbs: ["get", "watch", "list"]
+- apiGroups: ["apps"]
+  resources: ["controllerrevisions"]
+  verbs: ["get", "list"]
+- apiGroups: ["actions.github.com"]
+  resources: ["autoscalingrunnersets", "ephemeralrunnersets", "ephemeralrunners"]
+  verbs: ["get", "watch", "list"]
 {{- if eq .Values.capabilities.seccompProfileBackend "crd" }}
 - apiGroups: ["kubescape.io"]
   resources: ["seccompprofiles"]

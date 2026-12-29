@@ -60,7 +60,13 @@ tests:
           content:
             apiGroups: ["security-profiles-operator.x-k8s.io"]
             resources: ["apparmorprofiles", "selinuxprofiles", "rawselinuxprofiles"]
-            verbs: ["get", "list", "watch", "create", "delete"]
+            verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["sbob.k8sstormcenter.io"]
+            resources: ["apparmorattachments"]
+            verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
       - contains:
           path: rules
           content:

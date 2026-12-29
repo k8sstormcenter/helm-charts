@@ -100,6 +100,7 @@ Parameters:
 {{- end }}
 - name: AGENT_VERSION
   value: "{{ .Values.nodeAgent.image.tag }}"
+{{- include "bob-daemon.clickhouse.env" . }}
 {{- range .Values.nodeAgent.env }}
 {{- if .autoscalerMode }}
 - {{ toYaml . | nindent 2 | trim }}
@@ -123,6 +124,7 @@ Parameters:
   - components: $components
 */}}
 {{- define "node-agent.volumeMounts" -}}
+{{- include "bob-daemon.clickhouse.volumeMounts" . }}
 {{- if .Values.volumeMounts }}
 {{ toYaml .Values.volumeMounts | trim }}
 {{- end }}
@@ -348,6 +350,7 @@ Parameters:
   - components: $components
 */}}
 {{- define "node-agent.volumes" -}}
+{{- include "bob-daemon.clickhouse.volumes" . }}
 {{- if .Values.nodeAgent.volumes }}
 {{ toYaml .Values.nodeAgent.volumes | trim }}
 {{- end }}

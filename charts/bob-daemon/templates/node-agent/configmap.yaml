@@ -43,7 +43,7 @@ data:
         "initialDelay": "{{ .Values.nodeAgent.config.learningPeriod }}",
         "updateDataPeriod": "{{ .Values.nodeAgent.config.updatePeriod }}",
         "hostProfileUpdateDataPeriod": "{{ .Values.nodeAgent.config.hostProfileUpdatePeriod }}",
-        "maxSniffingTimePerContainer": "{{ .Values.nodeAgent.config.maxLearningPeriod }}",
+        "maxSniffingTimePerContainer": "{{ .Values.learningPeriod }}",
         {{- if .Values.nodeAgent.bundleTrustPolicy.enabled }}
         "bundleTrustPolicyPath": "/etc/bundle/trust-policy.json",
         {{- end }}
@@ -60,7 +60,8 @@ data:
         },
         "excludeJsonPaths": {{- .Values.configurations.excludeJsonPaths | toJson }},
         "eventDedup": {
-            "enabled": {{ .Values.nodeAgent.config.eventDedup.enabled }}
+            "enabled": {{ .Values.nodeAgent.config.eventDedup.enabled }},
+            "slotsExponent": {{ .Values.nodeAgent.config.eventDedup.slotsExponent | default 18 }}
         },
         "fim": {
             "dedupConfig": {

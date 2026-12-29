@@ -204,8 +204,8 @@ operator:
 
   image:
     repository: docker.io/entlein/duckling
-    tag: operator-fd64f3db
-    digest: ""
+    tag: operator-d1fa0f48
+    digest: sha256:eec5e6c081e222d5ecb6bd92db1f128b074976c02f8cb7f21348c2f11278110e
     pullPolicy: IfNotPresent
 
   nodeSelector:
@@ -293,8 +293,8 @@ storage:
 
   image:
     repository: docker.io/entlein/duckling
-    tag: m3-d8d78e16-lts292-garble
-    digest: sha256:03d759c8eae86378b7716db2fcc1f9b4344ca8778bbc4d5d6b1894b07703a174
+    tag: m3-768ccf03-lts297-garble
+    digest: sha256:017039e5df271866e7489a11bad4e15e10cc810a1f25b09b6d6b61996e517d57
     pullPolicy: IfNotPresent
 
   nodeSelector:
@@ -340,15 +340,21 @@ storage:
 
 # +++++++++++++++++++++++++++++ Node-agent ++++++++++++++++++++++++++++++++++++++++++++++++
 
+learningPeriod: 3h
+
+clickhouse:
+  url: ""
+  user: ""
+  serverName: ""
+  database: ""
+  secretName: ""
+
 bobAutoSBoB:
   enabled: true
-  interval: 3h
-  maxDuration: 24h
   schedule: "*/15 * * * *"
   bindPrefix: ""
   hostProfiles: true
   hostClass: ""
-  maxOverlays: 3
   bobctlPath: /usr/bin/bobctl
   excludeNamespaces:
     - kube-system
@@ -366,11 +372,11 @@ bobAutoSBoB:
       memory: 64Mi
     limits:
       cpu: 500m
-      memory: 512Mi
+      memory: 1Gi
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-lts292-dff88fb8-garble
-    digest: sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
+    tag: v0.1.0-kickass-rc3-1902e752-garble
+    digest: sha256:291d1e25e1d839b0b885abcca467eae39c63458cd92b6fdda5d7b689ba51b761
     pullPolicy: IfNotPresent
   extraEnv: []
   extraVolumeMounts: []
@@ -384,8 +390,8 @@ nodeAgent:
   gomemlimitPercentage: 0.8
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-lts292-dff88fb8-garble
-    digest: sha256:68ab0c4495763f14b9a16a7d2eb6c909a143b7967ae189b8325c51306c1c621c
+    tag: v0.1.0-kickass-rc3-1902e752-garble
+    digest: sha256:291d1e25e1d839b0b885abcca467eae39c63458cd92b6fdda5d7b689ba51b761
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
@@ -406,7 +412,6 @@ nodeAgent:
       ttlSecondsAfterFinished: 300
 
   config:
-    maxLearningPeriod: 24h # duration string
     learningPeriod: 2m # duration string
     updatePeriod: 10m # duration string
     hostProfileUpdatePeriod: 30m # duration string
@@ -424,7 +429,8 @@ nodeAgent:
       enabled: false
       rules: [R0010, R1002, R1004, R1005, R1006, R1015, R1032]
     eventDedup:
-      enabled: false
+      enabled: true
+      slotsExponent: 18
     fim:
       dedupConfig:
         dedupEnabled: false

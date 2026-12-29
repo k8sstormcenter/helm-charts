@@ -73,3 +73,38 @@ tests:
     asserts:
       - notMatchRegexRaw:
           pattern: '(?m)^[^\n]{81,}$'
+  - it: say that a bound SBoB stays as it is
+    set:
+      bobAutoSBoB.enabled: true
+    asserts:
+      - matchRegexRaw:
+          pattern: 'a bound SBoB no longer changes by itself'
+      - notMatchRegexRaw:
+          pattern: 'maxDuration|maxOverlays'
+  - it: warn when a removed automatic SBoB setting is still set
+    set:
+      bobAutoSBoB.enabled: true
+      bobAutoSBoB.maxDuration: 24h
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: bobAutoSBoB\.maxDuration and bobAutoSBoB\.maxOverlays have no\n    effect any more'
+  - it: name the learning time and stay quiet about removed settings
+    set:
+      bobAutoSBoB.enabled: true
+    asserts:
+      - matchRegexRaw:
+          pattern: 'learningPeriod=3h schedule='
+      - notMatchRegexRaw:
+          pattern: 'set learningPeriod instead'
+  - it: warn when the old sensor learning time is still set
+    set:
+      nodeAgent.config.maxLearningPeriod: 24h
+    asserts:
+      - matchRegexRaw:
+          pattern: 'have no\neffect any more; set learningPeriod instead \(now 3h\)'
+  - it: warn when the old job interval is still set
+    set:
+      bobAutoSBoB.interval: 6h
+    asserts:
+      - matchRegexRaw:
+          pattern: 'have no\neffect any more; set learningPeriod instead \(now 3h\)'

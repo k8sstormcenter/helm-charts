@@ -38,4 +38,9 @@ spec:
       - port: admission-port
         protocol: TCP
     {{- end }}
+    {{- if .Values.operator.spoController.enabled }}
+    - ports:
+      - port: {{ .Values.operator.service.targetPort }}
+        protocol: {{ .Values.operator.service.protocol }}
+    {{- end }}
 {{- end }}
