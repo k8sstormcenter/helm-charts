@@ -163,7 +163,7 @@ tests:
     asserts:
       - equal:
           path: spec.jobTemplate.spec.activeDeadlineSeconds
-          value: 600
+          value: 3600
       - equal:
           path: spec.jobTemplate.spec.template.spec.imagePullSecrets[0].name
           value: my-reg-secret

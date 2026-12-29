@@ -156,7 +156,7 @@ spec:
   concurrencyPolicy: Forbid
   jobTemplate:
     spec:
-      activeDeadlineSeconds: {{ .Values.bobAutoSBoB.activeDeadlineSeconds | default 600 }}
+      activeDeadlineSeconds: {{ .Values.bobAutoSBoB.activeDeadlineSeconds | default 3600 }}
       template:
         spec:
           serviceAccountName: bob-auto-sbob

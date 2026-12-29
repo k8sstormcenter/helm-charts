@@ -643,7 +643,7 @@ all capabilities:
       concurrencyPolicy: Forbid
       jobTemplate:
         spec:
-          activeDeadlineSeconds: 600
+          activeDeadlineSeconds: 3600
           template:
             spec:
               containers:
@@ -4905,7 +4905,7 @@ autoscaler mode with sbom sidecar:
       concurrencyPolicy: Forbid
       jobTemplate:
         spec:
-          activeDeadlineSeconds: 600
+          activeDeadlineSeconds: 3600
           template:
             spec:
               containers:
@@ -7864,7 +7864,7 @@ autoscaler mode without sbom sidecar:
       concurrencyPolicy: Forbid
       jobTemplate:
         spec:
-          activeDeadlineSeconds: 600
+          activeDeadlineSeconds: 3600
           template:
             spec:
               containers:
@@ -14515,7 +14515,7 @@ default capabilities:
       concurrencyPolicy: Forbid
       jobTemplate:
         spec:
-          activeDeadlineSeconds: 600
+          activeDeadlineSeconds: 3600
           template:
             spec:
               containers:
@@ -18562,7 +18562,7 @@ disable otel:
       concurrencyPolicy: Forbid
       jobTemplate:
         spec:
-          activeDeadlineSeconds: 600
+          activeDeadlineSeconds: 3600
           template:
             spec:
               containers:
@@ -21727,7 +21727,7 @@ minimal capabilities:
       concurrencyPolicy: Forbid
       jobTemplate:
         spec:
-          activeDeadlineSeconds: 600
+          activeDeadlineSeconds: 3600
           template:
             spec:
               containers:
@@ -24915,7 +24915,7 @@ multiple node agents:
       concurrencyPolicy: Forbid
       jobTemplate:
         spec:
-          activeDeadlineSeconds: 600
+          activeDeadlineSeconds: 3600
           template:
             spec:
               containers:
@@ -29451,7 +29451,7 @@ priority class scheduling:
       concurrencyPolicy: Forbid
       jobTemplate:
         spec:
-          activeDeadlineSeconds: 600
+          activeDeadlineSeconds: 3600
           template:
             spec:
               containers:
