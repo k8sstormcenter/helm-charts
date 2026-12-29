@@ -340,9 +340,10 @@ storage:
 
 # +++++++++++++++++++++++++++++ Node-agent ++++++++++++++++++++++++++++++++++++++++++++++++
 
+learningPeriod: 3h
+
 bobAutoSBoB:
   enabled: true
-  interval: 3h
   schedule: "*/15 * * * *"
   bindPrefix: ""
   hostProfiles: true
@@ -404,7 +405,6 @@ nodeAgent:
       ttlSecondsAfterFinished: 300
 
   config:
-    maxLearningPeriod: 24h # duration string
     learningPeriod: 2m # duration string
     updatePeriod: 10m # duration string
     hostProfileUpdatePeriod: 30m # duration string

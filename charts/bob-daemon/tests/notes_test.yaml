@@ -88,3 +88,23 @@ tests:
     asserts:
       - matchRegexRaw:
           pattern: 'WARNING: bobAutoSBoB\.maxDuration and bobAutoSBoB\.maxOverlays have no\n    effect any more'
+  - it: name the learning time and stay quiet about removed settings
+    set:
+      bobAutoSBoB.enabled: true
+    asserts:
+      - matchRegexRaw:
+          pattern: 'learningPeriod=3h schedule='
+      - notMatchRegexRaw:
+          pattern: 'set learningPeriod instead'
+  - it: warn when the old sensor learning time is still set
+    set:
+      nodeAgent.config.maxLearningPeriod: 24h
+    asserts:
+      - matchRegexRaw:
+          pattern: 'have no\neffect any more; set learningPeriod instead \(now 3h\)'
+  - it: warn when the old job interval is still set
+    set:
+      bobAutoSBoB.interval: 6h
+    asserts:
+      - matchRegexRaw:
+          pattern: 'have no\neffect any more; set learningPeriod instead \(now 3h\)'

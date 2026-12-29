@@ -1,0 +1,40 @@
+suite: One learning time
+set:
+  unittest: true
+  clusterName: kind-kind
+  bobAutoSBoB.enabled: true
+tests:
+  - it: gives the agent the learning time and leaves its first save alone
+    template: node-agent/configmap.yaml
+    documentIndex: 0
+    set: &both
+      learningPeriod: 5h
+      nodeAgent.config.maxLearningPeriod: 24h
+      nodeAgent.config.learningPeriod: 10m
+      bobAutoSBoB.interval: 1h
+    asserts:
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"maxSniffingTimePerContainer": "5h"'
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"initialDelay": "10m"'
+  - it: gives the job the same time
+    template: node-agent/auto-sbob.yaml
+    documentSelector:
+      path: kind
+      value: CronJob
+    set: *both
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content:
+            name: INTERVAL
+            value: 5h
+  - it: keeps the storage expiry independent of it
+    template: storage/configmap.yaml
+    set: *both
+    asserts:
+      - matchRegex:
+          path: data["config.json"]
+          pattern: '"maxSniffingTimePerContainer": "24h"'

@@ -182,7 +182,7 @@ spec:
               command: ["/usr/bin/bob-auto-sbob"]
               env:
                 - name: INTERVAL
-                  value: {{ .Values.bobAutoSBoB.interval | default "3h" | quote }}
+                  value: {{ .Values.learningPeriod | quote }}
                 - name: EXCLUDE_NAMESPACES
                   value: {{ join "," (uniq (append (default (list) .Values.bobAutoSBoB.excludeNamespaces) $bobNs)) | quote }}
                 - name: INCLUDE_NAMESPACES

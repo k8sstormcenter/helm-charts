@@ -43,7 +43,7 @@ data:
         "initialDelay": "{{ .Values.nodeAgent.config.learningPeriod }}",
         "updateDataPeriod": "{{ .Values.nodeAgent.config.updatePeriod }}",
         "hostProfileUpdateDataPeriod": "{{ .Values.nodeAgent.config.hostProfileUpdatePeriod }}",
-        "maxSniffingTimePerContainer": "{{ .Values.nodeAgent.config.maxLearningPeriod }}",
+        "maxSniffingTimePerContainer": "{{ .Values.learningPeriod }}",
         {{- if .Values.nodeAgent.bundleTrustPolicy.enabled }}
         "bundleTrustPolicyPath": "/etc/bundle/trust-policy.json",
         {{- end }}
