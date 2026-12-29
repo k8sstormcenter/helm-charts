@@ -73,3 +73,18 @@ tests:
     asserts:
       - notMatchRegexRaw:
           pattern: '(?m)^[^\n]{81,}$'
+  - it: say that a bound SBoB stays as it is
+    set:
+      bobAutoSBoB.enabled: true
+    asserts:
+      - matchRegexRaw:
+          pattern: 'a bound SBoB no longer changes by itself'
+      - notMatchRegexRaw:
+          pattern: 'maxDuration|maxOverlays'
+  - it: warn when a removed automatic SBoB setting is still set
+    set:
+      bobAutoSBoB.enabled: true
+      bobAutoSBoB.maxDuration: 24h
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: bobAutoSBoB\.maxDuration and bobAutoSBoB\.maxOverlays have no\n    effect any more'

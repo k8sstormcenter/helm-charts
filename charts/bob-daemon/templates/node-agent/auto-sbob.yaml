@@ -183,8 +183,6 @@ spec:
               env:
                 - name: INTERVAL
                   value: {{ .Values.bobAutoSBoB.interval | default "3h" | quote }}
-                - name: MAX_DURATION
-                  value: {{ .Values.bobAutoSBoB.maxDuration | default "24h" | quote }}
                 - name: EXCLUDE_NAMESPACES
                   value: {{ join "," (uniq (append (default (list) .Values.bobAutoSBoB.excludeNamespaces) $bobNs)) | quote }}
                 - name: INCLUDE_NAMESPACES
@@ -201,8 +199,6 @@ spec:
                   value: {{ $bobNs | quote }}
                 - name: AUTO_SBOB_HOST_CLASS
                   value: {{ .Values.bobAutoSBoB.hostClass | default "" | quote }}
-                - name: AUTO_SBOB_MAX_OVERLAYS
-                  value: {{ .Values.bobAutoSBoB.maxOverlays | default 3 | quote }}
                 - name: RUN_ONCE
                   value: "true"
                 - name: HOME

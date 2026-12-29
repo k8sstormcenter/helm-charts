@@ -104,8 +104,13 @@
 {{- if .Values.bobAutoSBoB.enabled }}
 
   AUTO-SBOB (conservative fragmented auto-bind)
-    interval={{ .Values.bobAutoSBoB.interval }} maxDuration={{ .Values.bobAutoSBoB.maxDuration }} (whole intervals)
     schedule={{ .Values.bobAutoSBoB.schedule }} bindPrefix={{ .Values.bobAutoSBoB.bindPrefix }}
+    a bound SBoB no longer changes by itself; new behaviour raises alerts and
+    an SBoBAutoPostBindDrift Event, review it with bobctl suggest
+{{- if or (hasKey .Values.bobAutoSBoB "maxDuration") (hasKey .Values.bobAutoSBoB "maxOverlays") }}
+    WARNING: bobAutoSBoB.maxDuration and bobAutoSBoB.maxOverlays have no
+    effect any more; remove them from your values
+{{- end }}
     suspicious learned entries move to spec.subtract and raise
     SBoBSuspiciousSubtracted Warning Events
 {{- end }}

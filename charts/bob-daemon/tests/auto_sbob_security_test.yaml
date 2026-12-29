@@ -180,7 +180,7 @@ tests:
             name: POD_NAMESPACE
             value: custom-bob
       - matchRegex:
-          path: spec.jobTemplate.spec.template.spec.containers[0].env[2].value
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="EXCLUDE_NAMESPACES")].value
           pattern: 'custom-bob'
       - equal:
           path: spec.jobTemplate.spec.template.spec.containers[0].resources.limits.memory
