@@ -340,6 +340,13 @@ storage:
 
 # +++++++++++++++++++++++++++++ Node-agent ++++++++++++++++++++++++++++++++++++++++++++++++
 
+clickhouse:
+  url: ""
+  user: ""
+  serverName: ""
+  database: ""
+  secretName: ""
+
 bobAutoSBoB:
   enabled: true
   interval: 3h

@@ -212,6 +212,9 @@ spec:
                 - name: GOMEMLIMIT
                   value: {{ include "bob-daemon.gomemlimit" (dict "memory" $autoMem "percentage" (.Values.bobAutoSBoB.gomemlimitPercentage | default 0.8)) | quote }}
                 {{- end }}
+                {{- with include "bob-daemon.clickhouse.env" . }}
+                {{- . | trim | nindent 16 }}
+                {{- end }}
                 {{- with .Values.bobAutoSBoB.extraEnv }}
                 {{- toYaml . | nindent 16 }}
                 {{- end }}
@@ -229,12 +232,18 @@ spec:
               volumeMounts:
                 - name: tmp
                   mountPath: /tmp
+                {{- with include "bob-daemon.clickhouse.volumeMounts" . }}
+                {{- . | trim | nindent 16 }}
+                {{- end }}
                 {{- with .Values.bobAutoSBoB.extraVolumeMounts }}
                 {{- toYaml . | nindent 16 }}
                 {{- end }}
           volumes:
             - name: tmp
               emptyDir: {}
+            {{- with include "bob-daemon.clickhouse.volumes" . }}
+            {{- . | trim | nindent 12 }}
+            {{- end }}
             {{- with .Values.bobAutoSBoB.extraVolumes }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
