@@ -63,7 +63,7 @@ rules:
     resources: ["deployments", "statefulsets", "daemonsets"]
     verbs: ["get", "list"]
   - apiGroups: ["apps"]
-    resources: ["replicasets"]
+    resources: ["replicasets", "controllerrevisions"]
     verbs: ["get", "list"]
   - apiGroups: ["actions.github.com"]
     resources: ["autoscalingrunnersets", "ephemeralrunnersets", "ephemeralrunners"]

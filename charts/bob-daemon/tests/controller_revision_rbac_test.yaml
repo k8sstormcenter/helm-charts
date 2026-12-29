@@ -1,0 +1,30 @@
+suite: controller revision rights
+templates:
+  - templates/node-agent/clusterrole.yaml
+  - templates/node-agent/auto-sbob.yaml
+tests:
+  - it: lets the agent read controller revisions
+    template: templates/node-agent/clusterrole.yaml
+    asserts:
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["apps"]
+            resources: ["controllerrevisions"]
+            verbs: ["get", "list"]
+
+  - it: lets the automatic SBoB job read controller revisions
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      bobAutoSBoB:
+        enabled: true
+    documentIndex: 1
+    asserts:
+      - isKind:
+          of: ClusterRole
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["apps"]
+            resources: ["replicasets", "controllerrevisions"]
+            verbs: ["get", "list"]

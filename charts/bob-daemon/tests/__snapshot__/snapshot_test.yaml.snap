@@ -596,6 +596,7 @@ all capabilities:
           - apps
         resources:
           - replicasets
+          - controllerrevisions
         verbs:
           - get
           - list
@@ -896,6 +897,13 @@ all capabilities:
         verbs:
           - get
           - watch
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
           - list
       - apiGroups:
           - actions.github.com
@@ -4895,6 +4903,7 @@ autoscaler mode with sbom sidecar:
           - apps
         resources:
           - replicasets
+          - controllerrevisions
         verbs:
           - get
           - list
@@ -5192,6 +5201,13 @@ autoscaler mode with sbom sidecar:
         verbs:
           - get
           - watch
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
           - list
       - apiGroups:
           - actions.github.com
@@ -7891,6 +7907,7 @@ autoscaler mode without sbom sidecar:
           - apps
         resources:
           - replicasets
+          - controllerrevisions
         verbs:
           - get
           - list
@@ -8188,6 +8205,13 @@ autoscaler mode without sbom sidecar:
         verbs:
           - get
           - watch
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
           - list
       - apiGroups:
           - actions.github.com
@@ -14579,6 +14603,7 @@ default capabilities:
           - apps
         resources:
           - replicasets
+          - controllerrevisions
         verbs:
           - get
           - list
@@ -14876,6 +14901,13 @@ default capabilities:
         verbs:
           - get
           - watch
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
           - list
       - apiGroups:
           - actions.github.com
@@ -18663,6 +18695,7 @@ disable otel:
           - apps
         resources:
           - replicasets
+          - controllerrevisions
         verbs:
           - get
           - list
@@ -18960,6 +18993,13 @@ disable otel:
         verbs:
           - get
           - watch
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
           - list
       - apiGroups:
           - actions.github.com
@@ -21865,6 +21905,7 @@ minimal capabilities:
           - apps
         resources:
           - replicasets
+          - controllerrevisions
         verbs:
           - get
           - list
@@ -22162,6 +22203,13 @@ minimal capabilities:
         verbs:
           - get
           - watch
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
           - list
       - apiGroups:
           - actions.github.com
@@ -25090,6 +25138,7 @@ multiple node agents:
           - apps
         resources:
           - replicasets
+          - controllerrevisions
         verbs:
           - get
           - list
@@ -25390,6 +25439,13 @@ multiple node agents:
         verbs:
           - get
           - watch
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
           - list
       - apiGroups:
           - actions.github.com
@@ -29663,6 +29719,7 @@ priority class scheduling:
           - apps
         resources:
           - replicasets
+          - controllerrevisions
         verbs:
           - get
           - list
@@ -29960,6 +30017,13 @@ priority class scheduling:
         verbs:
           - get
           - watch
+          - list
+      - apiGroups:
+          - apps
+        resources:
+          - controllerrevisions
+        verbs:
+          - get
           - list
       - apiGroups:
           - actions.github.com
