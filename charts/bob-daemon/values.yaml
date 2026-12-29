@@ -342,6 +342,13 @@ storage:
 
 learningPeriod: 3h
 
+clickhouse:
+  url: ""
+  user: ""
+  serverName: ""
+  database: ""
+  secretName: ""
+
 bobAutoSBoB:
   enabled: true
   schedule: "*/15 * * * *"

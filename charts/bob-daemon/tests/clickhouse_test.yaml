@@ -1,0 +1,83 @@
+suite: ClickHouse access
+templates:
+  - configs/components-configmap.yaml
+  - configs/cloudapi-configmap.yaml
+  - configs/cloud-secret.yaml
+  - node-agent/auto-sbob.yaml
+  - node-agent/configmap.yaml
+  - node-agent/daemonset.yaml
+  - operator/admission-webhook/configmap.yaml
+  - operator/configmap.yaml
+  - proxy-support/proxy-secret.yaml
+  - storage/certgen/configmap.yaml
+  - storage/configmap.yaml
+tests:
+  - it: sets nothing by default
+    asserts:
+      - notContains:
+          path: spec.template.spec.volumes
+          any: true
+          content:
+            name: ch-client
+        template: node-agent/daemonset.yaml
+      - notContains:
+          path: spec.template.spec.containers[0].env
+          any: true
+          content:
+            name: CLICKHOUSE_URL
+        template: node-agent/daemonset.yaml
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          any: true
+          content:
+            name: CLICKHOUSE_URL
+        template: node-agent/auto-sbob.yaml
+        documentSelector:
+          path: kind
+          value: CronJob
+  - it: gives the agent the address and the certificate
+    template: node-agent/daemonset.yaml
+    set: &full
+      clickhouse.url: https://clickhouse.example:8443
+      clickhouse.user: agent
+      clickhouse.serverName: clickhouse.example
+      clickhouse.database: store
+      clickhouse.secretName: agent-ch
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content: {name: CLICKHOUSE_URL, value: "https://clickhouse.example:8443"}
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content: {name: CLICKHOUSE_USER, value: agent}
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content: {name: CLICKHOUSE_SERVER_NAME, value: clickhouse.example}
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content: {name: CLICKHOUSE_DATABASE, value: store}
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content: {name: ch-client, mountPath: /etc/ch-client, readOnly: true}
+      - contains:
+          path: spec.template.spec.volumes
+          content: {name: ch-client, secret: {secretName: agent-ch, optional: true}}
+  - it: gives the automatic SBoB job the same access
+    template: node-agent/auto-sbob.yaml
+    set: *full
+    documentSelector:
+      path: kind
+      value: CronJob
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content: {name: CLICKHOUSE_URL, value: "https://clickhouse.example:8443"}
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env
+          content: {name: CLICKHOUSE_DATABASE, value: store}
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].volumeMounts
+          content: {name: ch-client, mountPath: /etc/ch-client, readOnly: true}
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content: {name: ch-client, secret: {secretName: agent-ch, optional: true}}
