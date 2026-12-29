@@ -242,4 +242,32 @@ spec:
             {{- with .Values.bobAutoSBoB.extraVolumes }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: bob-auto-sbob-marks
+  namespace: {{ $bobNs | quote }}
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["create"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["bob-auto-sbob-marks"]
+    verbs: ["get", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: bob-auto-sbob-marks
+  namespace: {{ $bobNs | quote }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: bob-auto-sbob-marks
+subjects:
+  - kind: ServiceAccount
+    name: bob-auto-sbob
+    namespace: {{ $bobNs }}
 {{- end }}

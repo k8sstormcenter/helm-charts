@@ -120,10 +120,11 @@ tests:
         hostProfiles: false
         includeNamespaces:
           - demo
-    documentSelector:
-      path: kind
-      value: Role
+    documentIndex: 2
     asserts:
+      - equal:
+          path: metadata.name
+          value: bob-auto-sbob-writer
       - equal:
           path: metadata.namespace
           value: demo
@@ -260,3 +261,45 @@ tests:
             name: custom-tls
             secret:
               secretName: custom-client-tls
+
+  - it: lets the job keep its mark times in one named ConfigMap of the release namespace only
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      unittest: true
+      clusterName: kind-kind
+      namespace: custom-bob
+    asserts:
+      - equal:
+          path: kind
+          value: Role
+        documentIndex: 4
+      - equal:
+          path: metadata.namespace
+          value: custom-bob
+        documentIndex: 4
+      - equal:
+          path: rules
+          value:
+            - apiGroups: [""]
+              resources: ["configmaps"]
+              verbs: ["create"]
+            - apiGroups: [""]
+              resources: ["configmaps"]
+              resourceNames: ["bob-auto-sbob-marks"]
+              verbs: ["get", "update", "patch"]
+        documentIndex: 4
+      - equal:
+          path: roleRef.name
+          value: bob-auto-sbob-marks
+        documentIndex: 5
+      - equal:
+          path: subjects[0].name
+          value: bob-auto-sbob
+        documentIndex: 5
+      - notContains:
+          path: rules
+          content:
+            apiGroups: [""]
+            resources: ["configmaps"]
+          any: true
+        documentIndex: 1
