@@ -1,0 +1,30 @@
+suite: runner set owner chain rights
+templates:
+  - templates/node-agent/clusterrole.yaml
+  - templates/node-agent/auto-sbob.yaml
+tests:
+  - it: lets the agent read the runner set owner chain
+    template: templates/node-agent/clusterrole.yaml
+    asserts:
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["actions.github.com"]
+            resources: ["autoscalingrunnersets", "ephemeralrunnersets", "ephemeralrunners"]
+            verbs: ["get", "watch", "list"]
+
+  - it: lets the automatic SBoB job read the runner set owner chain
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      bobAutoSBoB:
+        enabled: true
+    documentIndex: 1
+    asserts:
+      - isKind:
+          of: ClusterRole
+      - contains:
+          path: rules
+          content:
+            apiGroups: ["actions.github.com"]
+            resources: ["autoscalingrunnersets", "ephemeralrunnersets", "ephemeralrunners"]
+            verbs: ["get", "list"]

@@ -600,6 +600,15 @@ all capabilities:
           - get
           - list
       - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
+        verbs:
+          - get
+          - list
+      - apiGroups:
           - networking.k8s.io
         resources:
           - networkpolicies
@@ -847,6 +856,16 @@ all capabilities:
           - daemonsets
           - statefulsets
           - replicasets
+        verbs:
+          - get
+          - watch
+          - list
+      - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
         verbs:
           - get
           - watch
@@ -4843,6 +4862,15 @@ autoscaler mode with sbom sidecar:
           - get
           - list
       - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
+        verbs:
+          - get
+          - list
+      - apiGroups:
           - networking.k8s.io
         resources:
           - networkpolicies
@@ -5087,6 +5115,16 @@ autoscaler mode with sbom sidecar:
           - daemonsets
           - statefulsets
           - replicasets
+        verbs:
+          - get
+          - watch
+          - list
+      - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
         verbs:
           - get
           - watch
@@ -7783,6 +7821,15 @@ autoscaler mode without sbom sidecar:
           - get
           - list
       - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
+        verbs:
+          - get
+          - list
+      - apiGroups:
           - networking.k8s.io
         resources:
           - networkpolicies
@@ -8027,6 +8074,16 @@ autoscaler mode without sbom sidecar:
           - daemonsets
           - statefulsets
           - replicasets
+        verbs:
+          - get
+          - watch
+          - list
+      - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
         verbs:
           - get
           - watch
@@ -14415,6 +14472,15 @@ default capabilities:
           - get
           - list
       - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
+        verbs:
+          - get
+          - list
+      - apiGroups:
           - networking.k8s.io
         resources:
           - networkpolicies
@@ -14659,6 +14725,16 @@ default capabilities:
           - daemonsets
           - statefulsets
           - replicasets
+        verbs:
+          - get
+          - watch
+          - list
+      - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
         verbs:
           - get
           - watch
@@ -18443,6 +18519,15 @@ disable otel:
           - get
           - list
       - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
+        verbs:
+          - get
+          - list
+      - apiGroups:
           - networking.k8s.io
         resources:
           - networkpolicies
@@ -18687,6 +18772,16 @@ disable otel:
           - daemonsets
           - statefulsets
           - replicasets
+        verbs:
+          - get
+          - watch
+          - list
+      - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
         verbs:
           - get
           - watch
@@ -21589,6 +21684,15 @@ minimal capabilities:
           - get
           - list
       - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
+        verbs:
+          - get
+          - list
+      - apiGroups:
           - networking.k8s.io
         resources:
           - networkpolicies
@@ -21833,6 +21937,16 @@ minimal capabilities:
           - daemonsets
           - statefulsets
           - replicasets
+        verbs:
+          - get
+          - watch
+          - list
+      - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
         verbs:
           - get
           - watch
@@ -24758,6 +24872,15 @@ multiple node agents:
           - get
           - list
       - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
+        verbs:
+          - get
+          - list
+      - apiGroups:
           - networking.k8s.io
         resources:
           - networkpolicies
@@ -25005,6 +25128,16 @@ multiple node agents:
           - daemonsets
           - statefulsets
           - replicasets
+        verbs:
+          - get
+          - watch
+          - list
+      - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
         verbs:
           - get
           - watch
@@ -29275,6 +29408,15 @@ priority class scheduling:
           - get
           - list
       - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
+        verbs:
+          - get
+          - list
+      - apiGroups:
           - networking.k8s.io
         resources:
           - networkpolicies
@@ -29519,6 +29661,16 @@ priority class scheduling:
           - daemonsets
           - statefulsets
           - replicasets
+        verbs:
+          - get
+          - watch
+          - list
+      - apiGroups:
+          - actions.github.com
+        resources:
+          - autoscalingrunnersets
+          - ephemeralrunnersets
+          - ephemeralrunners
         verbs:
           - get
           - watch
