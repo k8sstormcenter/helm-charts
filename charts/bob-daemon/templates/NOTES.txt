@@ -114,10 +114,10 @@
     suspicious learned entries move to spec.subtract and raise
     SBoBSuspiciousSubtracted Warning Events
 {{- end }}
-{{- if or (hasKey .Values.bobAutoSBoB "interval") (hasKey .Values.nodeAgent.config "maxLearningPeriod") }}
+{{- if hasKey .Values.bobAutoSBoB "interval" }}
 
-WARNING: bobAutoSBoB.interval and nodeAgent.config.maxLearningPeriod have no
-effect any more; set learningPeriod instead (now {{ .Values.learningPeriod }})
+WARNING: bobAutoSBoB.interval has no effect any more; set learningPeriod
+instead (now {{ .Values.learningPeriod }})
 {{- end }}
 {{- range $gates.warnings }}
 

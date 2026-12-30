@@ -1,0 +1,25 @@
+suite: Old name of the learning time
+templates:
+  - configs/components-configmap.yaml
+tests:
+  - it: refuses the old name and names the new one
+    set:
+      clusterName: kind-kind
+      nodeAgent.config.maxLearningPeriod: 24h
+    asserts:
+      - failedTemplate:
+          errorMessage: "nodeAgent.config.maxLearningPeriod is no longer read; remove it and set learningPeriod: 24h at the top level of the chart values"
+  - it: refuses it also next to the new name
+    set:
+      clusterName: kind-kind
+      learningPeriod: 5h
+      nodeAgent.config.maxLearningPeriod: 24h
+    asserts:
+      - failedTemplate:
+          errorPattern: is no longer read
+  - it: accepts the new name alone
+    set:
+      clusterName: kind-kind
+      learningPeriod: 5h
+    asserts:
+      - notFailedTemplate: {}

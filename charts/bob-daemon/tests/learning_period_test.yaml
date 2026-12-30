@@ -9,7 +9,6 @@ tests:
     documentIndex: 0
     set: &both
       learningPeriod: 5h
-      nodeAgent.config.maxLearningPeriod: 24h
       nodeAgent.config.learningPeriod: 10m
       bobAutoSBoB.interval: 1h
     asserts:

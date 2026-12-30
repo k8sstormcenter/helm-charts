@@ -24,6 +24,9 @@ runtimeObservability: {{ eq .Values.capabilities.runtimeObservability "enable" }
 {{- if and .Values.ksNamespace (ne .Values.ksNamespace .Values.namespace) }}
 {{- fail (printf "ksNamespace is no longer read; set namespace: %s" .Values.ksNamespace) }}
 {{- end }}
+{{- if hasKey .Values.nodeAgent.config "maxLearningPeriod" }}
+{{- fail (printf "nodeAgent.config.maxLearningPeriod is no longer read; remove it and set learningPeriod: %v at the top level of the chart values" .Values.nodeAgent.config.maxLearningPeriod) }}
+{{- end }}
 nodeAgent:
   enabled: {{ or
    (eq .Values.capabilities.runtimeObservability "enable")

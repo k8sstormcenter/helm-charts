@@ -96,15 +96,9 @@ tests:
           pattern: 'learningPeriod=3h schedule='
       - notMatchRegexRaw:
           pattern: 'set learningPeriod instead'
-  - it: warn when the old sensor learning time is still set
-    set:
-      nodeAgent.config.maxLearningPeriod: 24h
-    asserts:
-      - matchRegexRaw:
-          pattern: 'have no\neffect any more; set learningPeriod instead \(now 3h\)'
   - it: warn when the old job interval is still set
     set:
       bobAutoSBoB.interval: 6h
     asserts:
       - matchRegexRaw:
-          pattern: 'have no\neffect any more; set learningPeriod instead \(now 3h\)'
+          pattern: 'WARNING: bobAutoSBoB\.interval has no effect any more; set learningPeriod\ninstead \(now 3h\)'
