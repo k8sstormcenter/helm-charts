@@ -375,8 +375,8 @@ bobAutoSBoB:
       memory: 1Gi
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-kickass-rc7-dfe9c565-garble
-    digest: sha256:1f4702bcc7a3c3beb140ee92807e1340f4a75cc3fe00a7068eb787d096030dd5
+    tag: v0.1.0-kickass-rc8-7a0d76d4-garble
+    digest: sha256:debe3231750079525c792fe284fb03b51249a7fe09ff2aa2a136bb5a778f153b
     pullPolicy: IfNotPresent
   extraEnv: []
   extraVolumeMounts: []
@@ -390,8 +390,8 @@ nodeAgent:
   gomemlimitPercentage: 0.8
   image:
     repository: docker.io/entlein/duckling
-    tag: v0.1.0-kickass-rc7-dfe9c565-garble
-    digest: sha256:1f4702bcc7a3c3beb140ee92807e1340f4a75cc3fe00a7068eb787d096030dd5
+    tag: v0.1.0-kickass-rc8-7a0d76d4-garble
+    digest: sha256:debe3231750079525c792fe284fb03b51249a7fe09ff2aa2a136bb5a778f153b
     pullPolicy: IfNotPresent
 
   # Root-signed trust policy for signed-bundle (SBoB) overlays: mounts the
