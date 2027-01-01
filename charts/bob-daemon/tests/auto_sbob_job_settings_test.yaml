@@ -1,0 +1,57 @@
+suite: bob-auto-sbob job settings of a default install
+templates:
+  - templates/node-agent/auto-sbob.yaml
+tests:
+  - it: keeps the schedule, the learning interval, the excluded namespaces and the host profile switch
+    template: templates/node-agent/auto-sbob.yaml
+    documentSelector:
+      path: kind
+      value: CronJob
+    asserts:
+      - equal:
+          path: spec.schedule
+          value: "*/15 * * * *"
+      - equal:
+          path: spec.concurrencyPolicy
+          value: Forbid
+      - equal:
+          path: spec.jobTemplate.spec.activeDeadlineSeconds
+          value: 3600
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="INTERVAL")].value
+          value: "3h"
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="EXCLUDE_NAMESPACES")].value
+          value: "kube-system,local-path-storage,honey,clickhouse,pl,px-operator"
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="INCLUDE_NAMESPACES")].value
+          value: ""
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="BOBCTL_PATH")].value
+          value: "/usr/bin/bobctl"
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="BIND_PREFIX")].value
+          value: ""
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="AUTO_SBOB_HOST_PROFILES")].value
+          value: "true"
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="AUTO_SBOB_AGENT_NAMESPACE")].value
+          value: "honey"
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="AUTO_SBOB_HOST_CLASS")].value
+          value: ""
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="RUN_ONCE")].value
+          value: "true"
+  - it: takes the learning interval from learningPeriod
+    template: templates/node-agent/auto-sbob.yaml
+    set:
+      learningPeriod: 30m
+    documentSelector:
+      path: kind
+      value: CronJob
+    asserts:
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.containers[0].env[?(@.name=="INTERVAL")].value
+          value: "30m"
